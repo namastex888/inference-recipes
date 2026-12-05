@@ -234,6 +234,11 @@ def build_voice_prefix(target_tokens: int) -> str:
 def evaluate_assertions(result: dict[str, Any], assertions: dict[str, Any]) -> list[str]:
     failures: list[str] = []
     hay = result["combined"]
+    content = result["content"]
+    if assertions.get("forbid_content_reasoning_leak", True):
+        for leak_tok in ("<think>", "</think>"):
+            if leak_tok in content:
+                failures.append(f"reasoning_leaked_into_content:{leak_tok}")
     for token in assertions.get("must_contain_all", []):
         if token not in hay:
             failures.append(f"missing_required_substring:{token}")

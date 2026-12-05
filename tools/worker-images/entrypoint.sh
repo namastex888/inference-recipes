@@ -98,6 +98,8 @@ case "$RECIPE_ID" in
       --mamba-ssm-dtype bfloat16 \
       --mem-fraction-static 0.88 \
       --context-length 131072 \
+      --reasoning-parser qwen4 \
+      --tool-call-parser qwen4 \
       --disable-prefill-cuda-graph \
       --trust-remote-code \
       --enable-metrics \
@@ -121,6 +123,8 @@ case "$RECIPE_ID" in
       --mem-fraction-static 0.90 \
       --context-length 131072 \
       --max-running-requests 128 \
+      --reasoning-parser qwen4 \
+      --tool-call-parser qwen4 \
       --trust-remote-code \
       --enable-metrics \
       "${CHAT_TEMPLATE_ARGS[@]}"
@@ -143,6 +147,8 @@ case "$RECIPE_ID" in
       --mem-fraction-static 0.88 \
       --context-length 131072 \
       --max-running-requests 64 \
+      --reasoning-parser qwen4 \
+      --tool-call-parser qwen4 \
       --trust-remote-code \
       --enable-metrics \
       "${CHAT_TEMPLATE_ARGS[@]}"
@@ -165,6 +171,8 @@ case "$RECIPE_ID" in
       --mem-fraction-static 0.88 \
       --context-length 131072 \
       --max-running-requests 64 \
+      --reasoning-parser qwen4 \
+      --tool-call-parser qwen4 \
       --disable-prefill-cuda-graph \
       --trust-remote-code \
       --enable-metrics \
@@ -190,6 +198,7 @@ case "$RECIPE_ID" in
       --max-running-requests 64 \
       --chunked-prefill-size 512 \
       --schedule-policy lpm \
+      --reasoning-parser qwen4 \
       --tool-call-parser qwen4 \
       --disable-multimodal \
       --disable-prefill-cuda-graph \
@@ -217,6 +226,7 @@ case "$RECIPE_ID" in
       --max-running-requests 128 \
       --chunked-prefill-size 512 \
       --schedule-policy lpm \
+      --reasoning-parser qwen4 \
       --tool-call-parser qwen4 \
       --disable-multimodal \
       --trust-remote-code \
