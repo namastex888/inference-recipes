@@ -13,7 +13,6 @@
   "sources": {
     "canonical_repo_url": "https://github.com/automagik-si/alexandria",
     "mirror_repo_urls": [
-      "https://github.com/weunfold/alexandria",
       "https://github.com/namastex888/inference-recipes"
     ],
     "recipes_catalog_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/recipes.json",
@@ -21,7 +20,7 @@
     "pools_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/jerry-pools.json",
     "canaries_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/canaries.json",
     "scrolls_index_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/scrolls.json",
-    "mirror_raw_base_url": "https://raw.githubusercontent.com/weunfold/alexandria/main",
+    "mirror_raw_base_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main",
     "live_audit_window": {
       "from": "2026-11-20",
       "to": "2026-12-05",
