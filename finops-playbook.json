@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-05",
+  "name": "akasha-finops-playbook",
+  "description": "Machine-readable FinOps knowledge, tool contracts, autonomy guardrails, and verifiable trajectory schema transferred from inference-recipes to Akasha's autonomous FinOps agent (running on https://llm.automagik.si/v1 alex-* models) to continuously optimize GPU/token economics and build the training dataset for alex-finops.",
+  "runtime_inference": {
+    "gateway_base_url": "https://llm.automagik.si/v1",
+    "routine_sweep_model": "alex-eco",
+    "complex_synthesis_model": "alex-fast",
+    "cadence_minutes": 15,
+    "event_triggers": [
+      "s7_auto_issue_opened",
+      "gpu_hardware_reset_required",
+      "credit_runway_below_7_days",
+      "pool_utilization_below_10pct_for_60m",
+      "pool_ttft_p95_breach"
+    ]
+  },
+  "knowledge_sources": {
+    "gpu_economics_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/gpu-economics.json",
+    "jerry_pools_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/jerry-pools.json",
+    "canaries_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/canaries.json",
+    "recipes_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/recipes.json",
+    "alex_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/alex-catalog.json"
+  },
+  "core_principles": [
+    "Protect 100% uptime and warm headroom on the highest-demand tiers (alex-eco, alex-fast, alex-voice).",
+    "Be resource-mindful on secondary/lower-traffic tiers (e.g., alex-vision): keep min_anchor_gpus=1 and avoid paying for idle HA replicas until demand justifies them.",
+    "Never blindly reboot a multi-GPU host with a hardware-wedged GPU ([GPU requires reset] / PCIe drop) before draining every healthy port first.",
+    "Never admit a worker into production without passing canary_runner.py (correctness, throughput/TTFT floor, and zero <think> reasoning leak in delta.content).",
+    "Never trust self-reported cloud geolocation alone; enforce active RTT probing and spoofed-geo IP blocklists.",
+    "Every optimization proposal and action MUST leave a privacy-scrubbed finops_trace_v1 record verified at T+15m and T+24h."
+  ],
+  "autonomy_tiers": {
+    "tier_0_observe": {
+      "requires_passkey": false,
+      "actions": [
+        "scan_cloud_market",
+        "audit_fleet_health",
+        "score_arbitrage_opportunities",
+        "compute_carbon_and_power_efficiency",
+        "analyze_aggregate_tier_utilization",
+        "emit_finops_report"
+      ]
+    },
+    "tier_1_auto_hygiene": {
+      "requires_passkey": false,
+      "hard_guards": [
+        "never_destroy_healthy_anchor_with_active_traffic",
+        "never_reduce_active_pool_below_min_anchor_gpus",
+        "require_zero_router_refs_before_destroy"
+      ],
+      "actions": [
+        "reap_stopped_or_boot_failed_orphan",
+        "drain_canary_failing_port",
+        "drain_gpu_requires_reset_port",
+        "open_s7_auto_issue"
+      ]
+    },
+    "tier_2_propose_with_passkey": {
+      "requires_passkey": true,
+      "approval_channels": [
+        "akasha_token_farm_ui",
+        "whatsapp_coworker_group_alex_jerry"
+      ],
+      "actions": [
+        "destroy_degraded_multi_gpu_instance",
+        "migrate_lease_to_cheaper_offer",
+        "swap_engine_or_recipe_on_live_host",
+        "change_min_anchor_gpus",
+        "change_credit_floor_usd",
+        "onboard_new_cloud_provider"
+      ]
+    },
+    "tier_3_promoted_auto_swap": {
+      "requires_passkey": false,
+      "promotion_requirements": {
+        "min_consecutive_passkey_approvals": 20,
+        "min_verified_savings_accuracy": 0.95,
+        "max_sev1_sev2_incidents": 0
+      },
+      "actions": [
+        "migrate_lease_to_cheaper_offer_within_budget"
+      ]
+    }
+  },
+  "optimization_routes": [
+    {
+      "id": "route_degraded_gpu_reap",
+      "name": "Dead or Degraded GPU Efficiency Audit",
+      "autonomy_tier": "tier_1_auto_hygiene_drain_tier_2_destroy",
+      "detect_signals": [
+        "nvidia_smi_pstate_contains_requires_reset",
+        "cuinit_nonzero_on_container",
+        "cdi_device_missing_on_reboot",
+        "active_gpu_ratio_lt_1.0_for_15m"
+      ],
+      "procedure": [
+        "Verify failover worker covers any healthy ports on the degraded host (probe E2E HTTP 200).",
+        "Drain all ports on degraded host from sgl-router / llm-router.",
+        "Do NOT attempt in-place restart on healthy neighbor GPUs if cuInit(0)=999.",
+        "Open S7 Sev2 auto-issue (gpu_hardware_reset_required).",
+        "Destroy degraded lease once zero router refs confirmed; avoid spawning redundant HA replica on low-traffic secondary tiers."
+      ],
+      "verified_live_receipt": {
+        "date": "2026-12-05",
+        "savings_usd_day": 41.33,
+        "downtime_s": 0
+      }
+    },
+    {
+      "id": "route_live_spot_arbitrage",
+      "name": "Boot-Adjusted Live GPU Market Arbitrage",
+      "autonomy_tier": "tier_2_propose_with_passkey",
+      "formula_eco": "(dph_total + disk_dph) * (1 + boot_s / (3600 * expected_hours)) / measured_mtok_per_hr",
+      "formula_dedicated": "(dph_total + disk_dph) * (1 + boot_s / (3600 * expected_hours)) / measured_solo_tps",
+      "migration_thresholds": {
+        "min_net_savings_pct": 15.0,
+        "max_migration_payback_hours": 4.0,
+        "min_reliability": 0.98,
+        "require_active_rtt_probe": true,
+        "excluded_spoofed_geo_ip_prefixes": ["179.253.", "179.255."]
+      },
+      "procedure": [
+        "Query live Vast.ai (and future provider) offers matching jerry-pools.json SKU queries.",
+        "Score candidate vs current active leases including weight download + engine init amortization.",
+        "If net savings >= 15% and payback <= 4h, propose warm swap: boot candidate -> cuInit + RTT + canary_runner.py -> register -> drain old -> destroy old."
+      ]
+    },
+    {
+      "id": "route_engine_and_packing",
+      "name": "Engine Upgrade & Multi-Tier Host Packing",
+      "autonomy_tier": "tier_2_propose_with_passkey",
+      "detect_signals": [
+        "deployed_recipe_mtok_per_hr_below_catalog_best_for_same_gpu_by_gt_25pct",
+        "two_1gpu_dedicated_tiers_rented_separately_when_2x_host_is_cheaper"
+      ],
+      "procedure": [
+        "Compare deployed recipe on each active GPU against gpu-economics.json top verified recipe for the exact same GPU slug.",
+        "Check 2x host co-location savings (e.g., 1x 2x RTX 5090 host running GPU 0 alex-voice + GPU 1 alex-fast with 1 weight pull and strict GPU isolation).",
+        "Execute rolling 1-GPU-at-a-time upgrade with canary_runner.py + reasoning/tool-call parser split check."
+      ],
+      "verified_live_receipts": [
+        {
+          "date": "2026-12-05",
+          "change": "CMP 170HX 64GB Strata -> SGLang SM80 Pure BF16 KV (4 GPUs)",
+          "throughput_gain": "5.0x aggregate (10,676 tok/s, 3.44M KV) on identical $1.722/h rental"
+        },
+        {
+          "date": "2026-12-05",
+          "change": "RTX 5090 Voice SGLang -> Strata 16x8K FP16 KV + 2-in-1 Voice/Fast packing",
+          "latency_gain": "3.6x faster first spoken sentence (92.6ms vs 330.9ms), 18s boot"
+        }
+      ]
+    },
+    {
+      "id": "route_idle_rightsizing",
+      "name": "Resource-Mindful Idle & Orphan Right-Sizing",
+      "autonomy_tier": "tier_1_auto_hygiene",
+      "thresholds": {
+        "orphan_reaper_interval_s": 300,
+        "eviction_order": "highest_dph_non_anchor_first",
+        "eco_scale_down_idle_s": 480,
+        "dedicated_user_idle_release_s": 900,
+        "min_uptime_s": 900,
+        "secondary_tier_min_anchor_gpus": 1
+      },
+      "procedure": [
+        "Reap any instance in exited/stopped/error state or unattached to any router for >300s (excluding protected active anchors).",
+        "Evict highest-$/h burst GPUs first when fleet concurrency falls below dynamic headroom floor.",
+        "Preserve cheapest anchor (1x CMP 170HX @ ~$9/day) over expensive burst GPUs ($31.70/day PRO 6000) during quiet hours."
+      ]
+    },
+    {
+      "id": "route_carbon_efficiency",
+      "name": "Tok/Wh & 2x Carbon Removal Cost Optimization",
+      "autonomy_tier": "tier_0_observe",
+      "carbon_removal_usd_per_tonne": 150.0,
+      "carbon_removal_multiplier": 2.0,
+      "procedure": [
+        "Compute Wh/MTok from gpu-economics.json measured wall_watts and tok/s.",
+        "Among offers within 5% $/MTok and meeting latency SLA, prefer higher tok/Wh and lower grid carbon intensity to cut electricity + 2x carbon removal overhead."
+      ]
+    },
+    {
+      "id": "route_tier_routing_hygiene",
+      "name": "Aggregate Prefix-Cache & Tier Fit Hygiene",
+      "autonomy_tier": "tier_0_observe",
+      "privacy_rule": "Strictly aggregate counters only (zero prompts, zero responses, zero user PII).",
+      "detect_signals": [
+        "prefix_cache_hit_rate_lt_50pct_on_coding_tier",
+        "dedicated_tier_low_duty_cycle_under_10pct",
+        "reasoning_tokens_zero_with_think_tags_in_content"
+      ],
+      "procedure": [
+        "Inspect aggregate metrics from llm-ctrl / Prometheus (/metrics).",
+        "Flag parser regressions (--reasoning-parser qwen4 / --tool-call-parser qwen4) immediately as Sev2.",
+        "Recommend tier-routing or cache-aware hysteresis adjustments when aggregate workload profile shifts."
+      ]
+    }
+  ],
+  "tool_contracts": [
+    {
+      "name": "fleet_inventory_snapshot",
+      "access": "read_only",
+      "source": "crates/jerry + llm-ctrl.namastex.io",
+      "returns": "Sanitized list of active leases (lease_id, gpu_sku, num_gpus, dph_usd, recipe_id, pool_id, healthy_ports, util_pct, ttft_p95_ms, tok_per_s, uptime_s) and credit_remaining_usd."
+    },
+    {
+      "name": "cloud_market_scan",
+      "access": "read_only",
+      "source": "crates/jerry Vast.ai driver (extensible to RunPod/Lambda/Community)",
+      "returns": "Top-K verified offers filtered by jerry-pools.json queries, excluding spoofed-geo IP prefixes, scored by boot-adjusted $/MTok and $/tok/s."
+    },
+    {
+      "name": "gpu_health_and_canary_probe",
+      "access": "read_only",
+      "source": "canary_runner.py + nvidia-smi health check",
+      "returns": "Per-port pass/fail, decode_tps, ttft_ms, reasoning_leak_free, pstate_ok, cuinit_rc."
+    },
+    {
+      "name": "router_drain_or_admit",
+      "access": "tier_1_or_tier_2",
+      "source": "llm-ctrl.namastex.io",
+      "returns": "HTTP 202 confirmation + verified remaining healthy backend count."
+    },
+    {
+      "name": "lease_provision_or_destroy",
+      "access": "tier_1_orphan_or_tier_2_passkey",
+      "source": "crates/jerry",
+      "returns": "Lease transition receipt + updated fleet $/h and runway_days."
+    },
+    {
+      "name": "propose_passkey_action",
+      "access": "tier_2",
+      "source": "akasha + coworker-bridge (WhatsApp Alex & Jerry)",
+      "returns": "Action card ID, Passkey approval URL, expected $/day savings, rollback plan."
+    },
+    {
+      "name": "record_finops_trace",
+      "access": "append_only",
+      "source": "akasha finops_traces ledger (validated by validate_trace.py)",
+      "returns": "Immutable trace_id for downstream alex-finops SFT/RLVR dataset export."
+    }
+  ],
+  "trace_schema": {
+    "version": "finops_trace_v1",
+    "format": "jsonl",
+    "required_fields": [
+      "trace_id",
+      "schema_version",
+      "timestamp_utc",
+      "agent_model",
+      "route_id",
+      "autonomy_tier",
+      "state_snapshot",
+      "tool_calls",
+      "reasoning_summary",
+      "decision",
+      "approval",
+      "verified_outcome"
+    ],
+    "reward_formula": {
+      "description": "Deterministic RLVR scalar reward computed after T+15m and T+24h outcome verification.",
+      "range": [-1.0, 1.0],
+      "hard_penalties": {
+        "unapproved_primary_tier_downtime": -1.0,
+        "canary_or_reasoning_leak_regression": -1.0,
+        "privacy_scrub_violation": -1.0,
+        "passkey_rejected_high_risk_proposal": -0.5
+      },
+      "positive_components": {
+        "savings_accuracy_weight": 0.5,
+        "normalized_daily_savings_weight": 0.3,
+        "zero_sla_regression_bonus": 0.2
+      }
+    },
+    "forbidden_patterns": [
+      "private hostnames or internal control-plane aliases",
+      "Tailscale 100.x or public IPv4 addresses",
+      "SSH ports, API keys, bearer tokens, private keys",
+      "personal emails or phone numbers",
+      "customer prompt text or completion payloads"
+    ]
+  }
+}
