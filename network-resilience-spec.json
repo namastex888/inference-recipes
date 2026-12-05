@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-05",
+  "title": "Alexandria / Arca / Akasha Resilient Rust Network & Telemetry Contract",
+  "decided_by": ["recipes-lead", "claude-fable-5-2"],
+  "philosophy": "Resolve first, generate real data, optimize continuously, auto-rollback on regressions — Rust-first open infrastructure scalable to planetary community GPUs.",
+  "backbone": {
+    "day_1": {
+      "transport": "nats_jetstream",
+      "rust_client": "async-nats",
+      "dedup_header": "Nats-Msg-Id",
+      "streams": [
+        {
+          "name": "TELEMETRY",
+          "subjects": ["telemetry.>"],
+          "consumers": ["akasha-finops-s8", "alexandria-engine-quality-loop"]
+        },
+        {
+          "name": "NODE_HEALTH",
+          "subjects": ["node.health.>"],
+          "consumers": ["jerry-s3", "akasha-uptime-auto-issues-s7"]
+        },
+        {
+          "name": "DEPLOY",
+          "subjects": ["deploy.>"],
+          "consumers": ["arca-auto-rollback", "akasha-uptime-auto-issues-s7"]
+        }
+      ],
+      "hard_rule": "Inference token bytes never touch NATS; NATS carries control, health, deploy, and telemetry events while request durability lives in the Rust gateway."
+    },
+    "rejected": {
+      "temporal": "Rejected — heavy non-Rust multi-service cluster + external DB; workflow-shaped rather than event/edge-shaped."
+    },
+    "global_scale_evolution": {
+      "community_gpu_enrollment": "Scoped per-node NKey/JWT NATS Leaf Nodes feeding regional clusters joined into a supercluster.",
+      "nat_traversal_for_home_gpus": "iroh (pure Rust QUIC with hole-punching)",
+      "durable_multi_step_sagas_later": "restate (pure Rust single-binary Raft core) — add only when community payouts or multi-region sagas outgrow JetStream + SQLite outbox."
+    }
+  },
+  "data_plane_zero_loss": {
+    "prefix_cache_routing": {
+      "primary": "sgl-router cache_aware (Radix-tree)",
+      "fallback": "consistent_hash(session_key_or_system_plus_first_turn)",
+      "sglang_required_flag": "--enable-cache-report"
+    },
+    "pre_first_token_failover": {
+      "connect_timeout_ms": 2000,
+      "max_retries_different_node": 2,
+      "jitter": true,
+      "retry_budget_max_traffic_pct": 10.0,
+      "retryable_conditions": ["connect_error", "econnreset", "http_404_edge", "http_502", "http_503", "http_504", "ttft_deadline_exceeded"]
+    },
+    "circuit_breaker": {
+      "consecutive_failures_to_eject": 3,
+      "active_probe": "1_token_generate_not_health_only",
+      "pcie_or_cuinit_999_action": "drain_entire_host_and_emit_node_health_event"
+    },
+    "sse_keepalive": {
+      "immediate_on_accept": ": ping\\n\\n",
+      "interval_seconds": 10
+    },
+    "mid_stream_safety": {
+      "journal_key_header": "Idempotency-Key",
+      "resume_strategy": "reissue_to_healthy_node_with_journal_as_assistant_prefix_and_stitch",
+      "tool_call_delta_buffering": "buffer_until_valid_json_complete"
+    },
+    "client_contract": {
+      "edge_retry_rule": "Agent clients (omp, Akasha, SDK) MUST retry transient edge errors using the same Idempotency-Key so the gateway replays from journal; internal agents route over direct Tailnet endpoint."
+    }
+  },
+  "telemetry_contract": {
+    "required_labels": ["node_id", "model", "recipe_hash", "deploy_gen", "region"],
+    "trust_boundary": "Metrics 1-6 and 10 MUST be measured at the trusted router (never trust self-reported community node metrics). Metrics 8 and 9 are node-reported and cross-checked.",
+    "metrics": [
+      {"id": 1, "name": "request_outcome_total", "labels": ["ok", "retried_ok", "failed_pre_token", "failed_mid_stream", "client_abort"], "measured_at": "router", "consumers": ["s7_auto_issues"]},
+      {"id": 2, "name": "retry_total", "labels": ["reason"], "measured_at": "router", "consumers": ["s7_auto_issues"]},
+      {"id": 3, "name": "ttft_seconds", "type": "histogram", "measured_at": "router", "consumers": ["auto_rollback", "jerry_s3"]},
+      {"id": 4, "name": "output_tokens_per_second", "measured_at": "router", "consumers": ["engine_quality_loop", "finops_s8"]},
+      {"id": 5, "name": "prefix_cache_hit_ratio", "formula": "cached_prompt_tokens / prompt_tokens", "measured_at": "router", "consumers": ["auto_rollback", "finops_s8"]},
+      {"id": 6, "name": "wasted_tokens_total", "labels": ["abort", "mid_stream_fail", "retry_dup", "eval_reject"], "measured_at": "router", "consumers": ["finops_s8"]},
+      {"id": 7, "name": "queue_wait_seconds", "measured_at": "router", "consumers": ["jerry_s3"]},
+      {"id": 8, "name": "gpu_efficiency", "fields": ["gpu_busy_ratio", "usd_per_mtok_good"], "measured_at": "node_cross_checked", "consumers": ["finops_s8"]},
+      {"id": 9, "name": "gpu_fault_total", "labels": ["pcie_drop", "cuinit_fail", "xid", "oom"], "measured_at": "node_cross_checked", "consumers": ["s7_auto_issues", "jerry_s3"]},
+      {"id": 10, "name": "contract_violation_total", "labels": ["think_leak", "bad_tool_call", "empty", "truncated"], "measured_at": "router", "consumers": ["s7_auto_issues", "auto_rollback"]}
+    ]
+  },
+  "arca_auto_rollback": {
+    "steps": [
+      "1. Pin every deploy to an immutable recipe_hash (image + flags + model) while keeping previous generation warm.",
+      "2. Run pre-traffic eval_gate.py + canary_runner.py (think-leak, tool-call, 1-token generate, prefix-cache report).",
+      "3. Canary 5% of new sessions only (keep existing sticky sessions pinned) for 60s alongside synthetic probes.",
+      "4. Auto-rollback immediately if any trip fires; otherwise promote 25% -> 100%."
+    ],
+    "rollback_trips": {
+      "error_rate_above_baseline_pp": 2.0,
+      "any_contract_violation": true,
+      "ttft_p95_multiplier_above_baseline": 1.5,
+      "prefix_cache_hit_below_pct": 70.0
+    },
+    "on_rollback": [
+      "Set candidate router weight to 0 immediately (<5s).",
+      "Invoke deploy_rollback to previous warm generation.",
+      "Publish structured evidence event to NATS subject deploy.> so Akasha S7 opens an auto-issue."
+    ]
+  },
+  "adversarial_node_defenses_phase2": {
+    "threat_model": "At BitTorrent scale, untrusted community nodes can serve cheaper weights, spoof telemetry, return garbage, or observe prompts.",
+    "controls": [
+      "Router measures metrics 1-6 and 10 directly — self-reported node telemetry cannot poison S7 or S8 alex-finops training data.",
+      "Inject hidden known-answer verification probes inside normal traffic; tie node reputation and payouts to pass rate.",
+      "Enforce strict trusted-tier routing classes so retries on sensitive tenants never fail over onto untrusted community nodes."
+    ]
+  }
+}

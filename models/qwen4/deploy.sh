@@ -284,6 +284,7 @@ EOF
       --reasoning-parser "$REASONING_PARSER"
       --tool-call-parser "$TOOL_CALL_PARSER"
       --enable-metrics
+      --enable-cache-report
     )
     if [[ -n "${CUDA_GRAPH_BS_DECODE:-}" ]]; then
       # shellcheck disable=SC2206

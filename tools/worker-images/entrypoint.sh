@@ -103,6 +103,7 @@ case "$RECIPE_ID" in
       --disable-prefill-cuda-graph \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
@@ -127,6 +128,7 @@ case "$RECIPE_ID" in
       --tool-call-parser qwen4 \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
@@ -151,6 +153,7 @@ case "$RECIPE_ID" in
       --tool-call-parser qwen4 \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
@@ -176,6 +179,7 @@ case "$RECIPE_ID" in
       --disable-prefill-cuda-graph \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
@@ -204,6 +208,7 @@ case "$RECIPE_ID" in
       --disable-prefill-cuda-graph \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
@@ -231,6 +236,7 @@ case "$RECIPE_ID" in
       --disable-multimodal \
       --trust-remote-code \
       --enable-metrics \
+      --enable-cache-report \
       "${CHAT_TEMPLATE_ARGS[@]}"
     ;;
 
