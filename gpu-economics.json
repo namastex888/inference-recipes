@@ -162,11 +162,17 @@
         },
         "energy_wh": 136.28,
         "energy_scope": "gpu",
-        "live_suite_runs": [
-          "https://realism.automagik.si/runs/r-rain-window/20261205-173304_omp_ryzen-qwen-qwen4-35b-a3b",
-          "https://realism.automagik.si/runs/r-glass-counter/20261205-182713_omp_ryzen-qwen-qwen4-35b-a3b",
-          "https://realism.automagik.si/runs/r-wet-lot/20261205-191835_omp_ryzen-qwen-qwen4-35b-a3b"
-        ]
+        "live_suite_scenes": [
+          "r-rain-window",
+          "r-glass-counter",
+          "r-wet-lot"
+        ],
+        "live_suite_run_ids": [
+          "20261205-173304-qwen4-35b-a3b",
+          "20261205-182713-qwen4-35b-a3b",
+          "20261205-191835-qwen4-35b-a3b"
+        ],
+        "live_suite_runs": []
       }
     },
     {
