@@ -620,6 +620,48 @@
       }
     },
     {
+      "model_id": "alex-finops",
+      "display_name": "Alex FinOps (Autonomous GPU Economics, Arbitrage & Carbon Optimizer)",
+      "class": "llm_specialist_seed",
+      "modality": "text",
+      "stage": "catalog_seed",
+      "sellable": true,
+      "immutable_version": false,
+      "access": "public",
+      "consent_default": "private_or_verified_opt_in",
+      "router_pool": "alex-eco",
+      "legacy_aliases": [],
+      "weights": {
+        "repo": "Qwen/Qwen4-35B-A3B",
+        "license": "apache-2.0",
+        "active_params_b": 3.8,
+        "total_params_b": 35.0
+      },
+      "research_track": {
+        "graduate_or_review_days": 90,
+        "held_out_eval": "finops-rlvr-verified-savings-v1",
+        "playbook_ref": "finops-playbook.json",
+        "seed_traces_ref": "tools/finops/seed_traces_2026_12_05.jsonl",
+        "challengers": [
+          "Qwen4-35B-A3B RLVR fine-tune trained on privacy-scrubbed finops_trace_v1 decisions verified at T+15m & T+24h with Passkey human feedback"
+        ],
+        "promotion_rule": "Must beat baseline Qwen4-35B-A3B on verified RLVR financial/SLA reward AND pass speed_sla with zero privacy or downtime violations."
+      },
+      "economics_ref": {
+        "recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/sglang-sm80-bf16kv",
+        "operating_concurrency": "64",
+        "billing_mode": "token_cost_plus_fair_economics"
+      },
+      "limits": {
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768
+      },
+      "speed_sla": {
+        "min_per_stream_tps": 35.0,
+        "max_ttft_p95_ms": 4000
+      }
+    },
+    {
       "model_id": "alex-decide",
       "display_name": "Alex Decide (System-1 Single-Forward-Pass Decision & Auto-Router)",
       "class": "cognitive_past_and_decision",

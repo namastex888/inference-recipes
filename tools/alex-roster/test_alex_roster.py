@@ -40,6 +40,7 @@ class AlexRosterInvariantTests(unittest.TestCase):
             "alex-translate",
             "alex-cyber-red",
             "alex-cyber-blue",
+            "alex-finops",
             "alex-decide",
             "alex-decide-pro",
             "alex-date",
