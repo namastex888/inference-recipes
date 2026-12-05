@@ -165,12 +165,16 @@
         "live_suite_scenes": [
           "r-rain-window",
           "r-glass-counter",
-          "r-wet-lot"
+          "r-wet-lot",
+          "dusk-regatta",
+          "last-call"
         ],
         "live_suite_run_ids": [
           "20261205-173304-qwen4-35b-a3b",
           "20261205-182713-qwen4-35b-a3b",
-          "20261205-191835-qwen4-35b-a3b"
+          "20261205-191835-qwen4-35b-a3b",
+          "20261205-204027-qwen4-35b-a3b",
+          "20261205-222710-qwen4-35b-a3b"
         ],
         "live_suite_runs": []
       }
