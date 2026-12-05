@@ -13,6 +13,7 @@ SERVED_MODEL_NAME="${SERVED_MODEL_NAME:-Qwen/Qwen4-35B-A3B}"
 MIN_VRAM_GIB="${MIN_VRAM_GIB:-15}"
 
 export HF_HUB_ENABLE_HF_TRANSFER="${HF_HUB_ENABLE_HF_TRANSFER:-1}"
+export CUDA_DEVICE_ORDER="${CUDA_DEVICE_ORDER:-PCI_BUS_ID}"
 export TORCHINDUCTOR_CACHE_DIR="${TORCHINDUCTOR_CACHE_DIR:-/opt/jit-cache/inductor}"
 export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-/opt/jit-cache/triton}"
 # DeepGEMM JIT requires nvcc >= 12.9; disable cleanly on CUDA 12.8 containers
@@ -34,19 +35,15 @@ resolve_chat_template_args() {
   fi
 }
 
-# 1. Fail-fast cuInit(0) + GPU VRAM verification (catches broken cloud hosts in <5s)
-log "Running fail-fast cuInit(0) and GPU VRAM check (min=${MIN_VRAM_GIB} GiB)..."
+# 1. Fail-fast cuInit(0) + GPU VRAM + hardware reset-state verification (<5s)
+#    On multi-GPU cloud containers, a single card in "[GPU requires reset]"
+#    poisons cuInit(0)=999 for every new CUDA process. Catch it immediately.
+log "Running fail-fast cuInit(0) and GPU health/VRAM check (min=${MIN_VRAM_GIB} GiB)..."
 python3 - <<PY || { log "FATAL: cuInit/GPU check failed (exit 42)"; exit 42; }
 import ctypes, subprocess, sys
 
-lib = ctypes.CDLL("libcuda.so.1")
-rc = lib.cuInit(0)
-if rc != 0:
-    print(f"cuInit(0) failed with CUDA error {rc}", file=sys.stderr)
-    sys.exit(42)
-
 out = subprocess.check_output(
-    ["nvidia-smi", "--query-gpu=index,name,memory.total,compute_cap", "--format=csv,noheader,nounits"],
+    ["nvidia-smi", "--query-gpu=index,uuid,name,memory.total,compute_cap,pstate", "--format=csv,noheader,nounits"],
     text=True,
 ).strip()
 if not out:
@@ -56,10 +53,20 @@ if not out:
 min_mib = int("${MIN_VRAM_GIB}") * 1024 * 0.92
 for line in out.splitlines():
     parts = [p.strip() for p in line.split(",")]
-    print(f"GPU {parts[0]}: {parts[1]} | {parts[2]} MiB | SM {parts[3]}")
-    if float(parts[2]) < min_mib:
-        print(f"VRAM {parts[2]} MiB below required floor {min_mib:.0f} MiB", file=sys.stderr)
+    print(f"GPU {parts[0]} ({parts[1]}): {parts[2]} | {parts[3]} MiB | SM {parts[4]} | pstate={parts[5]}")
+    joined = line.lower()
+    if "requires reset" in joined or "unknown error" in joined or "err!" in joined:
+        print(f"GPU {parts[0]} ({parts[1]}) hardware fault detected: {line}", file=sys.stderr)
         sys.exit(42)
+    if float(parts[3]) < min_mib:
+        print(f"VRAM {parts[3]} MiB below required floor {min_mib:.0f} MiB", file=sys.stderr)
+        sys.exit(42)
+
+lib = ctypes.CDLL("libcuda.so.1")
+rc = lib.cuInit(0)
+if rc != 0:
+    print(f"cuInit(0) failed with CUDA error {rc}", file=sys.stderr)
+    sys.exit(42)
 PY
 
 if [[ -z "$RECIPE_ID" ]]; then
