@@ -7,6 +7,7 @@ Usage:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -50,8 +51,41 @@ FORBIDDEN_REGEXES: list[tuple[str, re.Pattern[str]]] = [
     ("ipv4_address", re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")),
     ("email_address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
     ("secret_token", re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|tskey-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")),
-    ("private_host_alias", re.compile(r"(?:_omp_ryzen|\bryzen-os\b|\bryzen-qwen\b|\bhx-470\b|\bamgkprod\b|\bg9\b|\bg10\b)", re.IGNORECASE)),
 ]
+
+TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*")
+HOST_HASH_SALT = "alexandria-finops-privacy-v1:"
+# Salted SHA-256 prefixes (24 hex chars) of private host aliases (zero cleartext hostnames in public code)
+HASHED_PRIVATE_HOST_ALIASES: set[str] = {
+    "f391e855ae4d9385bb58a4a8",
+    "e6a2e8ffeaae54d281828718",
+    "d4acb3c9e91e9c26cac1d087",
+    "1da867074161f8d1223daaf7",
+    "571c458c06f7413447db0229",
+    "0122bf80c45ec0eff5e1010e",
+    "bb29c39300166d17b154667d",
+    "8829018ad93cfa196b657ec5",
+    "ba340f43025bcc2039d07ae9",
+}
+
+
+def find_hashed_private_host_aliases(raw_line: str) -> list[str]:
+    hits: list[str] = []
+    for match in TOKEN_RE.finditer(raw_line):
+        raw_tok = match.group(0).lower()
+        candidates = {raw_tok}
+        parts = re.split(r"[-_]", raw_tok)
+        if len(parts) > 1:
+            candidates.update(parts)
+            for i in range(len(parts) - 1):
+                candidates.add(f"{parts[i]}-{parts[i+1]}")
+                candidates.add(f"{parts[i]}_{parts[i+1]}")
+        for tok in candidates:
+            digest = hashlib.sha256((HOST_HASH_SALT + tok).encode("utf-8")).hexdigest()[:24]
+            if digest in HASHED_PRIVATE_HOST_ALIASES:
+                hits.append("privacy_leak_private_host_alias")
+                return hits
+    return hits
 
 FORBIDDEN_KEYS = {
     "prompt",
@@ -138,6 +172,7 @@ def validate_trace(trace: dict[str, Any], raw_line: str) -> list[str]:
         m = pattern.search(raw_line)
         if m:
             errors.append(f"privacy_leak_{label}:{m.group(0)!r}")
+    errors.extend(find_hashed_private_host_aliases(raw_line))
 
     return errors
 
