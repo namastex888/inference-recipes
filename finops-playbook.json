@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2026-12-05",
+  "schema_version": "1.1",
+  "updated_at": "2026-12-06",
   "name": "akasha-finops-playbook",
   "description": "Machine-readable FinOps knowledge, tool contracts, autonomy guardrails, and verifiable trajectory schema transferred from inference-recipes to Akasha's autonomous FinOps agent (running on https://llm.automagik.si/v1 alex-* models) to continuously optimize GPU/token economics and build the training dataset for alex-finops.",
   "runtime_inference": {
@@ -199,6 +199,62 @@
       ]
     }
   ],
+  "smart_strategies": {
+    "policy_name": "lowest_cost_highest_quality_clustering",
+    "owner_mandate": "Continuously consolidate, cluster, scale, descale, and replace active GPU leases so total fleet cost is strictly minimized while preserving or improving verified token quality and latency SLAs.",
+    "quality_floor_hard_guards": [
+      "never_downgrade_kv_precision_below_tier_recipe_minimum",
+      "never_violate_tier_ttft_or_rtt_sla",
+      "require_canary_runner_pass_and_zero_reasoning_leaks_before_cutover",
+      "require_zero_router_refs_before_destroying_replaced_leases",
+      "preserve_protected_anchors_and_min_anchor_gpus"
+    ],
+    "strategies": [
+      {
+        "id": "multi_gpu_consolidation_arbitrage",
+        "route_id": "route_engine_and_packing",
+        "autonomy_tier": "tier_2_propose_with_passkey_promotes_to_tier_3",
+        "trigger": "live_gpu_count_for_sku_gte_2_across_separate_leases",
+        "target_skus": [
+          {
+            "sku_family": "rtx-pro-6000-96gb",
+            "consolidate_at_live_gpus": [2, 4, 8],
+            "compare_against": ["2x_rtx_pro_6000_single_box", "4x_rtx_pro_6000_single_box", "4x_cmp_170hx_fp16kv_when_latency_allows"]
+          },
+          {
+            "sku_family": "rtx-5090-32gb",
+            "consolidate_at_live_gpus": [2, 4, 8],
+            "compare_against": ["2x_rtx_5090_single_box", "4x_rtx_5090_single_box", "1x_rtx_pro_6000_96gb_fp16kv"]
+          },
+          {
+            "sku_family": "cmp-170hx-64gb",
+            "consolidate_at_live_gpus": [2, 4, 8],
+            "compare_against": ["4x_cmp_170hx_single_box", "8x_cmp_170hx_single_box"]
+          }
+        ],
+        "thresholds": {
+          "min_net_savings_pct": 10.0,
+          "min_net_savings_usd_day": 3.0,
+          "max_migration_payback_hours": 4.0,
+          "min_reliability": 0.98
+        },
+        "procedure": [
+          "Whenever live count of any GPU family (e.g., 2+ live RTX PRO 6000s or 2+ live RTX 5090s) spans multiple single-GPU leases, immediately scan cloud markets for a 2x/4x/8x multi-GPU host.",
+          "Compare sum(existing_single_dph) vs candidate multi_dph including boot/weight-pull amortization and shared-disk/RAM benefits (1 weight pull instead of N).",
+          "Also check cross-SKU consolidation that keeps or raises verified quality (e.g., 1x RTX PRO 6000 96GB Pure FP16 KV replacing 2x lower-efficiency leases if $/tok and quality beat).",
+          "If savings >= 10% or >= $3/day with payback <= 4h and identical/better quality & SLA, execute zero-downtime warm swap: provision consolidated box -> cuInit + RTT + canary_runner.py -> admit all ports -> drain single boxes -> destroy single boxes -> log finops_trace_v1."
+        ]
+      },
+      {
+        "id": "elastic_smart_clustering_scale_descale",
+        "route_id": "route_idle_rightsizing",
+        "autonomy_tier": "tier_2_propose_with_passkey_promotes_to_tier_3",
+        "scale_up_rule": "Before renting another standalone 1x GPU when headroom breaches (slot_util > 75% or ttft_p95 breach for 10m), evaluate replacing N separate leases with a single cheaper (N+1)x or (2N)x multi-GPU box.",
+        "scale_down_rule": "When fleet utilization stays below 20% for 20m (or a burst benchmark/lane finishes), descale highest-$/GPU*h burst leases first, or de-consolidate a 2x/4x box back down to a single 1x GPU / cheapest CMP 170HX anchor whenever the smaller shape cuts hourly burn >= 15% without violating SLA.",
+        "continuous_replace_rule": "Every 15m FinOps sweep scores all live non-anchor leases against fresh spot/verified offers and proposes zero-downtime warm replacement whenever net boot-adjusted cost drops >= 10% at equal or higher quality."
+      }
+    ]
+  },
   "tool_contracts": [
     {
       "name": "fleet_inventory_snapshot",
