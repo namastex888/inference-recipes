@@ -15,12 +15,12 @@
     "mirror_repo_urls": [
       "https://github.com/namastex888/inference-recipes"
     ],
-    "recipes_catalog_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/recipes.json",
-    "economics_feed_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/gpu-economics.json",
-    "pools_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/jerry-pools.json",
-    "canaries_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/canaries.json",
-    "scrolls_index_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main/scrolls.json",
-    "canonical_raw_base_url": "https://raw.githubusercontent.com/automagik-si/alexandria/main",
+    "recipes_catalog_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev/recipes.json",
+    "economics_feed_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev/gpu-economics.json",
+    "pools_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev/jerry-pools.json",
+    "canaries_spec_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev/canaries.json",
+    "scrolls_index_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev/scrolls.json",
+    "canonical_raw_base_url": "https://raw.githubusercontent.com/automagik-si/alexandria/dev",
     "live_audit_window": {
       "from": "2026-11-20",
       "to": "2026-12-05",

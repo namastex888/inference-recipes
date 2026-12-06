@@ -44,8 +44,8 @@ Paste the block below directly into **Claude Code, Codex, OMP, or Antigravity** 
 ```text
 Set up the verified Qwen4-35B-A3B consumer-GPU agentic swarm recipe from namastex888/inference-recipes:
 - Recipe ID: qwen4-35b-a3b/rtx-4060-ti-16gb-x2/strata-swarm-6x131k-pipedmtp
-- Machine-readable spec: https://raw.githubusercontent.com/namastex888/inference-recipes/main/recipes.json
-- Full guide: https://github.com/namastex888/inference-recipes/blob/main/models/qwen4/README.md
+- Machine-readable spec: https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json
+- Full guide: https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/README.md
 
 Steps to execute (adapt GPU indices, CUDA arch, and paths to my machine):
 1. Clone https://github.com/namastex888/inference-recipes.git.

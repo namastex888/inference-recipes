@@ -2,9 +2,9 @@
   "schema_version": "1.2",
   "updated_at": "2026-12-05",
   "model": "Qwen/Qwen4-35B-A3B",
-  "recipes_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/recipes.json",
-  "economics_feed_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/gpu-economics.json",
-  "canary_spec_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/canaries.json",
+  "recipes_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json",
+  "economics_feed_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/gpu-economics.json",
+  "canary_spec_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/canaries.json",
   "methodology_note": "Single source of truth for Jerry (GPU & Open-Tokens autonomous pool operator) and LiteLLM/sgl-router tier routing. Every SKU priority, dynamic-headroom scaling trigger, velocity-aware gear selection, and live arbitrage scoring formula is derived from measured receipts in gpu-economics.json v1.1 and 1,440-min Vast.ai supply/bandwidth simulations.",
   "arbitrage_scoring": {
     "description": "Boot-adjusted live offer scoring evaluated every 120s against Vast.ai market API.",

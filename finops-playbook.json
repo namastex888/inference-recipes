@@ -17,11 +17,11 @@
     ]
   },
   "knowledge_sources": {
-    "gpu_economics_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/gpu-economics.json",
-    "jerry_pools_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/jerry-pools.json",
-    "canaries_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/canaries.json",
-    "recipes_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/recipes.json",
-    "alex_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/main/alex-catalog.json"
+    "gpu_economics_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/gpu-economics.json",
+    "jerry_pools_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/jerry-pools.json",
+    "canaries_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/canaries.json",
+    "recipes_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json",
+    "alex_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/alex-catalog.json"
   },
   "core_principles": [
     "Protect 100% uptime and warm headroom on the highest-demand tiers (alex-eco, alex-fast, alex-voice).",

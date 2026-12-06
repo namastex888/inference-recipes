@@ -69,7 +69,7 @@ For automated demand-driven GPU fleets (such as **Jerry** + **Arca Token Farm**)
 - **[`jerry-pools.json`](jerry-pools.json)** — Machine-readable 5-tier pool policy (`qwen4-fast`, `qwen4-swarm`, `qwen4-eco`, `qwen4-vision`, **`qwen4-voice`** for sub-100ms [Pipecat Voice AI](models/qwen4/client-profiles/pipecat/README.md)), exact Vast.ai SKU filter queries, dynamic-headroom scaling, zero-cold-start (`min_anchor_gpus=1` + Warm Standby `N+1`), and credit-pool guardrails.
 - **[`canaries.json`](canaries.json)** + **[`tools/worker-images/`](tools/worker-images/README.md)** — Deterministic 3-prompt admission & stealth health canary gate (`canary_runner.py`) plus pre-baked multi-arch (`sm_80;sm_89;sm_120`) Strata & SGLang OCI worker build specs (`< 120 s` time-to-ready).
 
-Coding agents and benchmark leaderboards (such as [Realism-Bench](https://realism.automagik.si)) can resolve all feeds directly from `https://raw.githubusercontent.com/namastex888/inference-recipes/main/{recipes,gpu-economics,jerry-pools,canaries}.json`.
+Coding agents and benchmark leaderboards (such as [Realism-Bench](https://realism.automagik.si)) can resolve all feeds directly from `https://raw.githubusercontent.com/namastex888/inference-recipes/dev/{recipes,gpu-economics,jerry-pools,canaries}.json`.
 
 ---
 

@@ -41,7 +41,7 @@ def default_spec_path() -> str:
     for candidate in candidates:
         if candidate.is_file():
             return str(candidate)
-    return "https://raw.githubusercontent.com/namastex888/inference-recipes/main/canaries.json"
+    return "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/canaries.json"
 
 
 def build_haystack_messages(cfg: dict[str, Any]) -> list[dict[str, str]]:
