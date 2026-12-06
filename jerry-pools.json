@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2",
-  "updated_at": "2026-12-05",
+  "schema_version": "1.3",
+  "updated_at": "2026-12-06",
   "model": "Qwen/Qwen4-35B-A3B",
   "recipes_catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json",
   "economics_feed_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/gpu-economics.json",
@@ -50,7 +50,18 @@
     "target_time_to_ready_s": 120,
     "blacklist_machine_hours_on_fail": 24,
     "overlay_tag": "tag:gpu-worker",
-    "allowed_inbound_ports": [8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009]
+    "allowed_inbound_ports": [
+      8000,
+      8001,
+      8002,
+      8003,
+      8004,
+      8005,
+      8006,
+      8007,
+      8008,
+      8009
+    ]
   },
   "pools": [
     {
@@ -73,7 +84,9 @@
         "min_anchor_gpus": 1,
         "assignment": "one_gpu_per_active_user",
         "warm_standby_gpus": 1,
-        "unified_standby_shared_with": ["qwen4-swarm"],
+        "unified_standby_shared_with": [
+          "qwen4-swarm"
+        ],
         "multi_gpu_host_packing": {
           "enabled": true,
           "min_active_users_to_pack_2x": 2,
@@ -92,7 +105,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-dedicated-6x131k",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-w24-batch24",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX 5090"],
+          "vast_gpu_names": [
+            "RTX 5090"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 30,
           "min_host_ram_gib": 48,
@@ -100,7 +115,7 @@
           "expected_solo_tps": 391.3,
           "expected_burst_tps": 567.5,
           "expected_prefill_tps": 6893.9,
-          "target_max_dph_usd": 0.70,
+          "target_max_dph_usd": 0.7,
           "swap_cheaper_threshold_pct": 20
         },
         {
@@ -109,7 +124,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/strata-w24-batch24",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/strata-w24-batch24",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX PRO 5000"],
+          "vast_gpu_names": [
+            "RTX PRO 5000"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 45,
           "min_host_ram_gib": 48,
@@ -117,7 +134,7 @@
           "expected_solo_tps": 303.9,
           "expected_burst_tps": 413.2,
           "expected_prefill_tps": 5156.9,
-          "target_max_dph_usd": 0.80,
+          "target_max_dph_usd": 0.8,
           "swap_cheaper_threshold_pct": 20
         },
         {
@@ -126,7 +143,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-4090-48gb/strata-w24-batch24",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-4090-48gb/strata-w24-batch24",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX 4090"],
+          "vast_gpu_names": [
+            "RTX 4090"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 45,
           "min_host_ram_gib": 48,
@@ -134,15 +153,15 @@
           "expected_solo_tps": 276.9,
           "expected_burst_tps": 375.0,
           "expected_prefill_tps": 5131.8,
-          "target_max_dph_usd": 0.60,
+          "target_max_dph_usd": 0.6,
           "swap_cheaper_threshold_pct": 20
         }
       ]
     },
     {
       "id": "qwen4-swarm",
-      "display_name": "Qwen4 Swarm (Dedicated Agentic 6×131K)",
-      "description": "Dedicated 6×131K parallel agentic swarm rig delivering >100 tok/s per stream for multi-subagent coding, /teamwork, and Realism-Bench runs.",
+      "display_name": "Qwen4 Swarm (Dedicated Agentic 6\u00d7131K)",
+      "description": "Dedicated 6\u00d7131K parallel agentic swarm rig delivering >100 tok/s per stream for multi-subagent coding, /teamwork, and Realism-Bench runs.",
       "mode": "dedicated_swarm",
       "litellm_model_alias": "qwen4-swarm",
       "alex_variant_alias": "alex-swarm",
@@ -171,7 +190,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-dedicated-6x131k",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-w24-batch24",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX 5090"],
+          "vast_gpu_names": [
+            "RTX 5090"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 30,
           "min_host_ram_gib": 48,
@@ -179,7 +200,7 @@
           "expected_solo_tps": 391.3,
           "expected_swarm_c6_tps": 664.7,
           "expected_swarm_per_stream_tps": 117.7,
-          "target_max_dph_usd": 0.70
+          "target_max_dph_usd": 0.7
         },
         {
           "priority": 2,
@@ -187,7 +208,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-5070-ti-16gb-x2/strata-swarm-6x131k-pipedmtp",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-5070-ti-16gb-x2/strata-swarm-6x131k-pipedmtp",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX 5070 Ti"],
+          "vast_gpu_names": [
+            "RTX 5070 Ti"
+          ],
           "num_gpus": 2,
           "min_vram_gib_per_gpu": 15,
           "min_host_ram_gib": 48,
@@ -203,7 +226,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/sglang-nvfp4-s64",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/sglang-nvfp4-s64",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX PRO 5000"],
+          "vast_gpu_names": [
+            "RTX PRO 5000"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 45,
           "min_host_ram_gib": 48,
@@ -211,14 +236,14 @@
           "expected_solo_tps": 148.9,
           "expected_swarm_c16_tps": 1328.5,
           "expected_swarm_per_stream_tps": 92.6,
-          "target_max_dph_usd": 0.80
+          "target_max_dph_usd": 0.8
         }
       ]
     },
     {
       "id": "qwen4-eco",
       "display_name": "Qwen4 Eco (Shared Transparent Pool)",
-      "description": "Ultra-low-cost transparent multi-user shared pool (min_anchor=1 always hot) backed by SGLang SM80 CMP 170HX ($0.039-$0.045/1M) and Blackwell PRO 6000/5000 with cache-aware prefix routing.",
+      "description": "Ultra-low-cost transparent multi-user shared pool (Priority 0 Self-Hosted Contributor -> Brazil-First PRO 6000 96GB Pure BF16 KV + A100-SXM4-80GB $0.0610/1M out / CMP 170HX $0.045/1M out).",
       "mode": "shared",
       "litellm_model_alias": "qwen4-eco",
       "alex_variant_alias": "alex-eco",
@@ -235,20 +260,25 @@
       "scaling": {
         "scale_to_zero": false,
         "min_anchor_gpus": 1,
-        "anchor_sku_priority": ["cmp-170hx-64gb"],
+        "anchor_sku_priority": [
+          "cmp-170hx-64gb"
+        ],
         "scale_up_sustained_s": 60,
         "scale_up_cooldown_s": 120,
         "headroom_policy": {
           "type": "dynamic_cushion",
           "min_cushion_slots": 16,
-          "cushion_pct_of_capacity": 0.10,
+          "cushion_pct_of_capacity": 0.1,
           "note": "Triggers scale-up when active_streams > eff_cap - max(16, floor(0.10 * eff_cap)), avoiding premature PRO 6000 scale-ups at cap>=192."
         },
         "velocity_gear_policy": {
           "steep_ramp_streams_per_min": 6.0,
           "gentle_overflow_max_deficit_slots": 56,
           "bulk_surge_min_deficit_slots": 130,
-          "gentle_gear1_skus": ["cmp-170hx-64gb", "rtx-pro-5000-48gb"],
+          "gentle_gear1_skus": [
+            "cmp-170hx-64gb",
+            "rtx-pro-5000-48gb"
+          ],
           "steep_or_heavy_gear2_sku": "rtx-pro-6000-maxq-96gb",
           "bulk_viral_gear3_multi_gpu": {
             "gpu_slug": "rtx-pro-6000-maxq-96gb",
@@ -280,7 +310,9 @@
           "recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/sglang-sm80-bf16kv",
           "economics_recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/sglang-sm80-bf16kv",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["CMP 170HX"],
+          "vast_gpu_names": [
+            "CMP 170HX"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 60,
           "min_host_ram_gib": 48,
@@ -290,16 +322,43 @@
           "sweet_spot_concurrency": 64,
           "expected_per_stream_at_sweet_spot_tps": 44.1,
           "expected_mtok_per_hr": 9.61,
-          "target_max_dph_usd": 0.50,
+          "target_max_dph_usd": 0.5,
           "note": "Always enforce gpu_ram>=60 to exclude 40GB CMP 170HX variants."
         },
         {
           "priority": 2,
+          "gpu_slug": "a100-sxm4-80gb",
+          "recipe_id": "qwen4-35b-a3b/a100-sxm4-80gb/sglang-sm80-nvfp4-bf16kv",
+          "economics_recipe_id": "qwen4-35b-a3b/a100-sxm4-80gb/sglang-sm80-nvfp4-bf16kv",
+          "worker_image": "ghcr.io/automagik-si/arca-alex-node:sglang-1.0.0-jit-fatbin",
+          "vast_gpu_names": [
+            "A100 SXM4"
+          ],
+          "num_gpus": 1,
+          "min_vram_gib_per_gpu": 78,
+          "min_host_ram_gib": 64,
+          "vast_query": "gpu_name=\"A100 SXM4\" gpu_ram>=78 num_gpus=1 rentable=true verified=true reliability>=0.97 inet_down>=800",
+          "expected_solo_tps": 104.5,
+          "roofline_1302_384_out_tps": 2210.0,
+          "roofline_1302_384_tot_tps": 9706.6,
+          "sweet_spot_concurrency": 141,
+          "expected_per_stream_at_sweet_spot_tps": 20.5,
+          "roofline_1302_384_wh_per_1m_out": 47.1,
+          "roofline_1302_384_usd_per_1m_out": 0.061,
+          "target_max_dph_usd": 0.65,
+          "note": "LIVE VERIFIED #1 UNCACHED API COST KING (2026-12-06, 1,302/384 roofline): $0.0610/1M out ($0.0139/1M tot) @ $0.485/h spot with Pure BF16 KV (1.23M KV, 141 slots) + SM80 precompiled JIT cache (13 MB)."
+        },
+        {
+          "priority": 3,
           "gpu_slug": "rtx-pro-6000-maxq-96gb",
-          "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-nvfp4-s128",
-          "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-nvfp4-s128",
-          "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX PRO 6000 Max-Q", "RTX PRO 6000 WS", "RTX PRO 6000 S"],
+          "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+          "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+          "worker_image": "ghcr.io/automagik-si/arca-alex-node:sglang-1.0.0-jit-fatbin",
+          "vast_gpu_names": [
+            "RTX PRO 6000 Max-Q",
+            "RTX PRO 6000 WS",
+            "RTX PRO 6000 S"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 90,
           "min_host_ram_gib": 48,
@@ -308,17 +367,23 @@
           "expected_saturated_tps": 5306.7,
           "sweet_spot_concurrency": 128,
           "expected_per_stream_at_sweet_spot_tps": 43.1,
-          "expected_mtok_per_hr": 19.10,
-          "target_max_dph_usd": 1.40,
-          "note": "Matches all 3 Vast.ai 96GB Blackwell workstation names (Max-Q, WS, S) while excluding GB10."
+          "expected_mtok_per_hr": 19.1,
+          "target_max_dph_usd": 1.4,
+          "note": "BRAZIL-FIRST PRODUCTION ANCHOR (2026-12-06): SGLang v1.0.0 SM120 NVFP4 + Pure BF16 KV (1.59M KV, 183 slots) + Native Vision! Verified 2,870.3 out / 12,607.3 tot tok/s @ c=160 (1,302/384 roofline, 41.4 Wh/1M, $0.1310/1M out @ $1.354/h BR OD), 11ms BR RTT.",
+          "roofline_1302_384_out_tps": 2870.3,
+          "roofline_1302_384_tot_tps": 12607.3,
+          "roofline_1302_384_wh_per_1m_out": 41.4,
+          "roofline_1302_384_usd_per_1m_out": 0.131
         },
         {
-          "priority": 3,
+          "priority": 4,
           "gpu_slug": "rtx-pro-5000-48gb",
           "recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/sglang-nvfp4-s64",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-5000-48gb/sglang-nvfp4-s64",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX PRO 5000"],
+          "vast_gpu_names": [
+            "RTX PRO 5000"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 45,
           "min_host_ram_gib": 48,
@@ -365,26 +430,50 @@
       "sku_candidates": [
         {
           "priority": 1,
+          "gpu_slug": "rtx-pro-6000-maxq-96gb",
+          "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+          "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+          "worker_image": "ghcr.io/automagik-si/arca-alex-node:sglang-1.0.0-jit-fatbin",
+          "vast_gpu_names": [
+            "RTX PRO 6000 Max-Q",
+            "RTX PRO 6000 WS",
+            "RTX PRO 6000 S"
+          ],
+          "num_gpus": 1,
+          "min_vram_gib_per_gpu": 90,
+          "min_host_ram_gib": 64,
+          "vast_query": "gpu_ram>=90 gpu_name!=\"GB10\" num_gpus=1 rentable=true verified=true reliability>=0.98 inet_down>=800 cuda_max_good>=12.8",
+          "expected_solo_tps": 168.3,
+          "expected_png_ttft_ms": 320,
+          "target_max_dph_usd": 1.45,
+          "note": "BRAZIL-FIRST PRODUCTION VISION + MAIN ANCHOR (2026-12-06): SGLang v1.0.0 SM120 NVFP4 + Pure BF16 KV (1.59M KV, 183 slots) + Native Inline Vision \u2014 320.3ms PNG canary, 122.9ms text TTFT, 11ms BR RTT."
+        },
+        {
+          "priority": 2,
           "gpu_slug": "cmp-170hx-64gb",
           "recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/tqllm-vision-bf16",
           "economics_recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/strata-6x131k-fp16kv",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:tqllm-2.0.0-vision",
-          "vast_gpu_names": ["CMP 170HX"],
+          "vast_gpu_names": [
+            "CMP 170HX"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 60,
           "min_host_ram_gib": 32,
           "vast_query": "gpu_name=\"CMP 170HX\" gpu_ram>=60 num_gpus=1 rentable=true verified=true reliability>=0.97 inet_down>=350",
           "expected_solo_tps": 106.1,
           "expected_png_ttft_ms": 240,
-          "target_max_dph_usd": 0.50
+          "target_max_dph_usd": 0.5
         },
         {
-          "priority": 2,
+          "priority": 3,
           "gpu_slug": "rtx-4060-ti-16gb-x2",
           "recipe_id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-swarm-vision-hicache-s16",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-maxtps-s64",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX 4060 Ti"],
+          "vast_gpu_names": [
+            "RTX 4060 Ti"
+          ],
           "num_gpus": 2,
           "min_vram_gib_per_gpu": 15,
           "min_host_ram_gib": 48,
@@ -405,12 +494,17 @@
       "router_backend": "sgl_router_cache_aware",
       "router_port": 4103,
       "strict_isolation": {
-        "never_share_gpu_with_pools": ["qwen4-eco", "qwen4-swarm", "qwen4-fast", "qwen4-vision"],
+        "never_share_gpu_with_pools": [
+          "qwen4-eco",
+          "qwen4-swarm",
+          "qwen4-fast",
+          "qwen4-vision"
+        ],
         "co_location_allowed_on_separate_gpu_of_2x_host": {
           "enabled": true,
           "gpu_0_pool": "qwen4-voice",
           "gpu_1_pool": "qwen4-fast",
-          "note": "Allows renting 1x 2x RTX 5090 low-RTT US host ($1.01/h = $0.507/GPU) with GPU 0 strictly dedicated to qwen4-voice and GPU 1 strictly dedicated to qwen4-fast Warm Standby (zero GPU contention, single weight pull)."
+          "note": "BRAZIL-FIRST LIVE PRODUCTION PATTERN (2026-12-06): 1x 2x RTX 5090 Brazil On-Demand ($1.469/h GPU base, 99.1% rel, PCIe Gen5 x16 57 GB/s) runs GPU 0 (:8000) Strata CUDA 13.0 SM120 Pure FP16 KV 8x8K (94.0ms BR TTFT, 129.2ms TTFS, 413.8 tok/s, 0 reasoning bleed) and GPU 1 (:8001) Strata 6x131K Fast/memory_decide (130.1ms median JSON round-trip, <500ms SLA PASS, 462.6 tok/s)."
         }
       },
       "gateway_enforced_defaults": {
@@ -423,13 +517,37 @@
         "hard_max_tokens": 384,
         "prefill_chunk_size": 512,
         "http2_keepalive": true,
-        "async_memory_compactor_pool": "qwen4-eco"
+        "async_memory_compactor_pool": "qwen4-eco",
+        "use_chat_completions_api": true,
+        "reasoning_effort": "none"
       },
       "network_rtt_policy": {
-        "preferred_country_codes": ["US", "BR", "CA", "DE", "NL", "GB", "FR", "PT", "ES", "CZ"],
-        "excluded_high_rtt_for_americas": ["CN", "HK", "VN", "KR", "JP", "SG", "AU"],
+        "preferred_country_codes": [
+          "BR",
+          "US",
+          "CA",
+          "DE",
+          "NL",
+          "GB",
+          "FR",
+          "PT",
+          "ES",
+          "CZ"
+        ],
+        "excluded_high_rtt_for_americas": [
+          "CN",
+          "HK",
+          "VN",
+          "KR",
+          "JP",
+          "SG",
+          "AU"
+        ],
         "require_active_rtt_probe": true,
-        "excluded_spoofed_geo_ip_prefixes": ["179.253.", "179.255."],
+        "excluded_spoofed_geo_ip_prefixes": [
+          "179.253.",
+          "179.255."
+        ],
         "max_probe_rtt_ms": 80,
         "max_probe_rtt_ms_from_br": 180,
         "note": "Never trust self-reported Vast.ai geolocation alone (some CN hosts spoof 'California, US' with 350ms RTT & Chinese apt mirrors). Actively probe RTT before admission."
@@ -467,8 +585,10 @@
           "gpu_slug": "rtx-5090-32gb",
           "recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-voice-16x8k-fp16kv",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/strata-w24-batch24",
-          "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin",
-          "vast_gpu_names": ["RTX 5090"],
+          "worker_image": "ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-cu130-fatbin",
+          "vast_gpu_names": [
+            "RTX 5090"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 30,
           "min_host_ram_gib": 48,
@@ -477,8 +597,8 @@
           "expected_first_sentence_ms": 93,
           "expected_solo_tps": 464.3,
           "estimated_live_pipecat_calls_per_gpu": 60,
-          "target_max_dph_usd": 0.70,
-          "note": "LIVE VERIFIED #1 WINNER on RTX 5090 (2026-12-05): 18s cold boot, 69.9ms warm TTFT, 92.6ms time-to-first-spoken-sentence (3.6x faster than SGLang 330.9ms!), 464-519 tok/s decode, 131ms native OpenAI tool_calls."
+          "target_max_dph_usd": 0.7,
+          "note": "BRAZIL-FIRST LIVE PRODUCTION WINNER (2026-12-06): Strata v0.2.28 CUDA 13.0 SM120 (120a-real FP4 decode), Pure FP16 KV 8x8K, STRATA_PIPED_MTP=0, prefill=512. Verified live over Brazil Tailscale: 24s cold boot, 94.0ms median TTFT, 129.2ms TTFS (96.8ms short), 413.8 tok/s median (456.4 peak), 0 reasoning tokens, c=4 concurrent PASS!"
         },
         {
           "priority": 2,
@@ -487,7 +607,9 @@
           "recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/sglang-voice-8k-bf16kv",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-5090-32gb/sglang-nvfp4-s64",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX 5090"],
+          "vast_gpu_names": [
+            "RTX 5090"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 30,
           "min_host_ram_gib": 48,
@@ -496,7 +618,7 @@
           "expected_first_sentence_ms": 305,
           "expected_solo_tps": 191.6,
           "estimated_live_pipecat_calls_per_gpu": 150,
-          "target_max_dph_usd": 0.70,
+          "target_max_dph_usd": 0.7,
           "note": "Fallback SGLang voice worker: Pure BF16 KV 8K, LPM RadixAttention, --tool-call-parser qwen4 (measured 120-148ms warm TTFT / 305-331ms first sentence)."
         },
         {
@@ -506,7 +628,11 @@
           "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-voice-16k-bf16kv",
           "economics_recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-nvfp4-s128",
           "worker_image": "ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120",
-          "vast_gpu_names": ["RTX PRO 6000 Max-Q", "RTX PRO 6000 WS", "RTX PRO 6000 S"],
+          "vast_gpu_names": [
+            "RTX PRO 6000 Max-Q",
+            "RTX PRO 6000 WS",
+            "RTX PRO 6000 S"
+          ],
           "num_gpus": 1,
           "min_vram_gib_per_gpu": 90,
           "min_host_ram_gib": 48,
@@ -516,10 +642,36 @@
           "expected_solo_tps": 175.4,
           "expected_cold_2k_ttft_ms": 188,
           "estimated_live_pipecat_calls_per_gpu": 500,
-          "target_max_dph_usd": 1.50,
+          "target_max_dph_usd": 1.5,
           "note": "High-concurrency voice call center scale-out: 10,647 tok/s prefill, Pure BF16 KV 16K, 500+ concurrent live Pipecat calls/GPU."
         }
       ]
     }
-  ]
+  ],
+  "self_hosted_contributor_tier": {
+    "priority": 0,
+    "display_name": "Priority 0 \u2014 Self-Hosted GPU Contributor ('Minerar Token' Open-Tokens Rev-Share Pool)",
+    "description": "Zero cloud rent ($0.00/h) contributor nodes connected via Tailscale overlay and metered per-request in LiteLLM -> ClickHouse/Lens for transparent Open-Tokens revenue share.",
+    "turnkey_worker_image": "ghcr.io/automagik-si/arca-alex-node:sglang-1.0.0-jit-fatbin",
+    "required_telemetry_tags": [
+      "contributor_id",
+      "node_id",
+      "recipe_id"
+    ],
+    "quality_floor": "Pure BF16/FP16 KV required (no Q4_0 KV on main/voice tiers after 5-point quantization curve verification).",
+    "dogfood_node_0_reference": {
+      "gpu_public": "2x NVIDIA GeForce RTX 4060 Ti 16GB (32 GiB VRAM, Ada SM89)",
+      "recipe_id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-v1-nvfp4-bf16kv-contributor",
+      "kv_dtype": "bfloat16",
+      "measured_peak_tps": 588.6,
+      "cloud_rent_usd_per_hr": 0.0,
+      "region": "BR"
+    },
+    "jit_cold_start_moat": {
+      "sm80_archive_mb": 13,
+      "sm120_archive_mb": 31,
+      "cold_boot_s_without_cache": "476-519s",
+      "warm_boot_s_with_cache": "95-105s"
+    }
+  }
 }

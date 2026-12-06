@@ -1,11 +1,12 @@
 # Pre-baked multi-arch Strata v0.2.28 worker image (SM80 Ampere + SM89 Ada + SM120 Blackwell)
-# Eliminates 8-10 min cold-start CUDA builds on ephemeral Vast.ai hosts (target < 120s boot-to-canary!).
+# Uses CUDA 13.0 (required for SM120 120a-real hardware FP4 decode & long-prompt stability #220/#224!)
+# Eliminates 8-10 min cold-start CUDA builds on ephemeral Vast.ai hosts (target < 30s boot-to-canary!).
 #
 # Build:
 #   docker build -f tools/worker-images/Dockerfile.strata \
-#     -t ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin .
+#     -t ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-cu130-fatbin .
 
-FROM nvidia/cuda:12.8.1-devel-ubuntu24.04 AS builder
+FROM nvidia/cuda:13.0.0-devel-ubuntu24.04 AS builder
 
 ARG STRATA_REPO="https://github.com/namastex888/Strata.git"
 ARG STRATA_REF="official-fix/evict-deferred-batch-graphs"
@@ -27,12 +28,13 @@ RUN cmake -S engine -B build-q4lite -G Ninja \
       -DCMAKE_CUDA_ARCHITECTURES="${CUDA_ARCHS}" \
     && cmake --build build-q4lite --target strata -j"$(nproc)"
 
-FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04 AS runtime
+FROM nvidia/cuda:13.0.0-runtime-ubuntu24.04 AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-pip ca-certificates curl \
     && pip3 install --no-cache-dir --break-system-packages \
-      "huggingface_hub>=0.28.0" "hf_transfer>=0.1.9" "fastapi" "uvicorn" "aiohttp" \
+      "huggingface_hub>=0.28.0" "hf_transfer>=0.1.9" \
+      "fastapi" "uvicorn" "aiohttp" "regex" "jinja2" "aiofiles" "python-multipart" \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/strata

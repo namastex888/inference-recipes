@@ -2,14 +2,18 @@
 
 This folder holds the reproducible OCI worker build specs, unified fail-fast entrypoint, and zero-dependency 3-prompt canary gate consumed by **Jerry** (Akasha GPU & Open-Tokens pool manager) and **Arca** (`sgl-router` + LiteLLM).
 
-## Why Pre-Baked Images Matter
-Building Strata CUDA fatbins or installing SGLang + patches on a fresh ephemeral cloud GPU takes `8–12 min`, destroying demand-driven autoscaling ROI. Pre-baking `SM80;SM89;SM120` binaries + patches + `hf_transfer` cuts time-to-ready to **`< 120 seconds`**.
+## Why Pre-Baked Images & JIT Caches Matter
+Building Strata CUDA 13.0 fatbins or compiling SGLang SM80/SM100/SM120 Triton/TorchInductor/FlashInfer kernels from scratch takes **`8–12 min`** (`518.8 s` measured on `A100-SXM4-80GB`, `490 s` on `B200 180GB`, `476 s` on `RTX PRO 6000 96GB`), destroying demand-driven autoscaling ROI.
+Pre-baking `SM80;SM89;SM100;SM120` binaries + patches + architecture JIT caches (`sglang-jit-sm80.tgz` `13 MB`, `sglang-jit-sm120.tgz` `31 MB`) slashes warm time-to-ready **`5–8×`** (`~100 s` SGLang, `24 s` Strata!).
 
 ## Images
 | Image Tag | Architectures | Engine & Patches | Target Tiers (`jerry-pools.json`) |
 |---|---|---|---|
-| `ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-fatbin` | `sm_80`, `sm_89`, `sm_120` | Strata `v0.2.28` (`q4_lite`, `evict-fix`, `STRATA_PIPED_MTP` auto-set by GPU count) | `qwen4-fast`, `qwen4-swarm` |
-| `ghcr.io/automagik-si/arca-llm-worker:sglang-pr55182-sm80-sm89-sm120` | `sm_80`, `sm_89`, `sm_120` | SGLang `1.0` + PR `#55182` + [`apply_patches.py`](../../models/qwen4/patches/sglang-sm89/apply_patches.py) (incl. SM80 bit-exact FP8 PLE patch!) | `qwen4-eco`, `qwen4-swarm` |
+| `ghcr.io/automagik-si/arca-llm-worker:strata-v0.2.28-cu130-fatbin` | `sm_80`, `sm_89`, `sm_120` | Strata `v0.2.28` CUDA `13.0` (`q4_lite`, `120a-real` FP4, `evict-fix`, `STRATA_PIPED_MTP` auto-set) | `qwen4-voice`, `qwen4-fast`, `qwen4-swarm` |
+| `ghcr.io/automagik-si/arca-alex-node:sglang-1.0.0-jit-fatbin` | `sm_80`, `sm_89`, `sm_100`, `sm_120` | SGLang `1.0.0` + CUDA `13.0.88` + [`apply_patches.py`](../../models/qwen4/patches/sglang-sm89/apply_patches.py) + pre-baked JIT cache + contributor telemetry tags | **Priority 0 Self-Hosted Contributors ("Minerar Token")**, `qwen4-eco`, `qwen4-vision`, `qwen4-swarm` |
+
+## Self-Hosted GPU Contributor ("Minerar Token" — Priority 0)
+Any workstation or homelab GPU (Dogfood #0: `2× RTX 4060 Ti 16GB`, Pure BF16 KV, `588.6 tok/s`, `$0.00/h` cloud rent) can join the Arca Open-Tokens pool with one command by setting `ARCA_CONTRIBUTOR_ID`, `ARCA_NODE_ID`, and `ARCA_RECIPE_ID`. Every completed request is attributed in LiteLLM → ClickHouse/Lens for transparent Open-Tokens rev-share while enforcing our **Pure BF16/FP16 KV** quality floor.
 
 ## Build Commands (Run from Repo Root)
 ```bash

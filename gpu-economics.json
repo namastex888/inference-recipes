@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1",
-  "updated_at": "2026-12-05",
+  "schema_version": "1.2",
+  "updated_at": "2026-12-06",
   "model": "Qwen/Qwen4-35B-A3B",
   "catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json",
   "methodology_note": "All throughput, TTFT, and GPU power values are directly measured receipts (200 ms nvidia-smi telemetry, temperature=1.0, reasoning_effort=high on coding workloads; Open Tokens = tokens produced by open-weight models during inference, never a tradable crypto token). Entries without a completed Realism-Bench v2.0 run set bench=null rather than fabricating scores.",
@@ -8,7 +8,7 @@
     "kwh_rate_usd": 0.15,
     "power_overhead": 1.1,
     "horizon_months": 24,
-    "residual_pct": 0.30,
+    "residual_pct": 0.3,
     "rent_idle_factor": 1.3,
     "rent_storage_usd_month": 5,
     "local_cache_miss_rate": 0.05,
@@ -16,7 +16,7 @@
   },
   "gpus": {
     "rtx-4060-ti-16gb-x2": {
-      "name": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+      "name": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
       "arch": "Ada SM89",
       "vram_gib_total": 32,
       "tdp_watts_total": 330,
@@ -26,10 +26,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "approx",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1× RTX 4060 Ti 16GB ($0.073–$0.104/h) × 2 approx; retail/used GPU street $450 each"
+      "price_source": "Vast.ai verified 1\u00d7 RTX 4060 Ti 16GB ($0.073\u2013$0.104/h) \u00d7 2 approx; retail/used GPU street $450 each"
     },
     "rtx-5070-ti-16gb-x2": {
-      "name": "2× NVIDIA GeForce RTX 5070 Ti 16GB",
+      "name": "2\u00d7 NVIDIA GeForce RTX 5070 Ti 16GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 32,
       "tdp_watts_total": 560,
@@ -40,10 +40,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 2× RTX 5070 Ti 16GB measured host ($0.363/h GPU base; live market floor $0.320/h); street $775 each"
+      "price_source": "Vast.ai verified 2\u00d7 RTX 5070 Ti 16GB measured host ($0.363/h GPU base; live market floor $0.320/h); street $775 each"
     },
     "rtx-5090-32gb": {
-      "name": "1× NVIDIA GeForce RTX 5090 32GB",
+      "name": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 32,
       "tdp_watts_total": 575,
@@ -54,10 +54,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1× RTX 5090 32GB measured host ($0.567/h GPU base; live market floor $0.467/h); street $2,200"
+      "price_source": "Vast.ai verified 1\u00d7 RTX 5090 32GB measured host ($0.567/h GPU base; live market floor $0.467/h); street $2,200"
     },
     "rtx-4090-48gb": {
-      "name": "1× NVIDIA GeForce RTX 4090 48GB (Modded VRAM)",
+      "name": "1\u00d7 NVIDIA GeForce RTX 4090 48GB (Modded VRAM)",
       "arch": "Ada SM89",
       "vram_gib_total": 48,
       "tdp_watts_total": 300,
@@ -68,10 +68,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1× RTX 4090 48GB measured host ($0.481/h GPU base; live market floor $0.401/h); aftermarket 48GB mod street ~$2,800"
+      "price_source": "Vast.ai verified 1\u00d7 RTX 4090 48GB measured host ($0.481/h GPU base; live market floor $0.401/h); aftermarket 48GB mod street ~$2,800"
     },
     "rtx-pro-5000-48gb": {
-      "name": "1× NVIDIA RTX PRO 5000 Blackwell 48GB",
+      "name": "1\u00d7 NVIDIA RTX PRO 5000 Blackwell 48GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 48,
       "tdp_watts_total": 300,
@@ -82,10 +82,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1× RTX PRO 5000 48GB measured host ($0.609/h GPU base; live market floor $0.607/h); workstation street ~$4,500"
+      "price_source": "Vast.ai verified 1\u00d7 RTX PRO 5000 48GB measured host ($0.609/h GPU base; live market floor $0.607/h); workstation street ~$4,500"
     },
     "rtx-pro-6000-maxq-96gb": {
-      "name": "1× NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+      "name": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 96,
       "tdp_watts_total": 280,
@@ -97,10 +97,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1× RTX PRO 6000 Max-Q 96GB measured host ($1.221/h GPU base; live Vast floor $1.000/h; RunPod Community $0.89/h); workstation street ~$8,500"
+      "price_source": "Vast.ai verified 1\u00d7 RTX PRO 6000 Max-Q 96GB measured host ($1.221/h GPU base; live Vast floor $1.000/h; RunPod Community $0.89/h); workstation street ~$8,500"
     },
     "cmp-170hx-64gb": {
-      "name": "1× NVIDIA CMP 170HX 64GB HBM2e (GA100 Mining)",
+      "name": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e (GA100 Mining)",
       "arch": "Ampere SM80",
       "vram_gib_total": 64,
       "tdp_watts_total": 250,
@@ -111,7 +111,34 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai 4× CMP 170HX 64GB cluster per-GPU ($0.431/h; live 1× floor $0.373/h); secondary salvage broker estimate ~$1,200 (no retail MSRP)"
+      "price_source": "Vast.ai 4\u00d7 CMP 170HX 64GB cluster per-GPU ($0.431/h; live 1\u00d7 floor $0.373/h); secondary salvage broker estimate ~$1,200 (no retail MSRP)"
+    },
+    "a100-sxm4-80gb": {
+      "name": "1\u00d7 NVIDIA A100-SXM4-80GB (HBM2e 2,039 GB/s)",
+      "arch": "Ampere SM80",
+      "vram_gib_total": 80,
+      "tdp_watts_total": 400,
+      "config_price_usd": 12000,
+      "host_rig_price_usd": 2000,
+      "rent_usd_per_hr": 0.485,
+      "rent_all_in_usd_per_hr": 0.594,
+      "rent_kind": "spot_interruptible",
+      "rent_sku_match": "exact",
+      "price_as_of": "2026-12-06",
+      "price_source": "Vast.ai live measured 1\u00d7 A100-SXM4-80GB ($0.485/h GPU spot, $0.594/h all-in incl. disk)"
+    },
+    "b200-180gb": {
+      "name": "1\u00d7 NVIDIA B200 180GB (HBM3e 8,000 GB/s)",
+      "arch": "Blackwell SM100",
+      "vram_gib_total": 180,
+      "tdp_watts_total": 1000,
+      "config_price_usd": 38000,
+      "host_rig_price_usd": 4000,
+      "rent_usd_per_hr": 5.005,
+      "rent_kind": "spot_interruptible",
+      "rent_sku_match": "exact",
+      "price_as_of": "2026-12-06",
+      "price_source": "Vast.ai live measured 1\u00d7 NVIDIA B200 180GB ($5.005/h GPU spot)"
     }
   },
   "entries": [
@@ -642,6 +669,257 @@
           "solo": 180.3,
           "saturated": 244.6
         }
+      },
+      "bench": null
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/a100-sxm4-80gb/sglang-sm80-nvfp4-bf16kv",
+      "gpu": "a100-sxm4-80gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 + SM80 FP8-PLE bit-exact patch (Marlin W4A16, Pure BF16 KV 1.23M, 141 slots)",
+      "weights_quant": "NVFP4 (Marlin W4A16 on SM80)",
+      "kv_quant": "bf16",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 141,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 104.5,
+          "16": 879.4,
+          "32": 1285.7,
+          "64": 1769.4,
+          "96": 2030.8,
+          "141": 2210.0
+        },
+        "total_tok_s_peak": 9706.6,
+        "per_stream_decode_tps": {
+          "1": 104.5,
+          "16": 65.7,
+          "32": 53.3,
+          "64": 36.2,
+          "96": 27.3,
+          "141": 20.5
+        },
+        "ttft_p50_ms_c1": 160.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "solo": 274.0,
+          "saturated": 375.0
+        },
+        "wh_per_1m_output_peak": 47.1,
+        "usd_per_1m_output_peak": 0.061,
+        "usd_per_1m_total_peak": 0.0139
+      },
+      "bench": null
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+      "gpu": "rtx-pro-6000-maxq-96gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM120 NVFP4 + Pure BF16 KV (1.59M KV, 183 slots) + Native Vision",
+      "weights_quant": "NVFP4 (FP4 MoE + BF16 dense/vision)",
+      "kv_quant": "bf16",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 183,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 160.8,
+          "16": 1235.5,
+          "32": 1733.2,
+          "64": 2295.5,
+          "96": 2510.3,
+          "128": 2734.2,
+          "160": 2870.3
+        },
+        "total_tok_s_peak": 12607.3,
+        "per_stream_decode_tps": {
+          "1": 168.3,
+          "16": 92.1,
+          "32": 66.5,
+          "64": 44.7,
+          "96": 32.7,
+          "128": 27.0,
+          "160": 22.7
+        },
+        "ttft_p50_ms_c1": 84.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "solo": 288.1,
+          "saturated": 427.5
+        },
+        "wh_per_1m_output_peak": 41.4,
+        "usd_per_1m_output_peak": 0.131,
+        "usd_per_1m_total_peak": 0.0298
+      },
+      "bench": null
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-fp8-bf16kv-native-vision",
+      "gpu": "rtx-pro-6000-maxq-96gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM120 FP8 block-128 MoE + Pure BF16 KV (1.24M KV, 142 slots) + Native Vision",
+      "weights_quant": "FP8 block-128 MoE + BF16 dense/vision",
+      "kv_quant": "bf16",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 142,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 152.8,
+          "32": 1434.3,
+          "64": 1969.2,
+          "96": 2243.3,
+          "128": 2477.4
+        },
+        "total_tok_s_peak": 10881.8,
+        "per_stream_decode_tps": {
+          "1": 159.3,
+          "32": 52.9,
+          "64": 36.6,
+          "96": 27.9,
+          "128": 23.5
+        },
+        "ttft_p50_ms_c1": 81.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "solo": 290.0,
+          "saturated": 395.1
+        },
+        "wh_per_1m_output_peak": 44.3,
+        "usd_per_1m_output_peak": 0.1518
+      },
+      "bench": {
+        "name": "realism-bench",
+        "version": "2",
+        "scene": "r-rain-window",
+        "passed": true,
+        "score": 43.5
+      }
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/b200-180gb/sglang-sm100-nvfp4-bf16kv",
+      "gpu": "b200-180gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM100 NVFP4 + Pure BF16 KV (3.55M KV, 409 slots)",
+      "weights_quant": "NVFP4 (FP4 MoE + BF16 dense/vision)",
+      "kv_quant": "bf16",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 409,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 308.0,
+          "32": 4050.0,
+          "64": 5762.0,
+          "128": 8104.0,
+          "256": 10151.6
+        },
+        "total_tok_s_peak": 44707.1,
+        "per_stream_decode_tps": {
+          "1": 330.8,
+          "256": 51.9
+        },
+        "ttft_p50_ms_c1": 33.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "saturated": 943.0
+        },
+        "wh_per_1m_output_peak": 25.8,
+        "usd_per_1m_output_peak": 0.137
+      },
+      "bench": null
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/b200-180gb/sglang-sm100-nvfp4-fp8kv",
+      "gpu": "b200-180gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM100 NVFP4 + FP8 KV (6.89M KV, 409 slots)",
+      "weights_quant": "NVFP4 (FP4 MoE + BF16 dense/vision)",
+      "kv_quant": "fp8_e4m3",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 409,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 287.8,
+          "256": 10814.2
+        },
+        "total_tok_s_peak": 47499.4,
+        "per_stream_decode_tps": {
+          "1": 322.8,
+          "256": 56.0
+        },
+        "ttft_p50_ms_c1": 32.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "saturated": 925.0
+        },
+        "wh_per_1m_output_peak": 23.8,
+        "usd_per_1m_output_peak": 0.1286,
+        "usd_per_1m_total_peak": 0.0293
+      },
+      "bench": null
+    },
+    {
+      "recipe_id": "qwen4-35b-a3b/b200-180gb/sglang-sm100-fp8-bf16kv",
+      "gpu": "b200-180gb",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM100 FP8 block-128 MoE + Pure BF16 KV (3.20M KV, 368 slots)",
+      "weights_quant": "FP8 block-128 MoE + BF16 dense/vision",
+      "kv_quant": "bf16",
+      "fit": {
+        "context_tokens_per_slot": 131072,
+        "parallel_slots": 368,
+        "vision": true
+      },
+      "measured": {
+        "workload": "1302_in_384_out_roofline",
+        "decode_tps": {
+          "1": 314.6,
+          "32": 3517.4,
+          "64": 4939.0,
+          "128": 7009.5,
+          "192": 8128.3,
+          "256": 8767.0
+        },
+        "total_tok_s_peak": 38507.7,
+        "per_stream_decode_tps": {
+          "1": 314.6,
+          "32": 132.2,
+          "64": 101.7,
+          "128": 70.7,
+          "192": 54.6,
+          "256": 45.1
+        },
+        "ttft_p50_ms_c1": 37.0,
+        "measured_at_context_tokens": 1302,
+        "power_scope": "gpu",
+        "wall_watts": {
+          "saturated": 954.0
+        },
+        "wh_per_1m_output_peak": 30.2,
+        "usd_per_1m_output_peak": 0.1586
       },
       "bench": null
     }

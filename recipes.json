@@ -3,11 +3,11 @@
   "catalog_name": "inference-recipes",
   "repository": "https://github.com/namastex888/inference-recipes",
   "raw_base_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "recipes": [
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/strata-swarm-6x131k-pipedmtp",
-      "badge": "Strata v0.2.28 · UD-IQ4_XS · Q4_0 KV · 6×131K",
+      "badge": "Strata v0.2.28 \u00b7 UD-IQ4_XS \u00b7 Q4_0 KV \u00b7 6\u00d7131K",
       "status": "winner-agentic-swarm",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -28,7 +28,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false,
@@ -66,7 +66,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/strata-262k-mtp-pipe2",
-      "badge": "Strata v0.2.28 · UD-IQ4_XS · Pure FP16 KV · 262K×1",
+      "badge": "Strata v0.2.28 \u00b7 UD-IQ4_XS \u00b7 Pure FP16 KV \u00b7 262K\u00d71",
       "status": "winner-single-stream-262k",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -85,7 +85,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false,
@@ -108,7 +108,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/strata-w24-batch48",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · Q4_0 KV · 48×8K",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 Q4_0 KV \u00b7 48\u00d78K",
       "status": "winner-strata-peak-batch",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -130,7 +130,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false,
@@ -150,7 +150,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-swarm-vision-hicache-s16",
-      "badge": "SGLang NVFP4 · Vision + HiCache · FP8 KV · 80K×16",
+      "badge": "SGLang NVFP4 \u00b7 Vision + HiCache \u00b7 FP8 KV \u00b7 80K\u00d716",
       "status": "winner-multimodal-vision-swarm",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -171,7 +171,7 @@
       "vision": true,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false,
@@ -191,7 +191,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-maxtps-s64",
-      "badge": "SGLang NVFP4 · FP8 KV · c=64 · 924.6 tok/s PEAK",
+      "badge": "SGLang NVFP4 \u00b7 FP8 KV \u00b7 c=64 \u00b7 924.6 tok/s PEAK",
       "status": "record-max-tps",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -212,7 +212,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false
@@ -232,7 +232,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-131k-nvfp4-s32",
-      "badge": "SGLang NVFP4 · Pure BF16 KV · 131K×32 · 588.6 tok/s",
+      "badge": "SGLang NVFP4 \u00b7 Pure BF16 KV \u00b7 131K\u00d732 \u00b7 588.6 tok/s",
       "status": "record-pure-bf16-kv",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -253,7 +253,7 @@
       "vision": true,
       "hardware": {
         "gpu_slug": "rtx-4060-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
         "arch": "Ada SM89",
         "vram_gib_total": 32,
         "p2p": false
@@ -271,7 +271,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-nvfp4-s128",
-      "badge": "SGLang NVFP4 · FP8 KV (3.28M) · c=128 · 5,307 tok/s",
+      "badge": "SGLang NVFP4 \u00b7 FP8 KV (3.28M) \u00b7 c=128 \u00b7 5,307 tok/s",
       "status": "winner-max-throughput-cost-energy",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -290,7 +290,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-pro-6000-maxq-96gb",
-        "gpus": "1× NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 96,
         "p2p": false
@@ -312,7 +312,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/strata-w24-batch24",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · Q4_0 KV · 340–481 tok/s c=1",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 Q4_0 KV \u00b7 340\u2013481 tok/s c=1",
       "status": "verified-solo-workstation",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -329,7 +329,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-pro-6000-maxq-96gb",
-        "gpus": "1× NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 96,
         "p2p": false
@@ -347,7 +347,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-pro-5000-48gb/sglang-nvfp4-s64",
-      "badge": "SGLang NVFP4 · FP8 KV (977K) · c=32 · 2,245 tok/s ($0.075/1M)",
+      "badge": "SGLang NVFP4 \u00b7 FP8 KV (977K) \u00b7 c=32 \u00b7 2,245 tok/s ($0.075/1M)",
       "status": "winner-team-c16-c64-sweet-spot",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -365,7 +365,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-pro-5000-48gb",
-        "gpus": "1× NVIDIA RTX PRO 5000 Blackwell 48GB",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 5000 Blackwell 48GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 48,
         "p2p": false
@@ -385,7 +385,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-pro-5000-48gb/strata-w24-batch24",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · Q4_0 KV · 304–413 tok/s c=1",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 Q4_0 KV \u00b7 304\u2013413 tok/s c=1",
       "status": "verified-workstation-48gb",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -402,7 +402,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-pro-5000-48gb",
-        "gpus": "1× NVIDIA RTX PRO 5000 Blackwell 48GB",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 5000 Blackwell 48GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 48,
         "p2p": false
@@ -420,7 +420,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5090-32gb/strata-w24-batch24",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · 391–568 tok/s c=1 · 665 tok/s c=6",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 391\u2013568 tok/s c=1 \u00b7 665 tok/s c=6",
       "status": "winner-fastest-solo-c1-c6",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -437,7 +437,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-5090-32gb",
-        "gpus": "1× NVIDIA GeForce RTX 5090 32GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -456,7 +456,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5090-32gb/sglang-nvfp4-s64",
-      "badge": "SGLang NVFP4 · FP8 KV · c=64 · 1,241 tok/s ($0.127/1M)",
+      "badge": "SGLang NVFP4 \u00b7 FP8 KV \u00b7 c=64 \u00b7 1,241 tok/s ($0.127/1M)",
       "status": "verified-consumer-32gb-batch",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -473,7 +473,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-5090-32gb",
-        "gpus": "1× NVIDIA GeForce RTX 5090 32GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -492,7 +492,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5070-ti-16gb-x2/strata-swarm-6x131k-pipedmtp",
-      "badge": "Strata v0.2.28 · UD-IQ4_XS · 6×131K · 564 tok/s ($0.179/1M)",
+      "badge": "Strata v0.2.28 \u00b7 UD-IQ4_XS \u00b7 6\u00d7131K \u00b7 564 tok/s ($0.179/1M)",
       "status": "winner-budget-blackwell-swarm",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -510,7 +510,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-5070-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 5070 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 5070 Ti 16GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -529,7 +529,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5070-ti-16gb-x2/sglang-nvfp4-tp2-s64",
-      "badge": "SGLang NVFP4 TP2 · FP8 KV · c=64 · 493 tok/s (Strata wins!)",
+      "badge": "SGLang NVFP4 TP2 \u00b7 FP8 KV \u00b7 c=64 \u00b7 493 tok/s (Strata wins!)",
       "status": "verified-comparison",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -546,7 +546,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-5070-ti-16gb-x2",
-        "gpus": "2× NVIDIA GeForce RTX 5070 Ti 16GB",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 5070 Ti 16GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -560,11 +560,11 @@
       },
       "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-5070-ti-16gb-x2/BENCHMARKS.md",
       "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-5070-ti-16gb-x2/BENCHMARKS.md",
-      "agent_prompt": "See models/qwen4/gpus/rtx-5070-ti-16gb-x2/BENCHMARKS.md — on 2x RTX 5070 Ti 16GB without P2P, prefer Strata 6x131K (564.4 tok/s) over SGLang TP2 (493.4 tok/s)."
+      "agent_prompt": "See models/qwen4/gpus/rtx-5070-ti-16gb-x2/BENCHMARKS.md \u2014 on 2x RTX 5070 Ti 16GB without P2P, prefer Strata 6x131K (564.4 tok/s) over SGLang TP2 (493.4 tok/s)."
     },
     {
       "id": "qwen4-35b-a3b/rtx-4090-48gb/strata-w24-batch24",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · 277–375 c=1 · 561 tok/s c=24",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 277\u2013375 c=1 \u00b7 561 tok/s c=24",
       "status": "verified-ada-48gb",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -581,7 +581,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-4090-48gb",
-        "gpus": "1× NVIDIA GeForce RTX 4090 48GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 4090 48GB",
         "arch": "Ada SM89",
         "vram_gib_total": 48,
         "p2p": false
@@ -600,7 +600,7 @@
     },
     {
       "id": "qwen4-35b-a3b/cmp-170hx-64gb/strata-6x131k-fp16kv",
-      "badge": "Strata v0.2.28 · UD-IQ4_XS · Pure FP16 KV · 6×131K (175 tok/s)",
+      "badge": "Strata v0.2.28 \u00b7 UD-IQ4_XS \u00b7 Pure FP16 KV \u00b7 6\u00d7131K (175 tok/s)",
       "status": "verified-salvage-hbm2e-fp16kv",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -618,7 +618,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "cmp-170hx-64gb",
-        "gpus": "1× NVIDIA CMP 170HX 64GB HBM2e",
+        "gpus": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e",
         "arch": "Ampere SM80",
         "vram_gib_total": 64,
         "p2p": false
@@ -635,7 +635,7 @@
     },
     {
       "id": "qwen4-35b-a3b/cmp-170hx-64gb/strata-w24-24x16k",
-      "badge": "Strata v0.2.28 w24 · UD-IQ4_XS · 24×16K · 349 tok/s",
+      "badge": "Strata v0.2.28 w24 \u00b7 UD-IQ4_XS \u00b7 24\u00d716K \u00b7 349 tok/s",
       "status": "verified-salvage-hbm2e-batch",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -653,7 +653,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "cmp-170hx-64gb",
-        "gpus": "1× NVIDIA CMP 170HX 64GB HBM2e",
+        "gpus": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e",
         "arch": "Ampere SM80",
         "vram_gib_total": 64,
         "p2p": false
@@ -671,7 +671,7 @@
     },
     {
       "id": "qwen4-35b-a3b/cmp-170hx-64gb/sglang-sm80-bf16kv",
-      "badge": "SGLang SM80 Marlin · Pure BF16 KV (859K) · c=64 · 2,669 tok/s ($0.045/1M!)",
+      "badge": "SGLang SM80 Marlin \u00b7 Pure BF16 KV (859K) \u00b7 c=64 \u00b7 2,669 tok/s ($0.045/1M!)",
       "status": "winner-lowest-usd-per-1m-vast",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -691,7 +691,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "cmp-170hx-64gb",
-        "gpus": "1× NVIDIA CMP 170HX 64GB HBM2e",
+        "gpus": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e",
         "arch": "Ampere SM80",
         "vram_gib_total": 64,
         "p2p": false
@@ -712,7 +712,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5090-32gb/strata-dedicated-6x131k",
-      "badge": "Strata v0.2.28 · Dedicated 6×131K Q4_0 KV · 391–568 c=1 · 665 c=6",
+      "badge": "Strata v0.2.28 \u00b7 Dedicated 6\u00d7131K Q4_0 KV \u00b7 391\u2013568 c=1 \u00b7 665 c=6",
       "status": "winner-dedicated-solo-and-swarm",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -733,7 +733,7 @@
       "vision": false,
       "hardware": {
         "gpu_slug": "rtx-5090-32gb",
-        "gpus": "1× NVIDIA GeForce RTX 5090 32GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -752,7 +752,7 @@
     },
     {
       "id": "qwen4-35b-a3b/cmp-170hx-64gb/tqllm-vision-bf16",
-      "badge": "tqLLM 2.0.0 · Native BF16 Vision (0.24s PNG TTFT) · 106–155 tok/s",
+      "badge": "tqLLM 2.0.0 \u00b7 Native BF16 Vision (0.24s PNG TTFT) \u00b7 106\u2013155 tok/s",
       "status": "winner-salvage-hbm2e-vision",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -769,7 +769,7 @@
       "vision": true,
       "hardware": {
         "gpu_slug": "cmp-170hx-64gb",
-        "gpus": "1× NVIDIA CMP 170HX 64GB HBM2e",
+        "gpus": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e",
         "arch": "Ampere SM80",
         "vram_gib_total": 64,
         "p2p": false
@@ -786,7 +786,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5090-32gb/strata-voice-16x8k-fp16kv",
-      "badge": "Strata v0.2.28 · Voice AI Pipecat · Pure FP16 KV 16×8K · ~15–25ms Warm TTFT",
+      "badge": "Strata v0.2.28 \u00b7 Voice AI Pipecat \u00b7 Pure FP16 KV 16\u00d78K \u00b7 ~15\u201325ms Warm TTFT",
       "status": "winner-voice-ai-lowest-ttft",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -808,7 +808,7 @@
       "voice_optimized": true,
       "hardware": {
         "gpu_slug": "rtx-5090-32gb",
-        "gpus": "1× NVIDIA GeForce RTX 5090 32GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -834,7 +834,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-5090-32gb/sglang-voice-8k-bf16kv",
-      "badge": "SGLang NVFP4 · Voice AI Pipecat · Pure BF16 KV 8K · RadixAttention + Native Tools",
+      "badge": "SGLang NVFP4 \u00b7 Voice AI Pipecat \u00b7 Pure BF16 KV 8K \u00b7 RadixAttention + Native Tools",
       "status": "winner-voice-ai-tools-radix",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -852,7 +852,7 @@
       "voice_optimized": true,
       "hardware": {
         "gpu_slug": "rtx-5090-32gb",
-        "gpus": "1× NVIDIA GeForce RTX 5090 32GB",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 32,
         "p2p": false
@@ -876,7 +876,7 @@
     },
     {
       "id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-voice-16k-bf16kv",
-      "badge": "SGLang NVFP4 · Voice AI High-Concurrency · Pure BF16 KV 16K · 10.6K/s Prefill",
+      "badge": "SGLang NVFP4 \u00b7 Voice AI High-Concurrency \u00b7 Pure BF16 KV 16K \u00b7 10.6K/s Prefill",
       "status": "winner-voice-ai-high-scale",
       "model": "Qwen/Qwen4-35B-A3B",
       "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -894,7 +894,7 @@
       "voice_optimized": true,
       "hardware": {
         "gpu_slug": "rtx-pro-6000-maxq-96gb",
-        "gpus": "1× NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
         "arch": "Blackwell SM120",
         "vram_gib_total": 96,
         "p2p": false
@@ -915,6 +915,150 @@
       "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/client-profiles/pipecat/README.md",
       "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md",
       "agent_prompt": "Deploy recipe qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-voice-16k-bf16kv from https://github.com/namastex888/inference-recipes on 1x RTX PRO 6000 96GB (16K Pure BF16 KV, --chunked-prefill-size 512 --schedule-policy lpm --tool-call-parser qwen4 --disable-multimodal) for high-concurrency Pipecat voice scale-out (500+ concurrent calls/GPU, 10.6K/s prefill)."
+    },
+    {
+      "id": "qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision",
+      "badge": "SGLang v1.0.0 SM120 NVFP4 \u00b7 Pure BF16 KV 1.59M \u00b7 Native Vision \u00b7 2,870 out/s @ 1,302/384",
+      "status": "winner-brazil-prod-anchor",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "weights_quant": "NVFP4 W4A4 MoE + BF16 dense/Mamba/vision",
+      "ple_table": "19.1 GiB FP8 PLE pinned in host RAM",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 (CUDA 13.0.88 SM120, Pure BF16 KV 1.59M, Native Inline Vision, LPM RadixAttention)",
+      "engine_repo": "https://github.com/sgl-project/sglang",
+      "engine_patches": [],
+      "kv_quant": "bf16",
+      "context_window": 131072,
+      "parallel_slots": 183,
+      "spec_decode": "None (Native SM120 FP4 Tensor Cores + 1.59M Pure BF16 KV)",
+      "vision": true,
+      "hardware": {
+        "gpu_slug": "rtx-pro-6000-maxq-96gb",
+        "gpus": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+        "arch": "Blackwell SM120",
+        "vram_gib_total": 96,
+        "p2p": false
+      },
+      "verified_metrics": {
+        "roofline_1302_384_c1_usr_tps": 168.3,
+        "roofline_1302_384_c160_out_tps": 2870.3,
+        "roofline_1302_384_c160_tot_tps": 12607.3,
+        "roofline_1302_384_wh_per_1m_out": 41.4,
+        "roofline_1302_384_usd_per_1m_out": 0.131,
+        "vision_png_ms": 320.3
+      },
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "agent_prompt": "Deploy recipe qwen4-35b-a3b/rtx-pro-6000-maxq-96gb/sglang-sm120-nvfp4-bf16kv-vision using SGLang v1.0.0 (CUDA 13.0.88, --kv-cache-dtype bfloat16 --mamba-ssm-dtype bfloat16 --mem-fraction-static 0.88 --context-length 131072 --schedule-policy lpm --reasoning-parser qwen4 --tool-call-parser qwen4 --enable-cache-report) for Pure BF16 KV + Native Vision on 1x RTX PRO 6000 96GB."
+    },
+    {
+      "id": "qwen4-35b-a3b/a100-sxm4-80gb/sglang-sm80-nvfp4-bf16kv",
+      "badge": "SGLang v1.0.0 SM80 Marlin W4A16 \u00b7 Pure BF16 KV 1.23M \u00b7 $0.0610/1M out Uncached API King",
+      "status": "winner-uncached-api-cost",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "weights_quant": "NVFP4 (Marlin W4A16 on SM80) + BF16 dense/Mamba/vision",
+      "ple_table": "19.1 GiB FP8 PLE pinned in host RAM (bit-exact SM80 Triton decode patch)",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 + SM80 FP8-PLE bit-exact patch (1.23M Pure BF16 KV, 141 slots, 13 MB SM80 JIT cache)",
+      "engine_repo": "https://github.com/sgl-project/sglang",
+      "engine_patches": [
+        "models/qwen4/patches/sglang-sm89/apply_patches.py"
+      ],
+      "kv_quant": "bf16",
+      "context_window": 131072,
+      "parallel_slots": 141,
+      "spec_decode": "None (Marlin W4A16 + 2,039 GB/s HBM2e)",
+      "vision": true,
+      "hardware": {
+        "gpu_slug": "a100-sxm4-80gb",
+        "gpus": "1\u00d7 NVIDIA A100-SXM4-80GB",
+        "arch": "Ampere SM80",
+        "vram_gib_total": 80,
+        "p2p": false
+      },
+      "verified_metrics": {
+        "roofline_1302_384_c1_usr_tps": 104.5,
+        "roofline_1302_384_c141_out_tps": 2210.0,
+        "roofline_1302_384_c141_tot_tps": 9706.6,
+        "roofline_1302_384_wh_per_1m_out": 47.1,
+        "roofline_1302_384_usd_per_1m_out": 0.061
+      },
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "agent_prompt": "Deploy recipe qwen4-35b-a3b/a100-sxm4-80gb/sglang-sm80-nvfp4-bf16kv using SGLang v1.0.0 + SM80 FP8-PLE patch (Pure BF16 KV 1.23M, 141 slots, 2,210 out / 9,707 tot tok/s, $0.0610/1M out @ $0.485/h spot)."
+    },
+    {
+      "id": "qwen4-35b-a3b/b200-180gb/sglang-sm100-nvfp4-bf16kv",
+      "badge": "SGLang v1.0.0 SM100 NVFP4 \u00b7 Pure BF16 KV 3.55M \u00b7 10,152 out/s \u00b7 25.8 Wh/1M (23.8 Wh FP8 KV)",
+      "status": "winner-hyperscale-density",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "weights_quant": "NVFP4 W4A4 MoE + BF16 dense/Mamba/vision",
+      "ple_table": "19.1 GiB FP8 PLE pinned in host RAM",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 Native SM100 NVFP4 (Pure BF16 KV 3.55M / FP8 KV 6.89M, 409 slots)",
+      "engine_repo": "https://github.com/sgl-project/sglang",
+      "engine_patches": [],
+      "kv_quant": "bf16",
+      "context_window": 131072,
+      "parallel_slots": 409,
+      "spec_decode": "None (SM100 Blackwell Tensor Cores + 8 TB/s HBM3e)",
+      "vision": true,
+      "hardware": {
+        "gpu_slug": "b200-180gb",
+        "gpus": "1\u00d7 NVIDIA B200 180GB",
+        "arch": "Blackwell SM100",
+        "vram_gib_total": 180,
+        "p2p": false
+      },
+      "verified_metrics": {
+        "roofline_1302_384_c1_usr_tps": 330.8,
+        "roofline_1302_384_c256_out_tps": 10151.6,
+        "roofline_1302_384_c256_tot_tps": 44707.1,
+        "roofline_1302_384_wh_per_1m_out": 25.8,
+        "roofline_1302_384_usd_per_1m_out": 0.137,
+        "fp8kv_c256_out_tps": 10814.2,
+        "fp8kv_wh_per_1m_out": 23.8
+      },
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/MULTI-GPU-RANKING.md",
+      "agent_prompt": "Deploy recipe qwen4-35b-a3b/b200-180gb/sglang-sm100-nvfp4-bf16kv on 1x NVIDIA B200 180GB using SGLang v1.0.0 (--kv-cache-dtype bfloat16 --mamba-ssm-dtype bfloat16 --mem-fraction-static 0.88) for 10,152 out/s (44,707 tot/s, 25.8 Wh/1M out, 330.8 tok/s solo)."
+    },
+    {
+      "id": "qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-v1-nvfp4-bf16kv-contributor",
+      "badge": "Arca Self-Hosted Contributor ('Minerar Token') Dogfood #0 \u00b7 Pure BF16 KV \u00b7 588.6 tok/s \u00b7 $0/h Rent",
+      "status": "winner-self-hosted-contributor",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "weights_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "weights_quant": "NVFP4 (Marlin W4A16 on SM89) + BF16 dense/Mamba/vision",
+      "ple_table": "19.1 GiB FP8 PLE pinned in host RAM",
+      "engine": "SGLang",
+      "engine_version": "v1.0.0 + SM89 patch (TP=2, Pure BF16 KV, Native Vision, contributor_id/node_id rev-share telemetry)",
+      "engine_repo": "https://github.com/sgl-project/sglang",
+      "engine_patches": [
+        "models/qwen4/patches/sglang-sm89/apply_patches.py"
+      ],
+      "kv_quant": "bf16",
+      "context_window": 131072,
+      "parallel_slots": 32,
+      "spec_decode": "None (Zero Q4_0 KV quality drop)",
+      "vision": true,
+      "hardware": {
+        "gpu_slug": "rtx-4060-ti-16gb-x2",
+        "gpus": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
+        "arch": "Ada SM89",
+        "vram_gib_total": 32,
+        "p2p": false
+      },
+      "verified_metrics": {
+        "peak_e2e_tps": 588.6,
+        "cloud_rent_usd_per_hr": 0.0
+      },
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/tools/worker-images/README.md",
+      "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-4060-ti-16gb-x2/BENCHMARKS.md",
+      "agent_prompt": "Deploy turnkey arca-alex-node (qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-v1-nvfp4-bf16kv-contributor) on a self-hosted 2x RTX 4060 Ti 16GB workstation with ARCA_CONTRIBUTOR_ID and ARCA_NODE_ID tags to serve Pure BF16 KV Open Tokens (588.6 tok/s, $0/h cloud rent) into the Arca contributor pool."
     }
   ]
 }
