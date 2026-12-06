@@ -140,10 +140,14 @@ def validate_catalog(catalog: dict[str, Any]) -> None:
             raise RosterInvariantError(f"SPEED GATE VIOLATION: {mid} missing speed_sla")
 
     carbon_cfg = catalog["economics"]["carbon_credits"]
-    if carbon_cfg.get("enabled") and not carbon_cfg.get("first_public_retirement_receipt_url"):
+    if not carbon_cfg.get("first_public_retirement_receipt_url"):
         if carbon_cfg.get("status") != "proposal_until_first_public_receipt":
             raise RosterInvariantError(
                 "CHARTER HONESTY VIOLATION: carbon_credits must stay labelled 'proposal_until_first_public_receipt' until first_public_retirement_receipt_url is published"
+            )
+        if carbon_cfg.get("enabled", False):
+            raise RosterInvariantError(
+                "CHARTER HONESTY VIOLATION: carbon_credits.enabled must remain false until first_public_retirement_receipt_url is published"
             )
 
     for entry in catalog.get("internal_only_roster", []):
@@ -436,6 +440,12 @@ def main() -> int:
                 {
                     "model_id": p.model_id,
                     "stage": p.stage,
+                    "billing_mode": p.billing_mode,
+                    "pricing_basis": (
+                        "estimated_until_measured_receipt"
+                        if "estimated" in p.billing_mode
+                        else "measured_hardware_pricing"
+                    ),
                     "base_model": p.base_model,
                     "license": p.license,
                     "wh_per_1m_out": round(p.wh_per_1m_out, 2),

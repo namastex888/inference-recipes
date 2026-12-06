@@ -87,7 +87,8 @@
       "price_increases_notice_days": 30
     },
     "carbon_credits": {
-      "enabled": true,
+      "enabled": false,
+      "proposal_mode": true,
       "status": "proposal_until_first_public_receipt",
       "first_public_retirement_receipt_url": null,
       "pue_overhead": 1.15,
@@ -109,7 +110,7 @@
       ],
       "no_crypto_carbon_tokens": true,
       "public_retirement_receipts_on_open_json": true,
-      "note": "Every 1M tokens or 1M micro-decisions funds 200% carbon-negative retirement of its measured Wh x PUE x grid intensity at high-integrity $150/tonne CO2e."
+      "note": "Proposal (not yet active until the first public retirement receipt URL is published): modeled to retire 200% of measured Wh x PUE x grid intensity at high-integrity $150/tonne CO2e with 0% margin and zero crypto tokens."
     }
   },
   "free_capacity_scheduler": {
@@ -237,7 +238,7 @@
       "display_name": "Alex Eco (Ultra-Cheap Shared Pool)",
       "class": "llm_tier",
       "modality": "text",
-      "stage": "live_verified",
+      "stage": "live_tuning",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -302,7 +303,7 @@
       "display_name": "Alex Swarm (Dedicated Agentic 6x131K)",
       "class": "llm_tier",
       "modality": "text",
-      "stage": "live_verified",
+      "stage": "live_deployed",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -334,7 +335,7 @@
       "display_name": "Alex Voice (Ultra-Low-TTFT Pipecat LLM)",
       "class": "llm_tier",
       "modality": "text_realtime_voice",
-      "stage": "live_verified",
+      "stage": "live_tuning",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -371,7 +372,7 @@
       "display_name": "Alex Vision (Native Multimodal Image + Text)",
       "class": "llm_tier",
       "modality": "image_text_to_text",
-      "stage": "live_verified",
+      "stage": "live_deployed",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -403,7 +404,7 @@
       "display_name": "Alex CX (Natural Human Interaction & Customer Experience)",
       "class": "llm_specialist_seed",
       "modality": "text_conversational",
-      "stage": "catalog_seed",
+      "stage": "live_verified",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -1056,12 +1057,13 @@
       "router_pool": "alex-guard",
       "legacy_aliases": [],
       "weights": {
-        "repo": "Qwen/Qwen3Guard-0.6B",
+        "repo": "Qwen/Qwen3Guard-Gen-0.6B",
         "license": "apache-2.0",
         "total_params_b": 0.6
       },
       "research_track": {
         "challengers": [
+          { "repo": "Qwen/Qwen3Guard-Stream-0.6B", "license": "apache-2.0", "note": "Streaming token-level safety guardrail companion" },
           { "repo": "AurelPx/SnapGuard-0.8B", "license": "apache-2.0", "note": "Single-forward-pass decision guardrail (llm2decider)" },
           { "repo": "yuu1ch13/momonga-guard-small", "license": "mit", "released": "2026-12-03" }
         ]

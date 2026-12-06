@@ -131,6 +131,12 @@ class AlexRosterInvariantTests(unittest.TestCase):
         with self.assertRaises(RosterInvariantError):
             validate_catalog(bad)
 
+        bad_enabled = copy.deepcopy(self.catalog)
+        bad_enabled["economics"]["carbon_credits"]["enabled"] = True
+        bad_enabled["economics"]["carbon_credits"]["first_public_retirement_receipt_url"] = None
+        with self.assertRaises(RosterInvariantError):
+            validate_catalog(bad_enabled)
+
     def test_por_dentro_tax_and_brazil_grid_carbon_delta(self) -> None:
         p0 = {p.model_id: p for p in compute_roster_pricing(self.catalog, self.econ, tax_rate=0.0, grid_region="GLOBAL_CONSERVATIVE")}
         p15 = {p.model_id: p for p in compute_roster_pricing(self.catalog, self.econ, tax_rate=0.15, grid_region="GLOBAL_CONSERVATIVE")}
