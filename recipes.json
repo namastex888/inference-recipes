@@ -1059,6 +1059,52 @@
       "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/tools/worker-images/README.md",
       "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-4060-ti-16gb-x2/BENCHMARKS.md",
       "agent_prompt": "Deploy turnkey arca-alex-node (qwen4-35b-a3b/rtx-4060-ti-16gb-x2/sglang-v1-nvfp4-bf16kv-contributor) on a self-hosted 2x RTX 4060 Ti 16GB workstation with ARCA_CONTRIBUTOR_ID and ARCA_NODE_ID tags to serve Pure BF16 KV Open Tokens (588.6 tok/s, $0/h cloud rent) into the Arca contributor pool."
+    },
+    {
+      "id": "fishaudio-drama-3/rtx-5090-32gb/sglang-omni-int4-streaming",
+      "badge": "SGLang-Omni v0.2.0 \u00b7 Drama 3 INT4 \u00b7 44.1 kHz \u00b7 40.7ms TTFA (52ms cloned) \u00b7 50.4x RT",
+      "status": "winner-first-party-assistant-tts",
+      "model": "fishaudio/drama-3",
+      "weights_repo": "fishaudio/drama-3-int4",
+      "weights_quant": "Hybrid W4A16 GPTQ-Marlin routed experts/attn + BF16 shared expert & audio decoder",
+      "engine": "SGLang-Omni",
+      "engine_version": "v0.2.0 (hongccc/sglang-omni:dev, torch 2.14.1+cu130, CUDA 13.0 SM120)",
+      "engine_repo": "https://github.com/sgl-project/sglang-omni",
+      "engine_patches": [],
+      "kv_quant": "bf16",
+      "context_window": 16384,
+      "parallel_slots": 16,
+      "total_vram_kv_tokens": 50606,
+      "vision": false,
+      "voice_optimized": true,
+      "license": "Fish Audio Community License v1.0 (Section III(c)(1) first-party assistant voice ONLY, < $500K/yr rev + 'Built with Fish Audio' attribution; public TTS-as-a-Service API resale prohibited)",
+      "hardware": {
+        "gpu_slug": "rtx-5090-32gb",
+        "gpus": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
+        "arch": "Blackwell SM120",
+        "vram_gib_total": 32,
+        "p2p": false
+      },
+      "verified_metrics": {
+        "c1_ttfa_p50_ms": 40.7,
+        "c1_ttfa_p95_ms": 41.6,
+        "c1_rtf_mean": 0.119,
+        "c1_cloned_ttfa_p50_ms": 52.1,
+        "c4_cloned_ttfa_p50_ms": 64.5,
+        "c8_ttfa_p50_ms": 71.0,
+        "c8_ttfa_p95_ms": 150.0,
+        "c16_ttfa_p50_ms": 228.8,
+        "c16_rtf_mean": 0.267,
+        "c16_aggregate_x_realtime": 50.37,
+        "peak_vram_mib": 29913,
+        "barge_in_cancel_p95_ms": 0.19,
+        "c16_wh_per_1000_audio_s": 1.855,
+        "sample_rate_hz": 44100
+      },
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/fishaudio-drama3/gpus/rtx-5090-32gb/BENCHMARKS.md",
+      "profile_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/models/fishaudio-drama3/profile-sglang-omni-rtx5090-32gb.env",
+      "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/fishaudio-drama3/gpus/rtx-5090-32gb/BENCHMARKS.md",
+      "agent_prompt": "Deploy recipe fishaudio-drama-3/rtx-5090-32gb/sglang-omni-int4-streaming from https://github.com/namastex888/inference-recipes using hongccc/sglang-omni:dev (sgl-omni serve --model-path fishaudio/drama-3-int4 --preprocessing.total_reserve_bytes 2GiB --preprocessing.factory.reference_encode_graph_max_seconds 0 --tts_engine.gpu_memory_fraction 0.75 --tts_engine.factory.max_running_requests 16 --tts_engine.factory.max_new_tokens 1024 --vocoder.gpu_memory_fraction 0.15 --vocoder.factory.stream_slot_count 32 --vocoder.factory.non_streaming_cuda_graph_max_frames 0) strictly on a private internal first-party assistant voice route (40.7ms TTFA, 52.1ms cloned TTFA, 50.37x real-time on 1x RTX 5090 32GB)."
     }
   ]
 }
