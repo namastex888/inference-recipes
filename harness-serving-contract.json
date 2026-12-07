@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "alex-harness-serving-contract-v1",
+  "updated_at_utc": "2026-12-07T17:08:00Z",
+  "status": "locked_co_design",
+  "owners": {
+    "recipes_and_serving": "namastex888/inference-recipes",
+    "catalog_and_router_spec": "automagik-si/alexandria",
+    "harness_runtime": "automagik-si/alex-harness"
+  },
+  "user_facing_tiers": [
+    {
+      "model_id": "alex",
+      "default": true,
+      "description": "Auto-routed full-fidelity Open Intelligence. Parent runs on 131K Pure BF16 KV anchor with Turn-1 Power-Trio intent routing + Thesis 1 session hysteresis; 'task' subagents route transparently to internal alex-swarm.",
+      "parent_pool": "alex-eco",
+      "task_subagent_pool": "alex-swarm",
+      "fast_mode_allowed": true,
+      "fast_parent_pool": "alex-fast",
+      "task_concurrency": {
+        "standard_default": 4,
+        "standard_burst_max": 6,
+        "fast_default": 6,
+        "fast_burst_max_dedicated_pool": 8
+      }
+    },
+    {
+      "model_id": "alex-eco",
+      "default": false,
+      "description": "Highest tokens-per-dollar and lowest Wh/1M Pure BF16 KV batch pool. Same 131K parent + 48K/64K single-window 'task' subagents.",
+      "parent_pool": "alex-eco",
+      "task_subagent_pool": "alex-swarm",
+      "fast_mode_allowed": true,
+      "fast_parent_pool": "alex-fast",
+      "task_concurrency": {
+        "standard_default": 4,
+        "standard_burst_max": 6,
+        "fast_default": 6,
+        "fast_burst_max_dedicated_pool": 8
+      }
+    },
+    {
+      "model_id": "alex-free",
+      "default": false,
+      "description": "Work-conserving spare GPU capacity ($0.00/1M). Lower scheduling priority; '--fast' is clamped to standard so free bursts never starve paid interactive TTFT.",
+      "parent_pool": "alex-eco-spare",
+      "task_subagent_pool": "alex-eco-spare",
+      "fast_mode_allowed": false,
+      "fast_parent_pool": null,
+      "task_concurrency": {
+        "standard_default": 2,
+        "standard_burst_max": 2,
+        "fast_default": 2,
+        "fast_burst_max_dedicated_pool": 2
+      }
+    }
+  ],
+  "context_and_output_limits": {
+    "parent_orchestrator": {
+      "serving_context_window": 131072,
+      "default_max_output_tokens": 16384,
+      "hard_max_output_tokens": 32768,
+      "never_send_max_tokens_ge_context_window": true,
+      "usable_input_budget_default": 114688,
+      "compaction_trigger_tokens": {
+        "min": 92000,
+        "max": 98000,
+        "rationale": "75-80% of usable 114.7K input; leaves >=16K headroom for large tool output + 16K reply without risking 131K HTTP 400."
+      },
+      "verbatim_tail_compaction_landing_tokens": {
+        "target": 36700,
+        "band_min": 32000,
+        "band_max": 40000,
+        "rationale": "Preserves ~5x median 7.4K repeat-file lookback (eliminating 2.37x post-compaction fog) while freeing ~60K Pure BF16 KV per compaction; live-verified 95.0-99.84% KV hit on TB4."
+      },
+      "max_turns_policy": "flexible_while_progressing",
+      "future_256k_escalated_lane": {
+        "status": "future_dedicated_pool_only",
+        "context_window": 262144,
+        "verbatim_tail_landing_tokens": 60000,
+        "min_pool_bf16_kv_tokens_required": 1500000
+      }
+    },
+    "task_subagent_disposable": {
+      "tool_name": "task",
+      "telemetry_section": "Task Bench",
+      "single_window_only": true,
+      "compaction_allowed": false,
+      "soft_context_cap": 49152,
+      "hard_context_cap": 65536,
+      "default_max_output_tokens": 16384,
+      "hard_max_output_tokens": 32768,
+      "graceful_thinking_closure_ratio": 0.75,
+      "handoff_on_soft_cap": "Emit concise structured summary/patch handoff before 64K hard stop; never enter multi-compaction sprawl."
+    }
+  },
+  "prefix_cache_hygiene_invariants": {
+    "immutable_header_h0": "Pin system prompt + canonical sorted tool superset + constant chat_template_kwargs (effort=high) across parent, compaction boundaries, and all spawned 'task' subagents.",
+    "zero_token5_effort_wipeout": "Never toggle reasoning_effort inside chat_template_kwargs mid-session (causes 99.7% -> 0.0% token-5 Radix invalidation); send effort/task directives strictly in the user-message tail.",
+    "task_worker_h0_sharing": "Keep H_0 byte-identical across parent and spawned 'task' workers (zero per-worker UUIDs or timestamps in H_0) so workers 2..X achieve 95-99% Turn-1 Radix prefix cache hit.",
+    "speed_mode_header_only": "Never embed '--fast' or speed mode text inside H_0; transmit exclusively via HTTP header X-Alex-Speed so token prefixes stay 100% portable between standard and fast pools.",
+    "multimodal_prefix_cache": "Requires SGLang #52703 namespace preservation (248-bit SHA-256 pad_values per image span); verified 91.3-99.84% KV hit across 14 inline PNGs with 0% cross-image leak."
+  },
+  "speed_mode_policy": {
+    "header": "X-Alex-Speed",
+    "allowed_values": ["standard", "fast"],
+    "default": "standard",
+    "fast_routing_and_hysteresis": {
+      "paid_tiers_only": ["alex", "alex-eco"],
+      "free_tier_behavior": "Clamp to standard and return X-Alex-Speed-Applied: standard.",
+      "cold_or_post_compaction_prefix_lte_tokens": 8192,
+      "cold_behavior": "Route directly to full-fidelity speculative fast lane (alex-fast) and return X-Alex-Speed-Applied: fast.",
+      "warm_deep_session_prefix_gt_tokens": 16384,
+      "warm_mid_session_toggle_behavior": "Apply Thesis 1 KV-eviction hysteresis: keep warm parent pinned on its 95-99.8% Radix replica until next compaction (unless expected output gain exceeds re-prefill penalty), while immediately applying fast pool + elevated X-Alex-Recommended-Workers (6..8) to newly spawned 'task' subagents and returning X-Alex-Speed-Applied: fast-tasks-only.",
+      "fast_pool_backends": {
+        "commercial_verified_live": {
+          "engine": "Strata (UD-IQ4_XS + Pure FP16 KV + Q4_0 MTP)",
+          "license_status": "commercial_permissive_verified",
+          "measured_c1_decode_tps": "340-568",
+          "measured_c6_per_stream_tps": "98.9-117.7",
+          "context_window": 131072
+        },
+        "dflash2_speculative_crossover": {
+          "engine": "SGLang NVFP4 + Pure BF16 KV + DFlash2 (Radix ON)",
+          "license_status": "license_audit_pending_upstream_hf_tag",
+          "crossover_concurrency": "c=1..16",
+          "measured_c1_decode_tps": 332.3,
+          "measured_warm_ttft_ms": 114.6,
+          "measured_c4_per_stream_tps": 217.0,
+          "measured_wh_delta_pct": -48.4
+        }
+      }
+    }
+  },
+  "http_header_contract": {
+    "security_invariant": "Clients NEVER supply raw SGLang cache_salt (PROMPTPEEK defense). Edge router strips client cache_salt and derives server-minted HMAC(edge_secret, tenant_id || session_id).",
+    "request_headers_harness_to_router": {
+      "X-Alex-Session-ID": "Stable UUID for current orchestrator or 'task' subagent session (bounded-load replica pinning + Thesis 1 hysteresis).",
+      "X-Alex-Parent-Session-ID": "Set on 'task' subagents: lets router co-locate worker onto parent replica for Turn-1 H_0 Radix hit when KV pressure < 0.75, or spill cleanly to sibling alex-swarm replica when KV pressure >= 0.75.",
+      "X-Alex-Role": "orchestrator | subagent (maps subagents transparently to internal alex-swarm without exposing a 4th user-facing model).",
+      "X-Alex-Speed": "standard | fast (from CLI '--fast' or interactive '/fast' mode flag).",
+      "X-Alex-Context-Budget": "Advisory integer token cap (49152 for 'task' subagent, 131072 for parent) so edge router enforces max_tokens <= min(32768, context_budget - est_input_tokens)."
+    },
+    "response_headers_router_to_harness": {
+      "X-Alex-Pool-Served": "Actual internal pool served (alex-eco | alex-swarm | alex-fast | alex-free).",
+      "X-Alex-Speed-Applied": "standard | fast | fast-tasks-only",
+      "X-Alex-Context-Window": "Effective serving context window integer (131072 | 65536).",
+      "X-Alex-Max-Output-Tokens": "Server-clamped max output tokens integer (default 16384, ceiling 32768).",
+      "X-Alex-KV-Pressure": "Live pool KV residency ratio 0.00..1.00 (from SGLang full_token_usage).",
+      "X-Alex-Recommended-Workers": "Dynamic parallel 'task' cap (e.g. 4 normal / 6 fast -> throttles to 2 when X-Alex-KV-Pressure > 0.80 -> scales to 6-8 on quiet dedicated swarm pool).",
+      "X-Alex-Energy-Wh": "Measured/telemetry Lavoisier Wh for this turn.",
+      "X-Alex-Cost-USD": "Transparent Fair Economics USD for this turn."
+    }
+  },
+  "measured_silicon_physics_basis": {
+    "live_tb4_bottleneck_receipt_2026_12_07": {
+      "gpu": "1x RTX PRO 6000 Max-Q 96GB (co-resident Power-Trio, Pure BF16 KV)",
+      "kv_capacity_tokens": 568384,
+      "mamba_slots": 326,
+      "observed_at_6_running_131k_tasks": {
+        "full_token_usage": 0.84,
+        "full_tokens_used": 476608,
+        "mamba_usage": 0.07,
+        "mamba_slots_used": 24,
+        "kv_to_mamba_pressure_ratio": "12x"
+      },
+      "implication": "Pure BF16 KV residency (not Mamba slots) is the governing constraint on long-context coding swarms."
+    },
+    "dedicated_pool_capacities_pure_bf16_kv": {
+      "rtx_pro_6000_maxq_96gb_dedicated": {
+        "bf16_kv_tokens": 1590000,
+        "mamba_slots": 900,
+        "c4_to_c8_wh_per_1m": "63-80",
+        "peak_batch_wh_per_1m": 14.5
+      },
+      "cmp_170hx_64gb_dedicated": {
+        "bf16_kv_tokens": 858944,
+        "mamba_slots": 493,
+        "peak_batch_tps_c64": 2669.1,
+        "wh_per_1m": 25.5
+      },
+      "rtx_pro_5000_48gb_dedicated": {
+        "bf16_kv_tokens": 490000,
+        "mamba_slots": 288,
+        "sweet_spot_concurrency": "c=16..32",
+        "wh_per_1m": 34.2
+      }
+    }
+  }
+}
