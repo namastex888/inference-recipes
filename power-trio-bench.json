@@ -365,9 +365,11 @@
     }
   },
   "clean_power_trio_update_1_official_receipts": {
-    "updated_at_utc": "2026-12-07T20:15:00Z",
+    "updated_at_utc": "2026-12-07T21:05:00Z",
     "stack": "Clean Power-Trio (Pristine Base Qwen4-35B-A3B-NVFP4 + Flint-v1.1-NVFP4 + adjudex-4b-v7, 1x RTX PRO 6000 96GB)",
     "open_aa_mirror": {
+      "composite_3suite_mean_pct": 84.12,
+      "stem_math_flint_misroutes_total": "0/228 (0.00%)",
       "aime_2025_30_32k": {
         "n": 30,
         "correct": 29,
@@ -381,6 +383,19 @@
         "clarity_v2": 73.2,
         "delta_vs_antislop_075_pp": 43.1
       },
+      "gpqa_diamond_198_32k": {
+        "n": 198,
+        "correct": 171,
+        "acc_pct": 86.36,
+        "non_truncated_acc_pct": 91.94,
+        "truncated": 12,
+        "errors": 0,
+        "flint_misroutes": 0,
+        "avg_completion_tokens": 5862.1,
+        "slop_v2": 60.79,
+        "clarity_v2": 39.21,
+        "delta_vs_solo_flint_pp": 10.1
+      },
       "ifbench_300_t0": {
         "n": 300,
         "strict_prompt_pct": 69.33,
@@ -389,12 +404,12 @@
         "loose_inst_pct": 72.38,
         "routed_flint": 267,
         "errors": 0,
-        "delta_vs_solo_base_pp": 16.66,
+        "solo_fp8_strict_pct": 45.0,
+        "solo_nvfp4_strict_pct": 43.3,
+        "delta_vs_fp8_solo_strict_pp": 24.33,
+        "delta_vs_nvfp4_solo_strict_pp": 26.03,
         "slop_v2": 5.43,
         "clarity_v2": 94.57
-      },
-      "gpqa_diamond_198_32k": {
-        "status": "in_progress_update_2"
       }
     },
     "unfold_pillar_ii": {
@@ -416,7 +431,14 @@
         "truncated": 0,
         "errors": 0
       },
-      "bluex_oab_assin2_status": "in_progress_update_2"
+      "bluex_200": {
+        "n": 200,
+        "correct": 166,
+        "acc_pct": 83.0,
+        "truncated": 1,
+        "errors": 0
+      },
+      "oab_assin2_status": "in_progress_update_3"
     },
     "negative_result_antislop_075_reasoning_catch": {
       "aime_2025_antislop_075_correct": 15,
@@ -445,6 +467,9 @@
       "aime_2025_30_32k_pct": 86.67,
       "aime_2025_non_truncated_pct": 100.0,
       "aime_2025_truncated": 4,
+      "gpqa_diamond_198_32k_pct": 76.26,
+      "gpqa_diamond_non_truncated_pct": 79.47,
+      "gpqa_diamond_truncated": 8,
       "ptbr_enem_200_pct": 81.5
     },
     "glm_5_3_flash_320b_q3kxl": {
@@ -494,7 +519,8 @@
       "stack_summary": "Solo RadixArk/Qwen4-35B-A3B-NVFP4 (Pure BF16 KV, 1x RTX PRO 6000)",
       "open_aa_mirror": {
         "aime_2025_pct": 93.33,
-        "ifbench_300_strict_pct": 52.67,
+        "ifbench_300_strict_pct": 45.0,
+        "ifbench_300_nvfp4_strict_pct": 43.3,
         "gpqa_diamond_pct": null
       },
       "aa_v5_0_2_self_evaluated_unverified": 24.71,
@@ -506,7 +532,7 @@
     {
       "update_id": "update-1-clean-power-trio",
       "date_utc": "2026-12-07T20:15:00Z",
-      "label": "v1 · Clean Power-Trio (Base Qwen4 + Flint 1.1 + Adjudex-4B)",
+      "label": "v1 · Clean Power-Trio (AIME 96.7% + IFBench 69.3% + ENEM 86.0%)",
       "stack_summary": "1-GPU Routed Compound Intelligence (Pristine Base Qwen4-NVFP4 + Flint-v1.1 + adjudex-4b-v7; AntiSlop-0.75 isolated to voice)",
       "open_aa_mirror": {
         "aime_2025_pct": 96.67,
@@ -519,6 +545,25 @@
       "final_answer_slop_v2_ifbench": 5.43,
       "final_answer_slop_v2_voice_isolated": 11.29,
       "ptbr_enem_pct": 86.0
+    },
+    {
+      "update_id": "update-2-full-open-aa-mirror-and-bluex",
+      "date_utc": "2026-12-07T21:05:00Z",
+      "label": "v2 · Full 3/3 Open AA-Mirror (84.12% mean) + BLUEX 83.0%",
+      "stack_summary": "1-GPU Clean Power-Trio locked 3/3 official Open AA-Mirror (0 errors, 0/228 math/science misroutes) + 2/4 PT-BR academic exams",
+      "open_aa_mirror": {
+        "composite_3suite_mean_pct": 84.12,
+        "aime_2025_pct": 96.67,
+        "gpqa_diamond_pct": 86.36,
+        "ifbench_300_strict_pct": 69.33
+      },
+      "aa_v5_0_2_self_evaluated_unverified": 24.71,
+      "aa_v5_0_2_measured_public_weight_pct": 0.0,
+      "unfold_voice_score": 90.3,
+      "final_answer_slop_v2_ifbench": 5.43,
+      "final_answer_slop_v2_voice_isolated": 11.29,
+      "ptbr_enem_pct": 86.0,
+      "ptbr_bluex_pct": 83.0
     }
   ]
 }
