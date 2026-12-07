@@ -84,7 +84,8 @@ Apples-to-apples uncached API roofline across **Ampere `SM80`**, **Blackwell Wor
 
 ## Per-GPU Detailed Benchmark Receipts
 
-- [`rtx-pro-6000-maxq-96gb/BENCHMARKS.md`](gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md) — `5,306.7 tok/s` SGLang NVFP4 (`c=128`, `$0.064/1M`, `14.5 Wh/1M`) + Strata `w24` + `tqLLM`
+- [`rtx-pro-6000-maxq-96gb/BENCHMARKS.md`](gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md) — `5,306.7 tok/s` SGLang NVFP4 (`c=128`, `$0.064/1M`, `14.5 Wh/1M`) + DFlash2 crossover + 5-Domain Specialist Ceiling & Power-Trio (`91.2%` compound)
+- [`decision-routers/BENCHMARKS.md`](../decision-routers/BENCHMARKS.md) — 9-Model Commercial Apache-2.0 Decision Model Head-to-Head (`karpo-31B` `98.3%`, `adjudex-4b-v7` `95.0%/96.7%` @ `28.2 ms`, `d3.1-nano` `95.0%` in `4.4 GiB`)
 - [`rtx-pro-5000-48gb/BENCHMARKS.md`](gpus/rtx-pro-5000-48gb/BENCHMARKS.md) — `2,245.3 tok/s` SGLang NVFP4 (`c=32`, `$0.075/1M`, `34.2 Wh/1M`) + Strata `w24` + `tqLLM`
 - [`rtx-5090-32gb/BENCHMARKS.md`](gpus/rtx-5090-32gb/BENCHMARKS.md) — `567.5 tok/s` JSON / `391.3 tok/s` Code Strata `c=1` + `1,241.4 tok/s` SGLang NVFP4 (`c=64`) + `tqLLM`
 - [`rtx-5070-ti-16gb-x2/BENCHMARKS.md`](gpus/rtx-5070-ti-16gb-x2/BENCHMARKS.md) — `564.4 tok/s` Strata `6×131K` Swarm (`$0.179/1M`) vs `493.4 tok/s` SGLang `TP=2` NVFP4

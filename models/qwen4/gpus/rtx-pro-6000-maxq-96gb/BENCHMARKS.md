@@ -86,3 +86,35 @@ Contrary to RadixArk's evaluation script (which passed `--disable-radix-cache`),
    - Evaluated on `20` bilingual EN+PT routing cases (`4` specialist classes: voice-fast / coding-agent / deep-reasoner / ptbr-empathy) in both standard and shuffled option orders:
    - **Accuracy:** **`95.0%`** standard · **`95.0%`** shuffled · **`100.0%` option-order invariance (`20/20`)** · **Brier score `0.034`**
    - **Latency & Footprint:** **`p50 = 41.5 ms`**, **`p95 = 49.0 ms`** (reference PyTorch without `causal_conv1d`/`flash-linear-attention`; `<15 ms` with fused kernels), **`2,090 MiB` VRAM**.
+   - **Full 9-Model Commercial Decision Model Shootout:** See [`models/decision-routers/BENCHMARKS.md`](../../../decision-routers/BENCHMARKS.md) (`karpo-decision-31B` `98.3%`, **`adjudex-4b-v7` `95.0%/96.7%` at `28.2 ms`**, **`d3.1-nano` `95.0%` in `4.4 GiB`**).
+
+---
+
+## 5. 5-Domain Specialist Ceiling, Zero-Truncation Thinking & 1-GPU Power-Trio (`2026-12-07`)
+
+> **Motivation:** Measure the real compound intelligence ceiling achievable on **1× `RTX PRO 6000 96GB`** using strictly commercial-safe (`Apache-2.0`) `35B–40B` models routed by a `<30 ms` Decision Model — without renting multi-GPU `600B–2.8T` clusters.
+
+### 5.1 Zero-Thinking-Truncation Proof (`--reasoning-budget 2560`)
+On the exact same `Qwen4-35B-A3B` (`UD-Q4_K_XL`, `max_tokens=4096`) across `40` Official AllenAI `IFBench` prompts:
+- **Without graceful `</think>` closure:** `20 / 40` (`50%`) responses exhausted `max_tokens` inside `<think>` and returned empty answers → **`22.5%` strict / `25.0%` loose**.
+- **With `--reasoning-budget 2560` graceful closure:** **`0 / 40` (`0%`) empty truncations** → **`37.5%` strict (`+15.0 pp`) / `45.0%` loose (`+20.0 pp`)** at zero extra weight cost!
+
+### 5.2 Apples-to-Apples 5-Domain Shootout (`llama-server` SM120, BF16 KV, `temp=0`, `0` Thinking Truncations)
+
+| Arm / Specialist (`100% Apache-2.0`) | VRAM (`PRO 5000`) | Decode/slot (`c=6`) | **D1 Official IFBench-40** *(strict / loose)* | **D2 Unfold Voice PT-77** *(expr / CJK)* | **D3 Cold Prose-16** *(clean / em-dash)* | **D4 Hard STEM-16** | **D5 Coding-12** *(exec unit tests)* | **5-Domain Mean** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Qwen4-35B-A3B Base`** (`UD-Q4_K_XL`) | `24.9 GiB` | `55–88 tok/s` | `37.5%` / `45.0%` | `91.2` *(1 real CJK)* | `18.8%` *(`15.34/1k`)* | `93.8%` (`15/16`) | `83.3%` (`10/12`, `2,755 tok`) | **`64.9%`** |
+| `Qwen4 + Pi-Agent-LoRA v2.0` (`jamesarslan`) | — | — | `37.5%` / `45.0%` | `88.9` *(`-2.3` reg.)* | `18.8%` | `93.8%` (`15/16`) | *rejected* | — |
+| `Qwen4 + Multilingual-Fix v3.1` (`LPFchan`, `lm_head`) | — | — | `32.5%` / `47.5%` | `88.6` *(`0` CJK)* | `18.8%` | `93.8%` (`15/16`) | *superseded* | — |
+| **🏆 `Qwen4 + AntiSlop 0.75`** (`Sypher760`, `16.7 MB`) | `~24.9 GiB` | `~60–90 tok/s` | `35.0%` / `37.5%` | **`91.8`** *(`0` CJK)* | **`100.0%`** *(`0.00/1k`)* | **`100.0%`** (`16/16`) | **`91.7%`** (`11/12`, **`1,346 tok`!**) | **`83.7%`** |
+| **🏆 `RecursiveSI/flint-v1.1`** (`NVFP4`, `2.5B` active) | **`23.6 GiB`** | **`91–123 tok/s`** | **`72.5%` / `72.5%`** *(`+35.0 pp`!)* | `77.2` *(weak PT-BR)* | `68.8%` *(`1.72/1k`)* | `93.8%` (`15/16`) | `75.0%` *(`rb=2560`)* / `83.3%` *(`rb=4800`, `4,796 tok`)* | **`79.1%`** |
+| **🚀 1-GPU Power-Trio (`model: "alex"`)** *(routed by `adjudex-4b-v7`)* | **`55.6 GiB` total** *(`~40 GiB` BF16 KV free)* | — | **`72.5%`** *(Pool B)* | **`91.8`** *(Pool A)* | **`100.0%`** *(Pool A)* | **`100.0%`** *(Pool A)* | **`91.7%`** *(Pool A)* | **`91.2%`** *(~89–90% w/ router error)* |
+
+### 5.3 Key Engineering Discoveries
+1. **Exact Lossless BF16-in-NVFP4 Merge for `Sypher760/Qwen4-35B-A3B-AntiSlop-LoRA`:** All **`160 / 160`** AntiSlop target projections (`40×3` `mlp.shared_expert.{down,gate,up}_proj` + `10×4` `self_attn.{q,k,v,o}_proj` on layers `3,7,11,15,19,23,27,31,35,39`) reside in **`RadixArk/Qwen4-35B-A3B-NVFP4`'s unquantized `BF16` ignore list** across shards `6..10` of `11`. Merging `W_bf16 + 0.75 * (32/16) * (B @ A)` in `float32 -> bfloat16` on CPU takes **~15 seconds with zero re-quantization, zero calibration drift, and zero `--enable-lora` overhead** in SGLang!
+2. **Why `AntiSlop 0.75` Improved Coding & STEM (`+8.3 pp` D5, `-51%` CoT tokens):** Suppressing verbose boilerplate inside `<think>` halved average coding completion tokens (`2,755 → 1,346 tok/prompt`) and latency (`35.4s → 18.2s`) while lifting executable pass@1 from `10/12 → 11/12` and Hard STEM from `15/16 → 16/16`.
+3. **Why `Flint-v1.1` Complements Rather Than Replaces `Qwen4 + AntiSlop`:** `Flint-v1.1` crushes strict verifiable instruction-following (`72.5%` vs `37.5%` IFBench, `15` exclusive wins vs `1` for Qwen4, compact `905`-char outputs, `91–123 tok/s/slot` at `c=6`), but is weak on conversational PT-BR (`77.2` Unfold PT-77 — misidentified `"oi tá aí"` as Irish Gaelic) and over-thinks single-turn Python (`4,796` tok at `rb=4800`).
+4. **Incompatible Format Note (`rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled`):** Uses Unsloth's custom 3D fused expert LoRA layout (`unsloth_fused_expert_lora` on `256` experts, `peft==0.22.0`), unsupported by `llama.cpp/convert_lora_to_gguf.py` and stock SGLang/vLLM LoRA — requires full BF16 merge (`~70 GB`) + re-quantization.
+5. **Commercial Open-Weight Frontier License Audit (Next Tier Above `35B–40B`):**
+   - **Blocked for commercial MaaS:** `MiniMaxAI/MiniMax-M3.1-Flash` (non-commercial license only); `Qwen/Qwen3.8-Flash-Next` (`Qwen Community 1.0` Clause 2 restricts MaaS / AI Work Assistants).
+   - **Clean commercial candidates (`AA v5.0.2 > 25`, excluding Kimi 2.8T):** `Amazon-FMR/Ergo` (`1.1T` MXFP4, `AA v5 = 38`, free MaaS `<$20M/yr`), `tencent/Hy4` (`774B`, `AA v5 = 35`, free MaaS `<$50M/yr`; `Hy4-preview` Apache-2.0), `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`763B / 8B in 16B out`, **MIT**, `AA v5 = 32.6`), `thinkingmachines/Inkling-2-Small` (`594B / 17B`, **Apache-2.0**, `AA v5 = 31`), `zai-org/GLM-5.3-Flash` (`321B / 18B`, **MIT**, `AA v5 = 28`).
