@@ -135,3 +135,7 @@ Deployed on a single production `1× RTX PRO 6000 Max-Q 96GB` (`93,762 / 97,887 
 | **4-Domain Live Mean (`D1, D3, D4, D5`)** | `58.35%` | **`86.15%` (`+27.80 pp` real E2E!)** | **`97.6%` (`82/84`, `0%` FP!)** |
 
 *Edge Companion (`arca-pool-5090-br1` GPU 0 `:8201`):* `vllm-sr/d3.1-nano` (`4.19 GiB` VRAM, **`29.0 ms`** w/ `flash-linear-attention`) deployed live alongside Strata Voice (`:8000`) and Drama 3 INT4 TTS (`:8102`).
+
+### 5.5 Multimodal Prefix-Cache Rescue (`SGLang #55182 HEAD` + `#55858` + `#55449` + `#52703` Backport)
+Upgrading Pool A (`:8000`) to `SGLang #55182` HEAD (`#55370` SM120 GDN 8-col + `#55371` SM120 QSA direct KV pool) + `#55858` (`hidden_size=2048` PLE Triton fusion) + `#55449` (tool-call streaming) + surgical `#52703` backport (`bind_multimodal_cache_namespace()` preserves `cache_salt` when all image spans embed their full 248-bit SHA-256 `pad_values`) eliminated unseen-image Radix wipeouts (`568,384` BF16 KV tokens, `326` Mamba slots, `11.5 GiB` VRAM free):
+- **Live gateway verification (`https://llm.automagik.si/v1`, `alex-bench-nvfp4`):** `T2 (+unseen png1)` **`0.0% → 91.3%`** (`2,368/2,595`, `638 ms`), `T3 (+png1+text)` **`88.5% → 95.6%`** (`2,560/2,677`, `582 ms`), `T4 (+png1+unseen png2)` **`0.0% → 95.0%`** (`2,624/2,763`, `677 ms`), `T5 (repeat)` **`99.6%`** (`593 ms`), plus `0%` cross-image leak verified on independent anti-collision probe (`T6`).
