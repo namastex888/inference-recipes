@@ -285,7 +285,7 @@
     "solo_antislop_5domain_mean_pct": 83.69,
     "solo_flint_5domain_mean_pct": 79.12
   },
-  "live_production_e2e_pro6000_br1": {
+  "live_production_e2e_rtx_pro_6000_96gb": {
     "architecture": {
       "pool_a": "Qwen4-35B-A3B-AntiSlop-0.75-NVFP4 (SGLang #55182 HEAD + #55858 + #55449 + #52703 MM fix, 568,384 BF16 KV tokens, 326 Mamba slots, 65 max reqs)",
       "pool_b": "RecursiveSI/flint-v1.1-NVFP4 (llama-server SM120, 6 slots, --reasoning-budget 2560, 23.3 GiB VRAM)",

@@ -119,7 +119,7 @@ On the exact same `Qwen4-35B-A3B` (`UD-Q4_K_XL`, `max_tokens=4096`) across `40` 
    - **Blocked for commercial MaaS:** `MiniMaxAI/MiniMax-M3.1-Flash` (non-commercial license only); `Qwen/Qwen3.8-Flash-Next` (`Qwen Community 1.0` Clause 2 restricts MaaS / AI Work Assistants).
    - **Clean commercial candidates (`AA v5.0.2 > 25`, excluding Kimi 2.8T):** `Amazon-FMR/Ergo` (`1.1T` MXFP4, `AA v5 = 38`, free MaaS `<$20M/yr`), `tencent/Hy4` (`774B`, `AA v5 = 35`, free MaaS `<$50M/yr`; `Hy4-preview` Apache-2.0), `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`763B / 8B in 16B out`, **MIT**, `AA v5 = 32.6`), `thinkingmachines/Inkling-2-Small` (`594B / 17B`, **Apache-2.0**, `AA v5 = 31`), `zai-org/GLM-5.3-Flash` (`321B / 18B`, **MIT**, `AA v5 = 28`).
 
-### 5.4 Live Production End-to-End Receipt (`arca-pool-pro6000-br1`, `model: "alex"` Gateway `:8205`)
+### 5.4 Live Production End-to-End Receipt (`1x RTX PRO 6000 96GB production node`, `model: "alex"` Gateway `:8205`)
 Deployed on a single production `1× RTX PRO 6000 Max-Q 96GB` (`93,762 / 97,887 MiB` VRAM, `3,488 MiB` free):
 - **`:8000` Pool A:** Lossless CPU-merged `Qwen4-35B-A3B-AntiSlop-0.75-NVFP4` (`SGLang 1.0`, `--mem-fraction-static 0.56` → `783,040` Pure BF16 KV tokens + `450` Mamba slots, `90` concurrent reqs)
 - **`:8001` Pool B:** `RecursiveSI/flint-v1.1-NVFP4` (`llama-server` SM120, `6` slots, `--reasoning-budget 2560`, `23.3 GiB` VRAM)
@@ -134,7 +134,7 @@ Deployed on a single production `1× RTX PRO 6000 Max-Q 96GB` (`93,762 / 97,887 
 | **D5 Coding-12 (exec unit tests)** | `83.33%` (`10/12`) | **`83.33%` (`10/12`)** | `100.0%` (`12/12` → Qwen4) |
 | **4-Domain Live Mean (`D1, D3, D4, D5`)** | `58.35%` | **`86.15%` (`+27.80 pp` real E2E!)** | **`97.6%` (`82/84`, `0%` FP!)** |
 
-*Edge Companion (`arca-pool-5090-br1` GPU 0 `:8201`):* `vllm-sr/d3.1-nano` (`4.19 GiB` VRAM, **`29.0 ms`** w/ `flash-linear-attention`) deployed live alongside Strata Voice (`:8000`) and Drama 3 INT4 TTS (`:8102`).
+*Edge Companion (`2x RTX 5090 32GB production voice node` GPU 0 `:8201`):* `vllm-sr/d3.1-nano` (`4.19 GiB` VRAM, **`29.0 ms`** w/ `flash-linear-attention`) deployed live alongside Strata Voice (`:8000`) and Drama 3 INT4 TTS (`:8102`).
 
 ### 5.5 Multimodal Prefix-Cache Rescue (`SGLang #55182 HEAD` + `#55858` + `#55449` + `#52703` Backport)
 Upgrading Pool A (`:8000`) to `SGLang #55182` HEAD (`#55370` SM120 GDN 8-col + `#55371` SM120 QSA direct KV pool) + `#55858` (`hidden_size=2048` PLE Triton fusion) + `#55449` (tool-call streaming) + surgical `#52703` backport (`bind_multimodal_cache_namespace()` preserves `cache_salt` when all image spans embed their full 248-bit SHA-256 `pad_values`) eliminated unseen-image Radix wipeouts (`568,384` BF16 KV tokens, `326` Mamba slots, `11.5 GiB` VRAM free):

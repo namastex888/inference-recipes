@@ -1149,7 +1149,7 @@
         "total_vram_mib": 85720,
         "free_vram_mib": 11530
       },
-      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md#54-live-production-end-to-end-receipt-arca-pool-pro6000-br1-model-alex-gateway-8205",
+      "recipe_card_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md#54-live-production-end-to-end-receipt-1x RTX PRO 6000 96GB production node-model-alex-gateway-8205",
       "profile_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/power-trio-bench.json",
       "benchmarks_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/qwen4/gpus/rtx-pro-6000-maxq-96gb/BENCHMARKS.md",
       "agent_prompt": "Deploy the 1-GPU Power-Trio on 1x RTX PRO 6000 96GB: lossless CPU-merge Sypher760/Qwen4-35B-A3B-AntiSlop-LoRA (scale=0.75) into RadixArk/Qwen4-35B-A3B-NVFP4 BF16 shards 6..10 on :8000 (SGLang #55182+#55858+#55449+#52703, --mem-fraction-static 0.73, Pure BF16 KV), RecursiveSI/flint-v1.1 NVFP4 GGUF on :8001 (llama-server SM120, -c 49152 -np 6 --reasoning-budget 2560), newsbang/adjudex-4b-v7 on :8200 (FLA 0.6.1), and unified model='alex' gateway on :8205."

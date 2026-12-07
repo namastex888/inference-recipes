@@ -6,7 +6,7 @@
   "winners": {
     "production_pro6000_sidecar": {
       "repo": "newsbang/adjudex-4b-v7",
-      "live_endpoint_role": "arca-pool-pro6000-br1:8200",
+      "live_endpoint_role": "production 1x RTX PRO 6000 96GB node (router sidecar)",
       "live_84prompt_routing_acc_pct": 97.6,
       "live_false_positive_pct": 0.0,
       "live_p50_ms_coresident_fla": 89.4,
@@ -15,7 +15,7 @@
     },
     "production_5090_edge_voice": {
       "repo": "vllm-sr/d3.1-nano",
-      "live_endpoint_role": "arca-pool-5090-br1:8201 (GPU 0)",
+      "live_endpoint_role": "production 2x RTX 5090 32GB voice node (GPU 0)",
       "live_p50_ms_fla": 29.0,
       "vram_gib": 4.19,
       "order_invariance_pct": 100.0,

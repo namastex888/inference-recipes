@@ -267,7 +267,7 @@
         "max_router_overhead_ms": 25
       },
       "live_e2e_receipt_2026_12_07": {
-        "node": "arca-pool-pro6000-br1 (1x RTX PRO 6000 96GB)",
+        "node": "1x RTX PRO 6000 Blackwell Max-Q 96GB production node",
         "mean_4domain_live_pct": 86.15,
         "gain_over_solo_qwen4_pp": 27.8,
         "ifbench40_strict_pct": 67.5,
