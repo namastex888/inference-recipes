@@ -44,12 +44,14 @@
     {
       "model_id": "alex-free",
       "default": false,
-      "description": "Work-conserving spare GPU capacity ($0.00/1M). Lower scheduling priority; '--fast' is clamped to standard so free bursts never starve paid interactive TTFT.",
+      "description": "Work-conserving spare GPU capacity ($0.00/1M). Lower scheduling priority; '--fast' is fail-closed in CLI / clamped to standard at edge, and output is capped at 8192 tokens to match alex-free.limits.max_output_tokens.",
       "parent_pool": "alex-eco-spare",
       "task_subagent_pool": "alex-eco-spare",
       "fast_mode_allowed": false,
       "fast_parent_pool": null,
       "fast_task_subagent_pool": null,
+      "default_max_output_tokens_override": 8192,
+      "hard_max_output_tokens_override": 8192,
       "task_concurrency": {
         "standard_default": 2,
         "standard_burst_max": 2,
