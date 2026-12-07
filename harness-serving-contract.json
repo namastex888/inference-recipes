@@ -198,7 +198,7 @@
       "scope": "all_alex_bench_pillars",
       "evaluated_span": "post_think_final_answer_only",
       "never_penalize_think_tokens": true,
-      "method": "Deterministic slop-forensics / EQ-Bench Slop Score (em-dash density, stock AI cliche n-grams, rhetorical filler) computed strictly on visible post-</think> answers."
+      "method": "Zero-hardcoded-word-list data-driven Final-Answer Unslop v2 (cross-prompt opener entropy, template n-gram collapse, Distinct-2/3, structural dash/markdown density, and optional Monroe Dirichlet log-odds vs pre-2022 human corpora) computed strictly on visible post-</think> prose outside code spans."
     },
     "specialist_lane_separation": {
       "coding_reasoning_math_agentic": "Pristine Base Qwen4-35B-A3B-NVFP4 (Pure BF16 KV) — full unclipped <think> backtracking preserved.",

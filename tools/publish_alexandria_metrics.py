@@ -14,8 +14,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+from decimal import Decimal
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -44,9 +46,11 @@ MAX_BODY_BYTES = 512 * 1024
 PRIVATE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("tailscale_cgnat_ip", re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b")),
     ("rfc1918_10_ip", re.compile(r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b")),
+    ("rfc1918_172_ip", re.compile(r"\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b")),
     ("rfc1918_192_ip", re.compile(r"\b192\.168\.\d{1,3}\.\d{1,3}\b")),
-    ("internal_host_alias", re.compile(r"\b(?:arca-pool-[a-z0-9-]+|pro6000-br\d+|5090-br\d+)\b", re.I)),
-    ("secret_token_pattern", re.compile(r"\b(?:sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,})\b")),
+    ("local_home_path", re.compile(r"(?:/home/[a-zA-Z0-9._-]+|/Users/[a-zA-Z0-9._-]+)")),
+    ("private_dns_suffix", re.compile(r"\b[a-z0-9-]+\.(?:internal|local|lan|home\.arpa)\b", re.I)),
+    ("secret_token_pattern", re.compile(r"\b(?:sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|tskey-[A-Za-z0-9-]{16,})\b")),
 ]
 
 
@@ -62,9 +66,66 @@ def git_head_sha() -> str:
         return "unknown"
 
 
+def js_number_to_string(value: float) -> str:
+    """Format an IEEE-754 float identically to ECMA-262 Number::toString(x, 10)."""
+    if not math.isfinite(value):
+        raise ValueError(f"Non-finite float {value!r} cannot be serialized to strict JSON")
+    if value == 0.0:
+        return "0"
+    neg = value < 0
+    dec = Decimal(repr(abs(value))).normalize()
+    digits = "".join(str(d) for d in dec.as_tuple().digits).rstrip("0") or "0"
+    n = dec.adjusted() + 1
+    k = len(digits)
+    if k <= n <= 21:
+        out = digits + ("0" * (n - k))
+    elif 0 < n <= 21:
+        out = f"{digits[:n]}.{digits[n:]}"
+    elif -6 < n <= 0:
+        out = f"0.{'0' * (-n)}{digits}"
+    else:
+        exp = n - 1
+        sign = "+" if exp >= 0 else "-"
+        mant = digits if k == 1 else f"{digits[0]}.{digits[1:]}"
+        out = f"{mant}e{sign}{abs(exp)}"
+    return f"-{out}" if neg else out
+
+
+def js_stringify(value: Any) -> str:
+    """Serialize JSON identically to V8 / Cloudflare Workers `JSON.stringify(JSON.parse(...))`."""
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int):
+        if abs(value) > 9007199254740991:
+            return js_number_to_string(float(value))
+        return str(value)
+    if isinstance(value, float):
+        return js_number_to_string(value)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ",".join(js_stringify(item) for item in value) + "]"
+    if isinstance(value, dict):
+        int_keys: list[tuple[int, str]] = []
+        str_keys: list[str] = []
+        for key in value:
+            if not isinstance(key, str):
+                raise TypeError(f"JSON object keys must be str, got {type(key).__name__}")
+            if key.isascii() and key.isdigit() and (key == "0" or not key.startswith("0")) and int(key) < 4294967295:
+                int_keys.append((int(key), key))
+            else:
+                str_keys.append(key)
+        int_keys.sort()
+        ordered_keys = [key for _, key in int_keys] + str_keys
+        return "{" + ",".join(f"{json.dumps(k, ensure_ascii=False)}:{js_stringify(value[k])}" for k in ordered_keys) + "}"
+    raise TypeError(f"Unsupported JSON value type: {type(value).__name__}")
+
+
 def compact_json_and_sha256(payload: Any) -> tuple[str, str]:
-    # Matches CF Pages Worker JSON.stringify(payload) contract: compact UTF-8 JSON without key re-sorting.
-    compact = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+    # Matches CF Pages Worker V8 JSON.stringify(payload) contract: compact UTF-8 JSON with ECMA-262 formatting.
+    compact = js_stringify(payload)
     digest = hashlib.sha256(compact.encode("utf-8")).hexdigest()
     return compact, digest
 
@@ -81,9 +142,9 @@ def default_published_by() -> str:
 def check_public_hygiene(feed_name: str, compact_text: str) -> list[str]:
     violations: list[str] = []
     for label, pattern in PRIVATE_PATTERNS:
-        m = pattern.search(compact_text)
-        if m:
-            violations.append(f"{feed_name}: matched {label} ({m.group(0)!r})")
+        for _ in pattern.finditer(compact_text):
+            violations.append(f"{feed_name}: matched {label}")
+            break
     return violations
 
 
@@ -122,7 +183,7 @@ def publish_feed_dict(
     published_by: str | None = None,
 ) -> dict[str, Any]:
     env = build_envelope(feed_name, payload, source_commit=source_commit, published_by=published_by)
-    body = json.dumps(env, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    body = js_stringify(env).encode("utf-8")
     if len(body) > MAX_BODY_BYTES:
         raise ValueError(f"Feed {feed_name!r} body {len(body)} bytes exceeds {MAX_BODY_BYTES}-byte edge cap")
     if dry_run:
