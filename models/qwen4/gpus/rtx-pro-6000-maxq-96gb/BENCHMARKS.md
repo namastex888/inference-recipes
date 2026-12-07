@@ -118,3 +118,20 @@ On the exact same `Qwen4-35B-A3B` (`UD-Q4_K_XL`, `max_tokens=4096`) across `40` 
 5. **Commercial Open-Weight Frontier License Audit (Next Tier Above `35B–40B`):**
    - **Blocked for commercial MaaS:** `MiniMaxAI/MiniMax-M3.1-Flash` (non-commercial license only); `Qwen/Qwen3.8-Flash-Next` (`Qwen Community 1.0` Clause 2 restricts MaaS / AI Work Assistants).
    - **Clean commercial candidates (`AA v5.0.2 > 25`, excluding Kimi 2.8T):** `Amazon-FMR/Ergo` (`1.1T` MXFP4, `AA v5 = 38`, free MaaS `<$20M/yr`), `tencent/Hy4` (`774B`, `AA v5 = 35`, free MaaS `<$50M/yr`; `Hy4-preview` Apache-2.0), `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`763B / 8B in 16B out`, **MIT**, `AA v5 = 32.6`), `thinkingmachines/Inkling-2-Small` (`594B / 17B`, **Apache-2.0**, `AA v5 = 31`), `zai-org/GLM-5.3-Flash` (`321B / 18B`, **MIT**, `AA v5 = 28`).
+
+### 5.4 Live Production End-to-End Receipt (`arca-pool-pro6000-br1`, `model: "alex"` Gateway `:8205`)
+Deployed on a single production `1× RTX PRO 6000 Max-Q 96GB` (`93,762 / 97,887 MiB` VRAM, `3,488 MiB` free):
+- **`:8000` Pool A:** Lossless CPU-merged `Qwen4-35B-A3B-AntiSlop-0.75-NVFP4` (`SGLang 1.0`, `--mem-fraction-static 0.56` → `783,040` Pure BF16 KV tokens + `450` Mamba slots, `90` concurrent reqs)
+- **`:8001` Pool B:** `RecursiveSI/flint-v1.1-NVFP4` (`llama-server` SM120, `6` slots, `--reasoning-budget 2560`, `23.3 GiB` VRAM)
+- **`:8200` Router:** `newsbang/adjudex-4b-v7` (`flash-linear-attention 0.6.1`, `8.58 GiB` VRAM, `p50 = 89.4 ms`, `p95 = 105.0 ms`)
+- **`:8205` Unified Gateway (`model: "alex"`):** 4-class intent routing (`strict_if_constraints` `p >= 0.25` → Pool B; `math_stem`/`coding_swe`/`prose_chat_voice` + multi-turn session hysteresis + tools + vision → Pool A) with chunked SSE pass-through (`TTFT = 225.3 ms`).
+
+| Live E2E Metric (`model: "alex"` `:8205`) | Solo `Qwen4-35B-A3B Base` | **LIVE Routed `model: "alex"`** | Live Router Accuracy (`84` prompts) |
+|---|---:|---:|---:|
+| **D1 Official IFBench-40 (strict)** | `37.5%` (`15/40`) | **`67.5%` (`27/40`, `0` trunc)** (`+30.0 pp`) | `95.0%` (`38/40` → Flint) |
+| **D3 Cold Prose-16 (clean)** | `18.8%` (`15.34` em-dash/1k) | **`100.0%` (`16/16`, `0.00` em-dash/slop)** (`+81.2 pp`) | `100.0%` (`16/16` → Qwen4) |
+| **D4 Hard STEM-16** | `93.75%` (`15/16`) | **`93.75%` (`15/16`)** | `100.0%` (`16/16` → Qwen4) |
+| **D5 Coding-12 (exec unit tests)** | `83.33%` (`10/12`) | **`83.33%` (`10/12`)** | `100.0%` (`12/12` → Qwen4) |
+| **4-Domain Live Mean (`D1, D3, D4, D5`)** | `58.35%` | **`86.15%` (`+27.80 pp` real E2E!)** | **`97.6%` (`82/84`, `0%` FP!)** |
+
+*Edge Companion (`arca-pool-5090-br1` GPU 0 `:8201`):* `vllm-sr/d3.1-nano` (`4.19 GiB` VRAM, **`29.0 ms`** w/ `flash-linear-attention`) deployed live alongside Strata Voice (`:8000`) and Drama 3 INT4 TTS (`:8102`).
