@@ -191,5 +191,35 @@
         "wh_per_1m": 34.2
       }
     }
+  },
+  "model_promotion_and_slop_guardrails": {
+    "policy_name": "humans_dont_deserve_slop_without_lobotomy_v1",
+    "final_answer_slop_score": {
+      "scope": "all_alex_bench_pillars",
+      "evaluated_span": "post_think_final_answer_only",
+      "never_penalize_think_tokens": true,
+      "method": "Deterministic slop-forensics / EQ-Bench Slop Score (em-dash density, stock AI cliche n-grams, rhetorical filler) computed strictly on visible post-</think> answers."
+    },
+    "specialist_lane_separation": {
+      "coding_reasoning_math_agentic": "Pristine Base Qwen4-35B-A3B-NVFP4 (Pure BF16 KV) — full unclipped <think> backtracking preserved.",
+      "strict_verifiable_constraints": "Flint-v1.1-NVFP4 via adjudex-4b-v7 (0% AIME/GPQA false positives).",
+      "voice_and_natural_prose": "AntiSlop-0.75 allowed strictly in alex-voice (enable_thinking=false) and isolated prose_chat_voice writing lanes — never merged globally into reasoning/coding pools."
+    },
+    "hard_promotion_gates": {
+      "deep_reasoning_regression_gate": {
+        "required_suites": ["aime_2025_30_32k", "open_aa_mirror"],
+        "max_allowed_regression_vs_base_pp": 2.0,
+        "historical_catch_receipt": "Sypher760 AntiSlop-0.75 dropped AIME 2025 from 28/30 (93.3%, 8,203 avg think tok) to 15/28 (53.6%, 2,969 avg think tok, -39.7 pp) and clipped TB4 Lean 4 to ~165 think tok/turn -> blocked from reasoning pools."
+      },
+      "strict_deploy_separation": {
+        "separate_engine_and_weight_deploys": true,
+        "immutable_bench_aliases": "alex-bench-* aliases MUST stay pinned to immutable verified weight checkpoints; never bundle weight merges with serving-engine upgrades."
+      },
+      "post_think_antislop_training_standard": {
+        "think_span_loss_mask_pct": 100.0,
+        "target_span": "post_</think> visible final answers only",
+        "preferred_serving_architecture": "Post-</think>-only lm_head LoRA (pairs with sglang#56031 for 100% shared base KV+GDN Radix cache and 0% <think> distortion)."
+      }
+    }
   }
 }
