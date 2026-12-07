@@ -17,6 +17,7 @@
       "task_subagent_pool": "alex-swarm",
       "fast_mode_allowed": true,
       "fast_parent_pool": "alex-fast",
+      "fast_task_subagent_pool": "alex-swarm",
       "task_concurrency": {
         "standard_default": 4,
         "standard_burst_max": 6,
@@ -27,11 +28,12 @@
     {
       "model_id": "alex-eco",
       "default": false,
-      "description": "Highest tokens-per-dollar and lowest Wh/1M Pure BF16 KV batch pool. Same 131K parent + 48K/64K single-window 'task' subagents.",
+      "description": "Highest tokens-per-dollar and lowest Wh/1M Pure BF16 KV batch pool. Same 131K parent + 48K/64K single-window 'task' subagents — standard mode stays strictly on alex-eco (never silently billing swarm rates/energy); explicit '--fast' transparently enables alex-fast/alex-swarm.",
       "parent_pool": "alex-eco",
-      "task_subagent_pool": "alex-swarm",
+      "task_subagent_pool": "alex-eco",
       "fast_mode_allowed": true,
       "fast_parent_pool": "alex-fast",
+      "fast_task_subagent_pool": "alex-swarm",
       "task_concurrency": {
         "standard_default": 4,
         "standard_burst_max": 6,
@@ -47,6 +49,7 @@
       "task_subagent_pool": "alex-eco-spare",
       "fast_mode_allowed": false,
       "fast_parent_pool": null,
+      "fast_task_subagent_pool": null,
       "task_concurrency": {
         "standard_default": 2,
         "standard_burst_max": 2,
