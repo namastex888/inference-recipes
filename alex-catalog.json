@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "brand": {
     "movement": "we unfold",
     "movement_principle": "Open Intelligence",
@@ -59,18 +59,18 @@
   "economics": {
     "currency": "USD",
     "internal_unit": "pico_usd_per_token",
-    "target_utilization": 0.50,
+    "target_utilization": 0.5,
     "fair_margin_rate": 0.15,
     "fair_margin_split": {
-      "infrastructure_reserve_rate": 0.10,
+      "infrastructure_reserve_rate": 0.1,
       "reserve_cap_months_runway": 6,
       "commons_training_and_free_energy_rate": 0.05
     },
     "efficiency_gain_rule": {
       "type": "half_savings_on_own_gains",
-      "user_price_cut_share_before_reserve_full": 0.50,
-      "reserve_share_before_reserve_full": 0.50,
-      "user_price_cut_share_when_reserve_full": 1.00,
+      "user_price_cut_share_before_reserve_full": 0.5,
+      "reserve_share_before_reserve_full": 0.5,
+      "user_price_cut_share_when_reserve_full": 1.0,
       "note": "Applied strictly to our own measured cost reductions, never pegged to competitor pricing."
     },
     "tax_policy": {
@@ -79,7 +79,7 @@
       "default_tax_rate": 0.15,
       "note": "Brazilian ISS / PIS / COFINS gross-up model; override via ALEX_TAX_RATE after accountant confirmation."
     },
-    "cache_read_input_discount_ratio": 0.10,
+    "cache_read_input_discount_ratio": 0.1,
     "free_tier_accounting": "marginal_energy_and_carbon_only",
     "dedicated_tier_billing_recommendation": "per_gpu_second_or_duty_adjusted_token",
     "price_governance": {
@@ -141,24 +141,87 @@
     ]
   },
   "domain_hints_on_alex_eco": [
-    { "id": "math", "description": "Quantitative reasoning, proofs, economics, optimization" },
-    { "id": "science", "description": "Scientific literature synthesis, physics/chemistry/biology reasoning" },
-    { "id": "data", "description": "SQL generation, analytics, schema modeling, ETL" },
-    { "id": "ops", "description": "Linux, containers, networking, SRE runbooks, debugging" },
-    { "id": "finance", "description": "Personal and small-business financial literacy, unit economics" },
-    { "id": "write", "description": "Clear, calm editorial writing and technical documentation" },
-    { "id": "tutor", "description": "Patient Socratic learning preset (ENEM/multilingual eval slice)" }
+    {
+      "id": "math",
+      "description": "Quantitative reasoning, proofs, economics, optimization"
+    },
+    {
+      "id": "science",
+      "description": "Scientific literature synthesis, physics/chemistry/biology reasoning"
+    },
+    {
+      "id": "data",
+      "description": "SQL generation, analytics, schema modeling, ETL"
+    },
+    {
+      "id": "ops",
+      "description": "Linux, containers, networking, SRE runbooks, debugging"
+    },
+    {
+      "id": "finance",
+      "description": "Personal and small-business financial literacy, unit economics"
+    },
+    {
+      "id": "write",
+      "description": "Clear, calm editorial writing and technical documentation"
+    },
+    {
+      "id": "tutor",
+      "description": "Patient Socratic learning preset (ENEM/multilingual eval slice)"
+    }
   ],
   "understanding_the_past_ecosystem_refs": {
     "purpose": "Open-source building blocks (audited 2026-11-20 to 2026-12-05) for episodic memory consolidation, zero-forgetting weight memory, context compression, skill distillation, and idle-compute continuous learning.",
     "projects": [
-      { "repo": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512", "platform": "huggingface", "license": "apache-2.0", "released": "2026-12-05", "role": "Surgical zero-forgetting memory editing inside Qwen4 Layer-2 20.48B N-gram table (100% canonical recall, 90.5% rephrase, 0.0% capability drop)" },
-      { "repo": "mvplab-ai/agentdream", "platform": "github", "license": "mit", "released": "2026-11-24", "role": "Sleep-time episodic memory consolidation (deduplicating and repairing stale notes)" },
-      { "repo": "sybil-solutions/skill-distill", "platform": "github", "license": "mit", "released": "2026-11-21", "role": "Distilling successful agent sessions into reusable open-weight Alexandria scrolls" },
-      { "repo": "sous-labs/songe", "platform": "github", "license": "apache-2.0", "released": "2026-11-20", "role": "Idle-compute local continuous training engine" },
-      { "repo": "sahenjp/headroom", "platform": "github", "license": "mit", "released": "2026-11-05", "role": "Rust LLM context-optimization & memory compression proxy" },
-      { "repo": "snchimata/tokenfold", "platform": "github", "license": "apache-2.0", "released": "2026-07-14", "role": "Reversible context compression for schemas and logs" },
-      { "repo": "Aurelien7877/llm2decider", "platform": "github", "license": "apache-2.0", "released": "2026-11-23", "role": "Recipe to train custom single-forward-pass calibrated decision models (0 generated tokens)" }
+      {
+        "repo": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "platform": "huggingface",
+        "license": "apache-2.0",
+        "released": "2026-12-05",
+        "role": "Surgical zero-forgetting memory editing inside Qwen4 Layer-2 20.48B N-gram table (100% canonical recall, 90.5% rephrase, 0.0% capability drop)"
+      },
+      {
+        "repo": "mvplab-ai/agentdream",
+        "platform": "github",
+        "license": "mit",
+        "released": "2026-11-24",
+        "role": "Sleep-time episodic memory consolidation (deduplicating and repairing stale notes)"
+      },
+      {
+        "repo": "sybil-solutions/skill-distill",
+        "platform": "github",
+        "license": "mit",
+        "released": "2026-11-21",
+        "role": "Distilling successful agent sessions into reusable open-weight Alexandria scrolls"
+      },
+      {
+        "repo": "sous-labs/songe",
+        "platform": "github",
+        "license": "apache-2.0",
+        "released": "2026-11-20",
+        "role": "Idle-compute local continuous training engine"
+      },
+      {
+        "repo": "sahenjp/headroom",
+        "platform": "github",
+        "license": "mit",
+        "released": "2026-11-05",
+        "role": "Rust LLM context-optimization & memory compression proxy"
+      },
+      {
+        "repo": "snchimata/tokenfold",
+        "platform": "github",
+        "license": "apache-2.0",
+        "released": "2026-07-14",
+        "role": "Reversible context compression for schemas and logs"
+      },
+      {
+        "repo": "Aurelien7877/llm2decider",
+        "platform": "github",
+        "license": "apache-2.0",
+        "released": "2026-11-23",
+        "role": "Recipe to train custom single-forward-pass calibrated decision models (0 generated tokens)"
+      }
     ]
   },
   "public_roster": [
@@ -181,7 +244,12 @@
         "repo": "Qwen/Qwen4-35B-A3B",
         "license": "apache-2.0",
         "active_params_b": 3.8,
-        "total_params_b": 35.0
+        "total_params_b": 35.0,
+        "power_trio_pools": {
+          "pool_a_core": "RadixArk/Qwen4-35B-A3B-NVFP4 + Sypher760/Qwen4-35B-A3B-AntiSlop-LoRA (0.75 lossless BF16 merge, Apache-2.0)",
+          "pool_b_strict_if": "RecursiveSI/flint-v1.1 (NVFP4, 39.8B/2.5B active, Apache-2.0)",
+          "router": "newsbang/adjudex-4b-v7 (4.5B, Apache-2.0, 97.6% live routing acc, 0% FP)"
+        }
       },
       "economics_ref": {
         "recipe_id": "qwen4-35b-a3b/cmp-170hx-64gb/sglang-sm80-bf16kv",
@@ -197,6 +265,17 @@
         "min_per_stream_tps": 35.0,
         "max_ttft_p95_ms": 4000,
         "max_router_overhead_ms": 25
+      },
+      "live_e2e_receipt_2026_12_07": {
+        "node": "arca-pool-pro6000-br1 (1x RTX PRO 6000 96GB)",
+        "mean_4domain_live_pct": 86.15,
+        "gain_over_solo_qwen4_pp": 27.8,
+        "ifbench40_strict_pct": 67.5,
+        "prose16_clean_pct": 100.0,
+        "stem16_acc_pct": 93.75,
+        "coding12_pass_pct": 83.33,
+        "mm_unseen_png_prefix_cache_pct": 95.0,
+        "receipt_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/power-trio-bench.json"
       }
     },
     {
@@ -244,7 +323,11 @@
       "access": "public",
       "consent_default": "commons_or_private_by_key",
       "router_pool": "alex-eco",
-      "legacy_aliases": ["qwen4", "Qwen/Qwen4-35B-A3B", "qwen4-eco"],
+      "legacy_aliases": [
+        "qwen4",
+        "Qwen/Qwen4-35B-A3B",
+        "qwen4-eco"
+      ],
       "weights": {
         "repo": "Qwen/Qwen4-35B-A3B",
         "license": "apache-2.0",
@@ -277,7 +360,9 @@
       "access": "public",
       "consent_default": "commons_or_private_by_key",
       "router_pool": "alex-fast",
-      "legacy_aliases": ["qwen4-fast"],
+      "legacy_aliases": [
+        "qwen4-fast"
+      ],
       "weights": {
         "repo": "Qwen/Qwen4-35B-A3B",
         "license": "apache-2.0",
@@ -309,7 +394,9 @@
       "access": "public",
       "consent_default": "commons_or_private_by_key",
       "router_pool": "alex-swarm",
-      "legacy_aliases": ["qwen4-swarm"],
+      "legacy_aliases": [
+        "qwen4-swarm"
+      ],
       "weights": {
         "repo": "Qwen/Qwen4-35B-A3B",
         "license": "apache-2.0",
@@ -341,7 +428,9 @@
       "access": "public",
       "consent_default": "commons_or_private_by_key",
       "router_pool": "alex-voice",
-      "legacy_aliases": ["qwen4-voice"],
+      "legacy_aliases": [
+        "qwen4-voice"
+      ],
       "gateway_enforced_defaults": {
         "enable_thinking": false,
         "default_max_tokens": 256,
@@ -378,7 +467,9 @@
       "access": "public",
       "consent_default": "commons_or_private_by_key",
       "router_pool": "alex-vision",
-      "legacy_aliases": ["qwen4-vision"],
+      "legacy_aliases": [
+        "qwen4-vision"
+      ],
       "weights": {
         "repo": "Qwen/Qwen4-35B-A3B",
         "license": "apache-2.0",
@@ -666,7 +757,7 @@
       "display_name": "Alex Decide (System-1 Single-Forward-Pass Decision & Auto-Router)",
       "class": "cognitive_past_and_decision",
       "modality": "decision_multimodal",
-      "stage": "specialist_target",
+      "stage": "live_verified",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -675,18 +766,41 @@
       "legacy_aliases": [],
       "mission": "Evaluates a state (text + images) against typed questions (choice 2-255, score 2-10, yes/no) in ONE single forward pass with calibrated probabilities and ZERO generated tokens. Powers `model: alex` cache-aware routing and agentic branching.",
       "weights": {
-        "repo": "hindsight-ai/hs-decide-1-flash",
-        "revision_note": "hs-decide-1-flash-1127 (2026-11-27)",
+        "repo": "newsbang/adjudex-4b-v7",
         "license": "apache-2.0",
-        "total_params_b": 0.8,
+        "total_params_b": 4.5,
         "api_standard": "hf_decision_pipeline_jev_systemone",
-        "languages": ["en", "pt", "es", "fr", "de", "ja", "ko", "zh"]
+        "edge_companion_repo": "vllm-sr/d3.1-nano",
+        "edge_companion_params_b": 2.2,
+        "languages": [
+          "en",
+          "pt",
+          "es",
+          "fr",
+          "de",
+          "ja",
+          "ko",
+          "zh"
+        ]
       },
       "research_track": {
         "challengers": [
-          { "repo": "OmniJev/OneJev1.6-0.8B", "license": "apache-2.0", "note": "Multimodal GUI/video System-One decision model (Flide)" },
-          { "repo": "t-tech/T-Decision-1-0.8B", "license": "apache-2.0", "released": "2026-11-30" },
-          { "repo": "fabriciocarraro/Martelo-1", "license": "apache-2.0", "released": "2026-12-02", "note": "Native Brazilian Portuguese decision specialist (maritaca-ai/S5-nano)" }
+          {
+            "repo": "OmniJev/OneJev1.6-0.8B",
+            "license": "apache-2.0",
+            "note": "Multimodal GUI/video System-One decision model (Flide)"
+          },
+          {
+            "repo": "t-tech/T-Decision-1-0.8B",
+            "license": "apache-2.0",
+            "released": "2026-11-30"
+          },
+          {
+            "repo": "fabriciocarraro/Martelo-1",
+            "license": "apache-2.0",
+            "released": "2026-12-02",
+            "note": "Native Brazilian Portuguese decision specialist (maritaca-ai/S5-nano)"
+          }
         ]
       },
       "economics_ref": {
@@ -697,6 +811,19 @@
       },
       "speed_sla": {
         "max_p95_latency_ms": 25
+      },
+      "live_receipt_2026_12_07": {
+        "benchmark": "alex_decision_bench_v1 (60 EN+PT cases x 104 calls)",
+        "acc_std_pct": 95.0,
+        "acc_shuf_pct": 96.67,
+        "guardrail_acc_pct": 100.0,
+        "effort_acc_pct": 100.0,
+        "brier_std": 0.0674,
+        "isolated_p50_ms": 28.2,
+        "live_84prompt_routing_acc_pct": 97.6,
+        "edge_d3_1_nano_live_p50_ms": 29.0,
+        "edge_d3_1_nano_vram_gib": 4.19,
+        "receipt_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/decision-routers.json"
       }
     },
     {
@@ -715,14 +842,38 @@
         "repo": "Cloudflare/clef-flash",
         "license": "apache-2.0",
         "total_params_b": 9.0,
-        "api_standard": "hf_decision_pipeline_jev_systemone"
+        "api_standard": "hf_decision_pipeline_jev_systemone",
+        "oracle_verified_challenger": {
+          "repo": "MachinePulseAI/karpo-decision-31B",
+          "license": "apache-2.0",
+          "acc_std_pct": 98.33,
+          "brier_std": 0.0212,
+          "p50_ms": 95.7
+        }
       },
       "research_track": {
         "challengers": [
-          { "repo": "Cloudflare/clef", "license": "apache-2.0", "note": "27B flagship multimodal decision model" },
-          { "repo": "shenjunhao/lightdecision-1-4b", "license": "mit", "released": "2026-11-26", "note": "4B open-vocabulary probabilistic multimodal decision model" },
-          { "repo": "autotrust/GEV-26B-Decide-NVFP4", "license": "apache-2.0", "note": "4B-active MoE decision model already in NVFP4" },
-          { "repo": "ai-forever/FRIDA-Decisions-V2-1.8B", "license": "apache-2.0", "released": "2026-11-27" }
+          {
+            "repo": "Cloudflare/clef",
+            "license": "apache-2.0",
+            "note": "27B flagship multimodal decision model"
+          },
+          {
+            "repo": "shenjunhao/lightdecision-1-4b",
+            "license": "mit",
+            "released": "2026-11-26",
+            "note": "4B open-vocabulary probabilistic multimodal decision model"
+          },
+          {
+            "repo": "autotrust/GEV-26B-Decide-NVFP4",
+            "license": "apache-2.0",
+            "note": "4B-active MoE decision model already in NVFP4"
+          },
+          {
+            "repo": "ai-forever/FRIDA-Decisions-V2-1.8B",
+            "license": "apache-2.0",
+            "released": "2026-11-27"
+          }
         ]
       },
       "economics_ref": {
@@ -846,7 +997,12 @@
       },
       "research_track": {
         "challengers": [
-          { "repo": "Beagledata/Turn-Detection-S1", "license": "apache-2.0", "released": "2026-11-12", "note": "5 semantic actions / 7 state labels for full-duplex interruption & backchannel handling" }
+          {
+            "repo": "Beagledata/Turn-Detection-S1",
+            "license": "apache-2.0",
+            "released": "2026-11-12",
+            "note": "5 semantic actions / 7 state labels for full-duplex interruption & backchannel handling"
+          }
         ]
       },
       "economics_ref": {
@@ -876,12 +1032,23 @@
         "license": "apache-2.0",
         "total_params_b": 0.6,
         "dimensions_default": 1024,
-        "dimensions_mrl": [256, 512, 1024],
-        "server_side_input_type": ["query", "document"],
+        "dimensions_mrl": [
+          256,
+          512,
+          1024
+        ],
+        "server_side_input_type": [
+          "query",
+          "document"
+        ],
         "laptop_cpu_reproducible": true
       },
       "research_track": {
-        "edge_alternative": { "repo": "hindsight-ai/hs-embed-1", "license": "mit", "note": "13M active transformer, 384d MRL, 8K ctx, PT+EN, CPU ONNX" }
+        "edge_alternative": {
+          "repo": "hindsight-ai/hs-embed-1",
+          "license": "mit",
+          "note": "13M active transformer, 384d MRL, 8K ctx, PT+EN, CPU ONNX"
+        }
       },
       "economics_ref": {
         "billing_mode": "estimated_until_measured_receipt",
@@ -915,10 +1082,15 @@
         "modular_encoders": {
           "text_b": 0.27,
           "vision_b": 0.17,
-          "audio_b": 0.30
+          "audio_b": 0.3
         },
         "dimensions_default": 768,
-        "dimensions_mrl": [128, 256, 512, 768],
+        "dimensions_mrl": [
+          128,
+          256,
+          512,
+          768
+        ],
         "laptop_cpu_reproducible": true
       },
       "economics_ref": {
@@ -954,7 +1126,11 @@
         "benchmark_note": "2.76M HF downloads, 15M active transformer, 8K ctx, PT+EN+8 langs, CPU INT8 ONNX & GPU TEI."
       },
       "research_track": {
-        "heavy_32k_arm": { "repo": "Qwen/Qwen3-Reranker-0.6B", "license": "apache-2.0", "note": "32K context cross-encoder arm" }
+        "heavy_32k_arm": {
+          "repo": "Qwen/Qwen3-Reranker-0.6B",
+          "license": "apache-2.0",
+          "note": "32K context cross-encoder arm"
+        }
       },
       "economics_ref": {
         "billing_mode": "estimated_until_measured_receipt",
@@ -990,8 +1166,16 @@
       },
       "research_track": {
         "challengers": [
-          { "repo": "lightonai/LightOnOCR-3-0.8B", "license": "apache-2.0", "released": "2026-10-07" },
-          { "repo": "PaddlePaddle/PaddleOCR-VL-1.8", "license": "apache-2.0", "released": "2026-08-31" }
+          {
+            "repo": "lightonai/LightOnOCR-3-0.8B",
+            "license": "apache-2.0",
+            "released": "2026-10-07"
+          },
+          {
+            "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
+            "license": "apache-2.0",
+            "released": "2026-08-31"
+          }
         ]
       },
       "economics_ref": {
@@ -1014,7 +1198,7 @@
       "display_name": "Alex STT (Streaming Multilingual & PT-BR Speech-to-Text)",
       "class": "small_specialist",
       "modality": "automatic_speech_recognition",
-      "stage": "specialist_target",
+      "stage": "live_verified",
       "sellable": true,
       "immutable_version": false,
       "access": "public",
@@ -1026,12 +1210,20 @@
         "license": "mit",
         "released": "2026-11-26",
         "total_params_b": 0.776,
-        "streaming_chunks_ms": [160, 320, 640],
+        "streaming_chunks_ms": [
+          160,
+          320,
+          640
+        ],
         "benchmark_note": "4.32% PT WER (5.75% at 640ms streaming), 3.06% ES WER, 3.96% 21-lang avg; beats Whisper large-v3 (5.24% PT) and Qwen3-ASR (5.49% PT)."
       },
       "research_track": {
         "challengers": [
-          { "repo": "Qwen/Qwen3-ASR-1.7B-hf", "license": "apache-2.0", "note": "4.55% EN WER / 5.49% PT WER" }
+          {
+            "repo": "Qwen/Qwen3-ASR-1.7B-hf",
+            "license": "apache-2.0",
+            "note": "4.55% EN WER / 5.49% PT WER"
+          }
         ]
       },
       "economics_ref": {
@@ -1042,6 +1234,12 @@
       },
       "speed_sla": {
         "max_streaming_chunk_ms": 640
+      },
+      "live_receipt_2026_12_07": {
+        "primary_live_fast": "nvidia/parakeet-tdt-0.6b-v3 (56.8ms p50, 0.81% PT-BR G.711 ITN-WER)",
+        "primary_live_mit": "ai-sage/GigaAM-Multilingual-v2 (154.2ms p50, 0.60% PT-BR G.711 ITN-WER)",
+        "offline_4way_consolidator_pt_g711_itn_wer_pct": 0.0,
+        "receipt_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/stt-ptbr-multistt/BENCHMARKS.md"
       }
     },
     {
@@ -1063,9 +1261,21 @@
       },
       "research_track": {
         "challengers": [
-          { "repo": "Qwen/Qwen3Guard-Stream-0.6B", "license": "apache-2.0", "note": "Streaming token-level safety guardrail companion" },
-          { "repo": "AurelPx/SnapGuard-0.8B", "license": "apache-2.0", "note": "Single-forward-pass decision guardrail (llm2decider)" },
-          { "repo": "yuu1ch13/momonga-guard-small", "license": "mit", "released": "2026-12-03" }
+          {
+            "repo": "Qwen/Qwen3Guard-Stream-0.6B",
+            "license": "apache-2.0",
+            "note": "Streaming token-level safety guardrail companion"
+          },
+          {
+            "repo": "AurelPx/SnapGuard-0.8B",
+            "license": "apache-2.0",
+            "note": "Single-forward-pass decision guardrail (llm2decider)"
+          },
+          {
+            "repo": "yuu1ch13/momonga-guard-small",
+            "license": "mit",
+            "released": "2026-12-03"
+          }
         ]
       },
       "economics_ref": {
@@ -1098,7 +1308,11 @@
       },
       "voice_ownership_policy": "Own Alex signature PT-BR voice as consented raw human voice-actor recordings with explicit contract; never train datasets on Fish Audio outputs.",
       "public_replacement_path": [
-        { "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "license": "apache-2.0", "note": "97ms streaming, native PT+EN, instruction-controlled voice design" }
+        {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "apache-2.0",
+          "note": "97ms streaming, native PT+EN, instruction-controlled voice design"
+        }
       ]
     },
     {
@@ -1119,8 +1333,16 @@
       },
       "voice_ownership_policy": "Own Alex signature EN voice as consented raw human voice-actor recordings; never train datasets on Fish Audio outputs.",
       "public_replacement_path": [
-        { "repo": "cloud0day3/spero-1", "license": "apache-2.0", "released": "2026-12-03", "note": "#1 Design Arena EN fine-tune of Qwen3-TTS-12Hz-1.7B-Base" },
-        { "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "license": "apache-2.0" }
+        {
+          "repo": "cloud0day3/spero-1",
+          "license": "apache-2.0",
+          "released": "2026-12-03",
+          "note": "#1 Design Arena EN fine-tune of Qwen3-TTS-12Hz-1.7B-Base"
+        },
+        {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "apache-2.0"
+        }
       ]
     },
     {
@@ -1131,7 +1353,9 @@
       "stage": "benchmark_gated",
       "sellable": false,
       "public_api_enabled": false,
-      "legacy_aliases": ["qwen4-q8"],
+      "legacy_aliases": [
+        "qwen4-q8"
+      ],
       "weights": {
         "repo": "Qwen/Qwen4-35B-A3B",
         "quant": "Q8_0",
@@ -1173,14 +1397,41 @@
     }
   ],
   "wave2_research_roadmap": [
-    { "model_id": "alex-tts", "focus": "Public Apache-2.0 PT-BR & EN Alex voice on Qwen3-TTS-12Hz-1.7B / spero-1 using consented actor recordings, or licensed Fish Audio" },
-    { "model_id": "alex-memory-ngram", "focus": "Surgical zero-forgetting Qwen4 Layer-2 N-Gram memory (MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512 Apache-2.0) + agentdream sleep-time consolidation" },
-    { "model_id": "alex-ui", "focus": "Spatial & UI grounding on allenai/Molmo3-8B (Apache-2.0, 2026-12-02)" },
-    { "model_id": "alex-embed-pro-v2", "focus": "Heavy multimodal retrieval on tencent/OmniEVIE-4B (Apache-2.0, 2026-11-24) if evals demand beyond 0.6B/0.74B + rerank" },
-    { "model_id": "alex-code-fim", "focus": "Tiny 1B-3B sub-30ms inline editor autocomplete" },
-    { "model_id": "alex-mini", "focus": "Offline/edge phone & laptop GGUF (benchmark prism-ml/Ternary-Bonsai-2.5-27B-GGUF Apache-2.0 + compact Qwen4 quants)" },
-    { "model_id": "alex-earth", "focus": "True geospatial, climate, energy & agronomy open models (not chat wrappers)" },
-    { "model_id": "alex-legal", "focus": "OAB/contract evals, strictly opt-in private by default (LGPD)" },
-    { "model_id": "alex-health", "focus": "Revalida/health-literacy evals, strictly opt-in private by default (LGPD)" }
+    {
+      "model_id": "alex-tts",
+      "focus": "Public Apache-2.0 PT-BR & EN Alex voice on Qwen3-TTS-12Hz-1.7B / spero-1 using consented actor recordings, or licensed Fish Audio"
+    },
+    {
+      "model_id": "alex-memory-ngram",
+      "focus": "Surgical zero-forgetting Qwen4 Layer-2 N-Gram memory (MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512 Apache-2.0) + agentdream sleep-time consolidation"
+    },
+    {
+      "model_id": "alex-ui",
+      "focus": "Spatial & UI grounding on allenai/Molmo3-8B (Apache-2.0, 2026-12-02)"
+    },
+    {
+      "model_id": "alex-embed-pro-v2",
+      "focus": "Heavy multimodal retrieval on tencent/OmniEVIE-4B (Apache-2.0, 2026-11-24) if evals demand beyond 0.6B/0.74B + rerank"
+    },
+    {
+      "model_id": "alex-code-fim",
+      "focus": "Tiny 1B-3B sub-30ms inline editor autocomplete"
+    },
+    {
+      "model_id": "alex-mini",
+      "focus": "Offline/edge phone & laptop GGUF (benchmark prism-ml/Ternary-Bonsai-2.5-27B-GGUF Apache-2.0 + compact Qwen4 quants)"
+    },
+    {
+      "model_id": "alex-earth",
+      "focus": "True geospatial, climate, energy & agronomy open models (not chat wrappers)"
+    },
+    {
+      "model_id": "alex-legal",
+      "focus": "OAB/contract evals, strictly opt-in private by default (LGPD)"
+    },
+    {
+      "model_id": "alex-health",
+      "focus": "Revalida/health-literacy evals, strictly opt-in private by default (LGPD)"
+    }
   ]
 }
