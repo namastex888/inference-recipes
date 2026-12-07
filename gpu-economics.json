@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2",
-  "updated_at": "2026-12-06",
+  "schema_version": "1.1",
+  "updated_at": "2026-12-07",
   "model": "Qwen/Qwen4-35B-A3B",
   "catalog_url": "https://raw.githubusercontent.com/namastex888/inference-recipes/dev/recipes.json",
   "methodology_note": "All throughput, TTFT, and GPU power values are directly measured receipts (200 ms nvidia-smi telemetry, temperature=1.0, reasoning_effort=high on coding workloads; Open Tokens = tokens produced by open-weight models during inference, never a tradable crypto token). Entries without a completed Realism-Bench v2.0 run set bench=null rather than fabricating scores.",
@@ -16,7 +16,7 @@
   },
   "gpus": {
     "rtx-4060-ti-16gb-x2": {
-      "name": "2\u00d7 NVIDIA GeForce RTX 4060 Ti 16GB",
+      "name": "2× NVIDIA GeForce RTX 4060 Ti 16GB",
       "arch": "Ada SM89",
       "vram_gib_total": 32,
       "tdp_watts_total": 330,
@@ -26,10 +26,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "approx",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1\u00d7 RTX 4060 Ti 16GB ($0.073\u2013$0.104/h) \u00d7 2 approx; retail/used GPU street $450 each"
+      "price_source": "Vast.ai verified 1× RTX 4060 Ti 16GB ($0.073–$0.104/h) × 2 approx; retail/used GPU street $450 each"
     },
     "rtx-5070-ti-16gb-x2": {
-      "name": "2\u00d7 NVIDIA GeForce RTX 5070 Ti 16GB",
+      "name": "2× NVIDIA GeForce RTX 5070 Ti 16GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 32,
       "tdp_watts_total": 560,
@@ -40,10 +40,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 2\u00d7 RTX 5070 Ti 16GB measured host ($0.363/h GPU base; live market floor $0.320/h); street $775 each"
+      "price_source": "Vast.ai verified 2× RTX 5070 Ti 16GB measured host ($0.363/h GPU base; live market floor $0.320/h); street $775 each"
     },
     "rtx-5090-32gb": {
-      "name": "1\u00d7 NVIDIA GeForce RTX 5090 32GB",
+      "name": "1× NVIDIA GeForce RTX 5090 32GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 32,
       "tdp_watts_total": 575,
@@ -54,10 +54,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1\u00d7 RTX 5090 32GB measured host ($0.567/h GPU base; live market floor $0.467/h); street $2,200"
+      "price_source": "Vast.ai verified 1× RTX 5090 32GB measured host ($0.567/h GPU base; live market floor $0.467/h); street $2,200"
     },
     "rtx-4090-48gb": {
-      "name": "1\u00d7 NVIDIA GeForce RTX 4090 48GB (Modded VRAM)",
+      "name": "1× NVIDIA GeForce RTX 4090 48GB (Modded VRAM)",
       "arch": "Ada SM89",
       "vram_gib_total": 48,
       "tdp_watts_total": 300,
@@ -68,10 +68,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1\u00d7 RTX 4090 48GB measured host ($0.481/h GPU base; live market floor $0.401/h); aftermarket 48GB mod street ~$2,800"
+      "price_source": "Vast.ai verified 1× RTX 4090 48GB measured host ($0.481/h GPU base; live market floor $0.401/h); aftermarket 48GB mod street ~$2,800"
     },
     "rtx-pro-5000-48gb": {
-      "name": "1\u00d7 NVIDIA RTX PRO 5000 Blackwell 48GB",
+      "name": "1× NVIDIA RTX PRO 5000 Blackwell 48GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 48,
       "tdp_watts_total": 300,
@@ -82,10 +82,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1\u00d7 RTX PRO 5000 48GB measured host ($0.609/h GPU base; live market floor $0.607/h); workstation street ~$4,500"
+      "price_source": "Vast.ai verified 1× RTX PRO 5000 48GB measured host ($0.609/h GPU base; live market floor $0.607/h); workstation street ~$4,500"
     },
     "rtx-pro-6000-maxq-96gb": {
-      "name": "1\u00d7 NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+      "name": "1× NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
       "arch": "Blackwell SM120",
       "vram_gib_total": 96,
       "tdp_watts_total": 280,
@@ -97,10 +97,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai verified 1\u00d7 RTX PRO 6000 Max-Q 96GB measured host ($1.221/h GPU base; live Vast floor $1.000/h; RunPod Community $0.89/h); workstation street ~$8,500"
+      "price_source": "Vast.ai verified 1× RTX PRO 6000 Max-Q 96GB measured host ($1.221/h GPU base; live Vast floor $1.000/h; RunPod Community $0.89/h); workstation street ~$8,500"
     },
     "cmp-170hx-64gb": {
-      "name": "1\u00d7 NVIDIA CMP 170HX 64GB HBM2e (GA100 Mining)",
+      "name": "1× NVIDIA CMP 170HX 64GB HBM2e (GA100 Mining)",
       "arch": "Ampere SM80",
       "vram_gib_total": 64,
       "tdp_watts_total": 250,
@@ -111,10 +111,10 @@
       "rent_kind": "on_demand",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-05",
-      "price_source": "Vast.ai 4\u00d7 CMP 170HX 64GB cluster per-GPU ($0.431/h; live 1\u00d7 floor $0.373/h); secondary salvage broker estimate ~$1,200 (no retail MSRP)"
+      "price_source": "Vast.ai 4× CMP 170HX 64GB cluster per-GPU ($0.431/h; live 1× floor $0.373/h); secondary salvage broker estimate ~$1,200 (no retail MSRP)"
     },
     "a100-sxm4-80gb": {
-      "name": "1\u00d7 NVIDIA A100-SXM4-80GB (HBM2e 2,039 GB/s)",
+      "name": "1× NVIDIA A100-SXM4-80GB (HBM2e 2,039 GB/s)",
       "arch": "Ampere SM80",
       "vram_gib_total": 80,
       "tdp_watts_total": 400,
@@ -125,10 +125,10 @@
       "rent_kind": "spot_interruptible",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-06",
-      "price_source": "Vast.ai live measured 1\u00d7 A100-SXM4-80GB ($0.485/h GPU spot, $0.594/h all-in incl. disk)"
+      "price_source": "Vast.ai live measured 1× A100-SXM4-80GB ($0.485/h GPU spot, $0.594/h all-in incl. disk)"
     },
     "b200-180gb": {
-      "name": "1\u00d7 NVIDIA B200 180GB (HBM3e 8,000 GB/s)",
+      "name": "1× NVIDIA B200 180GB (HBM3e 8,000 GB/s)",
       "arch": "Blackwell SM100",
       "vram_gib_total": 180,
       "tdp_watts_total": 1000,
@@ -138,7 +138,7 @@
       "rent_kind": "spot_interruptible",
       "rent_sku_match": "exact",
       "price_as_of": "2026-12-06",
-      "price_source": "Vast.ai live measured 1\u00d7 NVIDIA B200 180GB ($5.005/h GPU spot)"
+      "price_source": "Vast.ai live measured 1× NVIDIA B200 180GB ($5.005/h GPU spot)"
     }
   },
   "entries": [
@@ -922,6 +922,46 @@
         "usd_per_1m_output_peak": 0.1586
       },
       "bench": null
+    }
+  ],
+  "tts_entries": [
+    {
+      "recipe_id": "fishaudio-drama-3/rtx-5090-32gb/sglang-omni-int4-streaming",
+      "gpu": "rtx-5090-32gb",
+      "model": "fishaudio/drama-3-int4",
+      "license_scope": "product-assistant-voice",
+      "engine": "SGLang-Omni",
+      "engine_version": "v0.2.0 (hongccc/sglang-omni:dev, torch 2.14.1+cu130, CUDA 13.0 SM120)",
+      "weights_quant": "Hybrid W4A16 GPTQ-Marlin routed experts/attn + BF16 shared expert & audio decoder",
+      "kv_quant": "bf16",
+      "fit": {
+        "parallel_slots": 16,
+        "kv_tokens_bf16": 50606,
+        "peak_vram_mib": 29913,
+        "total_vram_mib": 32607,
+        "sample_rate_hz": 44100
+      },
+      "measured": {
+        "measured_at": "2026-12-06",
+        "c1_plain_ttfa_p50_ms": 40.7,
+        "c1_plain_ttfa_p95_ms": 41.6,
+        "c1_plain_rtf_mean": 0.119,
+        "c1_cloned_ttfa_p50_ms": 52.1,
+        "c4_cloned_ttfa_p50_ms": 64.5,
+        "c8_plain_ttfa_p50_ms": 71,
+        "c16_plain_ttfa_p50_ms": 228.8,
+        "c16_plain_rtf_mean": 0.267,
+        "c16_aggregate_x_realtime": 50.37,
+        "barge_in_cancel_p50_ms": 0.13,
+        "barge_in_cancel_p95_ms": 0.19,
+        "wh_per_1000_audio_s_c16": 1.855,
+        "wh_per_speech_hr_c16": 6.68,
+        "avg_watts_c16": 336,
+        "peak_watts_c16": 368,
+        "usd_per_speech_hr_br_5090_at_0_7611": 0.0151,
+        "usd_per_speech_hr_us_5090_at_0_59": 0.0117,
+        "receipt_url": "https://github.com/namastex888/inference-recipes/blob/dev/models/fishaudio-drama3/gpus/rtx-5090-32gb/BENCHMARKS.md"
+      }
     }
   ]
 }
