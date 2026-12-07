@@ -6,7 +6,6 @@ on:
     paths:
       - recipes.json
       - gpu-economics.json
-      - alex-catalog.json
       - decision-routers.json
       - power-trio-bench.json
       - tools/publish_alexandria_metrics.py

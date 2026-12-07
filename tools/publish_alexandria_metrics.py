@@ -29,13 +29,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ENDPOINT = "https://automagik.si/api/alexandria/metrics/publish"
 SOURCE_REPO = "namastex888/inference-recipes"
 
+# Direct feeds owned by inference-recipes matching the locked /api/alexandria/metrics/publish allowlist.
+# (open, alex-bench, model-cards, engine-quality-ranking, pricing are published by automagik-si/alexandria.)
 FEED_FILES: dict[str, Path] = {
     "recipes": REPO_ROOT / "recipes.json",
     "gpu-economics": REPO_ROOT / "gpu-economics.json",
-    "alex-catalog": REPO_ROOT / "alex-catalog.json",
     "decision-routers": REPO_ROOT / "decision-routers.json",
     "power-trio-bench": REPO_ROOT / "power-trio-bench.json",
 }
+
+MAX_BODY_BYTES = 512 * 1024
 
 # Fail-closed privacy & hygiene patterns (must NEVER enter public metrics DB)
 PRIVATE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -59,36 +62,51 @@ def git_head_sha() -> str:
         return "unknown"
 
 
-def canonical_json_and_sha256(payload: Any) -> tuple[str, str]:
-    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-    return canonical, digest
+def compact_json_and_sha256(payload: Any) -> tuple[str, str]:
+    # Matches CF Pages Worker JSON.stringify(payload) contract: compact UTF-8 JSON without key re-sorting.
+    compact = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+    digest = hashlib.sha256(compact.encode("utf-8")).hexdigest()
+    return compact, digest
 
 
-def check_public_hygiene(feed_name: str, canonical_text: str) -> list[str]:
+def default_published_by() -> str:
+    override = (os.environ.get("ALEXANDRIA_PUBLISHED_BY") or "").strip()
+    if override:
+        return override
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+        return "github-actions"
+    return "recipes-cli"
+
+
+def check_public_hygiene(feed_name: str, compact_text: str) -> list[str]:
     violations: list[str] = []
     for label, pattern in PRIVATE_PATTERNS:
-        m = pattern.search(canonical_text)
+        m = pattern.search(compact_text)
         if m:
             violations.append(f"{feed_name}: matched {label} ({m.group(0)!r})")
     return violations
 
 
-def build_envelope(feed_name: str, payload: dict[str, Any], source_commit: str | None = None) -> dict[str, Any]:
+def build_envelope(
+    feed_name: str,
+    payload: dict[str, Any],
+    source_commit: str | None = None,
+    published_by: str | None = None,
+) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError(f"Feed {feed_name!r} payload must be a JSON object")
-    canonical, digest = canonical_json_and_sha256(payload)
-    violations = check_public_hygiene(feed_name, canonical)
+    compact, digest = compact_json_and_sha256(payload)
+    violations = check_public_hygiene(feed_name, compact)
     if violations:
         raise ValueError("Public hygiene gate FAILED (refusing to publish):\n  " + "\n  ".join(violations))
     now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     return {
         "feed_name": feed_name,
-        "schema_version": str(payload.get("schema_version") or "1.0"),
         "updated_at_utc": now_utc,
         "sha256": digest,
         "source_repo": SOURCE_REPO,
         "source_commit": source_commit or git_head_sha(),
+        "published_by": published_by or default_published_by(),
         "payload": payload,
     }
 
@@ -101,9 +119,12 @@ def publish_feed_dict(
     token: str | None = None,
     dry_run: bool = False,
     source_commit: str | None = None,
+    published_by: str | None = None,
 ) -> dict[str, Any]:
-    env = build_envelope(feed_name, payload, source_commit=source_commit)
-    body = json.dumps(env, ensure_ascii=False).encode("utf-8")
+    env = build_envelope(feed_name, payload, source_commit=source_commit, published_by=published_by)
+    body = json.dumps(env, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    if len(body) > MAX_BODY_BYTES:
+        raise ValueError(f"Feed {feed_name!r} body {len(body)} bytes exceeds {MAX_BODY_BYTES}-byte edge cap")
     if dry_run:
         return {
             "status": "dry_run_ok",
@@ -112,6 +133,7 @@ def publish_feed_dict(
             "sha256": env["sha256"][:16],
             "updated_at_utc": env["updated_at_utc"],
             "source_commit": env["source_commit"],
+            "published_by": env["published_by"],
         }
 
     tok = (token or os.environ.get("ALEXANDRIA_METRICS_PUBLISH_TOKEN") or "").strip()
