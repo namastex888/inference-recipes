@@ -138,16 +138,16 @@
     }
   },
   "http_header_contract": {
-    "security_invariant": "Clients NEVER supply raw SGLang cache_salt (PROMPTPEEK defense). Edge router strips client cache_salt and derives server-minted HMAC(edge_secret, tenant_id || session_id).",
+    "security_invariant": "Clients NEVER supply raw SGLang cache_salt (PROMPTPEEK defense). Edge router strips client cache_salt and derives tenant-scoped cache_salt = HMAC(edge_secret, tenant_id) (preserving 95-99% shared H_0 Radix hits across a tenant's parent + 'task' subagents with strict cross-tenant isolation), while replica/session affinity uses HMAC(edge_secret, tenant_id || session_id).",
     "request_headers_harness_to_router": {
       "X-Alex-Session-ID": "Stable UUID for current orchestrator or 'task' subagent session (bounded-load replica pinning + Thesis 1 hysteresis).",
-      "X-Alex-Parent-Session-ID": "Set on 'task' subagents: lets router co-locate worker onto parent replica for Turn-1 H_0 Radix hit when KV pressure < 0.75, or spill cleanly to sibling alex-swarm replica when KV pressure >= 0.75.",
-      "X-Alex-Role": "orchestrator | subagent (maps subagents transparently to internal alex-swarm without exposing a 4th user-facing model).",
+      "X-Alex-Parent-Session-ID": "Set on 'task' subagents: lets router co-locate worker onto parent replica for Turn-1 H_0 Radix hit when KV pressure < 0.75, or spill cleanly to a sibling replica in the tier-configured subagent pool (alex-swarm for alex, alex-eco for alex-eco, alex-eco-spare for alex-free) when KV pressure >= 0.75.",
+      "X-Alex-Role": "orchestrator | subagent (maps subagents transparently to the tier-configured subagent pool — alex-swarm for alex, alex-eco for alex-eco, alex-eco-spare for alex-free — without exposing a 4th user-facing model).",
       "X-Alex-Speed": "standard | fast (from CLI '--fast' or interactive '/fast' mode flag).",
-      "X-Alex-Context-Budget": "Advisory integer token cap (49152 for 'task' subagent, 131072 for parent) so edge router enforces max_tokens <= min(32768, context_budget - est_input_tokens)."
+      "X-Alex-Context-Budget": "Advisory hard single-window token ceiling (65536 for 'task' subagent — keeping 49152 strictly as the harness soft wrap-up threshold so final handoff output is never starved — and 131072 for parent) so edge router enforces max_tokens <= min(tier_hard_max_output_tokens, context_budget - est_input_tokens)."
     },
     "response_headers_router_to_harness": {
-      "X-Alex-Pool-Served": "Actual internal pool served (alex-eco | alex-swarm | alex-fast | alex-free).",
+      "X-Alex-Pool-Served": "Actual internal pool served (alex-eco | alex-eco-spare | alex-swarm | alex-fast).",
       "X-Alex-Speed-Applied": "standard | fast | fast-tasks-only",
       "X-Alex-Context-Window": "Effective serving context window integer (131072 | 65536).",
       "X-Alex-Max-Output-Tokens": "Server-clamped max output tokens integer (default 16384, ceiling 32768).",
