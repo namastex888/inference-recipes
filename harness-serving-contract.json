@@ -28,17 +28,17 @@
     {
       "model_id": "alex-eco",
       "default": false,
-      "description": "Highest tokens-per-dollar and lowest Wh/1M Pure BF16 KV batch pool. Same 131K parent + 48K/64K single-window 'task' subagents — standard mode stays strictly on alex-eco (never silently billing swarm rates/energy); explicit '--fast' transparently enables alex-fast/alex-swarm.",
+      "description": "Highest tokens-per-dollar and lowest Wh/1M Pure BF16 KV batch pool. Same 131K parent + 48K/64K single-window 'task' subagents — stays strictly on alex-eco economics (fail-closes '--fast' so eco users are never silently billed swarm/fast rates; use '--model alex --fast' instead).",
       "parent_pool": "alex-eco",
       "task_subagent_pool": "alex-eco",
-      "fast_mode_allowed": true,
-      "fast_parent_pool": "alex-fast",
-      "fast_task_subagent_pool": "alex-swarm",
+      "fast_mode_allowed": false,
+      "fast_parent_pool": null,
+      "fast_task_subagent_pool": null,
       "task_concurrency": {
         "standard_default": 4,
         "standard_burst_max": 6,
-        "fast_default": 6,
-        "fast_burst_max_dedicated_pool": 8
+        "fast_default": 4,
+        "fast_burst_max_dedicated_pool": 6
       }
     },
     {
@@ -109,8 +109,8 @@
     "allowed_values": ["standard", "fast"],
     "default": "standard",
     "fast_routing_and_hysteresis": {
-      "paid_tiers_only": ["alex", "alex-eco"],
-      "free_tier_behavior": "Clamp to standard and return X-Alex-Speed-Applied: standard.",
+      "paid_tiers_only": ["alex"],
+      "non_fast_tier_behavior": "CLI fail-closes '--fast' on alex-eco and alex-free (directing users to '--model alex --fast'); edge router defensively clamps any non-alex X-Alex-Speed: fast request to standard and returns X-Alex-Speed-Applied: standard.",
       "cold_or_post_compaction_prefix_lte_tokens": 8192,
       "cold_behavior": "Route directly to full-fidelity speculative fast lane (alex-fast) and return X-Alex-Speed-Applied: fast.",
       "warm_deep_session_prefix_gt_tokens": 16384,
