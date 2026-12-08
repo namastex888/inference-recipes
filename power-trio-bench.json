@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "title": "Alex 1-GPU Power-Trio 5-Domain Specialist Ceiling & Live Production E2E Receipt",
   "license": "apache-2.0",
   "zero_thinking_truncation_proof": {
@@ -552,7 +552,40 @@
       "wh_per_1m_out": 882.7,
       "usd_per_1m_out": 10.73,
       "clean_power_trio_energy_advantage_x": 25.8,
-      "benchmarks_status": "running_all_4_suites_update_5"
+      "benchmarks_status": "complete_4of4_zero_errors",
+      "ptbr_enem_200_pct": 98.5,
+      "ptbr_enem_correct": 197,
+      "ptbr_enem_truncated": 1,
+      "ptbr_enem_errors": 0,
+      "aime_2025_30_32k_pct": 86.67,
+      "aime_2025_correct": 26,
+      "aime_2025_non_truncated_pct": 100.0,
+      "aime_2025_truncated": 4,
+      "aime_2025_errors": 0,
+      "aime_2025_avg_completion_tokens": 11402.2,
+      "gpqa_diamond_198_32k_pct": 89.39,
+      "gpqa_diamond_correct": 177,
+      "gpqa_diamond_non_truncated_pct": 95.68,
+      "gpqa_diamond_truncated": 13,
+      "gpqa_diamond_errors": 0,
+      "gpqa_diamond_avg_completion_tokens": 8404.9,
+      "ifbench_300_strict_prompt_pct": 67.0,
+      "ifbench_300_strict_inst_pct": 67.15,
+      "ifbench_300_loose_prompt_pct": 70.67,
+      "ifbench_300_loose_inst_pct": 70.35,
+      "ifbench_300_truncated": 30,
+      "ifbench_300_errors": 0,
+      "ifbench_300_slop_v2": 8.4,
+      "ifbench_300_clarity_v2": 91.6,
+      "ifbench_300_em_dash_per_1k": 5.32,
+      "ifbench_300_zero_em_dash_pct": 73.21,
+      "open_aa_mirror_3suite_mean_pct": 81.02,
+      "clean_power_trio_1gpu_lead_aime_pp": 10.0,
+      "clean_power_trio_1gpu_lead_gpqa_pp": -3.03,
+      "clean_power_trio_1gpu_lead_ifbench_v2_pp": 10.67,
+      "clean_power_trio_1gpu_lead_3suite_mean_pp": 5.88,
+      "clean_power_trio_1gpu_lead_clarity_pts": 1.78,
+      "clean_power_trio_1gpu_vs_inkling_summary": "1-GPU Clean Power-Trio v2 beats 4-GPU 211GB Inkling-2-Small on 3-Suite Open AA-Mirror Mean (+5.88pp: AIME +10.0pp, IFBench +10.67pp, Clarity +1.78) at 25.8x less Wh/1M, while Inkling-2-Small leads GPQA-D (+3.03pp) and ENEM (+4.0pp)."
     }
   },
   "aa_v502_self_eval": {
@@ -685,7 +718,9 @@
         "base_qwen4_pct": 11.1,
         "candidate_pct": null,
         "weighted_delta_pts": 0.0,
-        "status": "pending_public_eval"
+        "status": "measured_16k_truncation_bounded_rerun_64k_xhigh_pending",
+        "diagnostic_16k_cap_pct": 4.67,
+        "diagnostic_16k_note": "1,000/1,000 answered with 0 API errors at max_tokens=16384 (independent flint-v1.1 judge: 46/986=4.67%, 46/1000=4.60% strict; 3.88% text, 6.79% multimodal; 8.23% on 559 non-truncated). 441/1,000 (44.1%) hit finish=length mid-<think> vs official AA xhigh (64K-128K output budget, 11.1%). Anchored to base until 64K xhigh pass completes on 256K fp4_e4m3_block16 KV."
       }
     ],
     "pending_public_suites_in_flight": [
@@ -823,10 +858,39 @@
       "ptbr_assin2_pct": 96.5,
       "realism_mark_v2_5of5_mean": 40.84,
       "realism_mark_v2_5of5_fps": 117.1
+    },
+    {
+      "update_id": "update-6-inkling-complete-hle-16k-and-lab-wave1",
+      "date_utc": "2026-12-08T09:50:00Z",
+      "label": "v6 · Beats 4-GPU 211GB Inkling-2-Small (+5.9pp Open Mirror @ 25.8x less Wh) + 5.14x FP4 KV + 100.0 Clarity Talking Lane!",
+      "stack_summary": "1-GPU Clean Power-Trio v2 (86.90% 3-Suite Mean, Clarity 93.38, 34.2 Wh/1M) outperformed 4-GPU Inkling-2-Small UD-IQ3_XXS (81.02% Mean: AIME 86.67%, GPQA-D 89.39%, IFBench 67.0%, ENEM 98.5%, Clarity 91.6, 882.7 Wh/1M) by +5.88pp at 25.8x less energy; locked 16K HLE-Diamond diagnostic (4.67% graded / 8.23% non-truncated, 441/1,000 16K truncated); proved 5.14x native fp4_e4m3_block16 KV (62.27 131K sess @ 3,085.6 tok/s), 30 MiB lm_head Talking Lane (76.4->100.0 Clarity, 99.25% Radix sharing), 28 MiB mlp.gate (+29.2pp Self-Repair DPO), and ALDG critic (99.61% recall / 2.20% FP).",
+      "open_aa_mirror": {
+        "composite_3suite_mean_pct": 86.9,
+        "composite_2suite_apples_to_apples_pct": 87.17,
+        "aime_2025_pct": 96.67,
+        "gpqa_diamond_pct": 86.36,
+        "ifbench_300_strict_pct": 77.67,
+        "ifbench_300_loose_pct": 79.67
+      },
+      "aa_v5_0_2_self_evaluated_unverified": 24.75,
+      "aa_v5_0_2_measured_public_weight_pct": 15.0,
+      "hle_diamond_16k_diagnostic_pct": 4.67,
+      "unfold_voice_score": 90.3,
+      "final_answer_slop_v2_ifbench": 6.62,
+      "talking_lane_slop_v2_heldout80": 0.0,
+      "talking_lane_clarity_v2_heldout80": 100.0,
+      "ptbr_4exam_mean_pct": 85.12,
+      "ptbr_enem_pct": 94.5,
+      "ptbr_bluex_pct": 91.0,
+      "ptbr_oab_pct": 58.5,
+      "ptbr_assin2_pct": 96.5,
+      "realism_mark_v2_5of5_mean": 40.84,
+      "realism_mark_v2_5of5_fps": 117.1,
+      "kv_capacity_fp4_block16_131k_sessions": 62.27
     }
   ],
   "clean_power_trio_v2_update_3_official_receipts": {
-    "updated_at_utc": "2026-12-08T02:13:00Z",
+    "updated_at_utc": "2026-12-08T09:50:00Z",
     "stack": "Clean Power-Trio v2 (Pristine Base Qwen4-35B-A3B-NVFP4 + Flint-v1.1-NVFP4 4x16K unlimited + adjudex-4b-v7 5-class router, 1x RTX PRO 6000 96GB)",
     "router_v2_engineering_upgrade": {
       "change": "Added 5th class 'knowledge_exams_qa' to adjudex-4b-v7 and lifted Pool B Flint thinking budget 2560 -> -1 (4x16K KV, +280 MiB VRAM, 0 extra $/1M, 0 extra Wh/1M)",
@@ -1005,6 +1069,77 @@
         "em_dash_per_1k": 4.51,
         "zero_em_dash_responses_pct": 86.79
       }
+    },
+    "hle_diamond_16k_diagnostic": {
+      "dataset": "cais/hle-diamond (1,000 Qs: 728 text + 272 RGB8 multimodal)",
+      "max_tokens_cap": 16384,
+      "independent_judge": "flint-v1.1 (non-Qwen4 family)",
+      "api_errors": 0,
+      "completed_stop": 556,
+      "truncated_length_at_16k": 441,
+      "n_graded": 986,
+      "judge_err_ungraded": 14,
+      "correct": 46,
+      "acc_graded_pct": 4.67,
+      "acc_strict_1000_pct": 4.6,
+      "acc_non_truncated_559_pct": 8.23,
+      "text_only_acc_pct": 3.88,
+      "multimodal_acc_pct": 6.79,
+      "official_aa_qwen4_xhigh_pct": 11.1,
+      "next_action": "Re-run 441 truncated items at max_tokens=65536 (xhigh) once 256K fp4_e4m3_block16 KV rolls to serving."
+    }
+  },
+  "lab_program_wave1_receipts": {
+    "updated_at_utc": "2026-12-08T09:50:00Z",
+    "fp4_block16_kv_5_14x_sweep": {
+      "base_model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "kv_dtype": "fp4_e4m3_block16 (torch.float4_e2m1fn_x2, PR #55684)",
+      "mamba_full_memory_ratio": 0.22,
+      "kv_tokens_default_bf16": 1587648,
+      "kv_tokens_fp4_block16": 8161984,
+      "concurrent_131k_sessions_default": 12.11,
+      "concurrent_131k_sessions_fp4_block16": 62.27,
+      "capacity_multiplier_x": 5.14,
+      "c1_tok_s": 116.83,
+      "c16_agg_tok_s": 1418.79,
+      "c48_agg_tok_s": 3085.6,
+      "c48_radix_hit_pct": 99.13
+    },
+    "spike3a_lm_head_talking_lane": {
+      "mechanism": "sglang#56031 --enable-lora --lora-target-modules lm_head (zero transformer weights modified)",
+      "bidirectional_radix_hit_pct": 99.25,
+      "adapter_rank": 64,
+      "adapter_size_mib": 30.8,
+      "base_clarity_v2": 76.4,
+      "talking_lane_clarity_v2": 100.0,
+      "talking_lane_slop_v2": 0.0,
+      "em_dash_per_1k_base": 6.36,
+      "em_dash_per_1k_talking_lane": 0.32,
+      "md_scaffolding_per_1k_base": 57.27,
+      "md_scaffolding_per_1k_talking_lane": 24.36,
+      "val_ppl_base": 3.465,
+      "val_ppl_talking_lane": 3.424,
+      "tech16_grounded_base": "14/16",
+      "tech16_grounded_talking_lane": "14/16",
+      "e2e_wall_delta_pct": -8.5
+    },
+    "exp_m0_and_m0b_router_floor": {
+      "m0_min_safe_slots_L16_39": 10,
+      "m0_mean_safe_slots_L16_39": 22.83,
+      "m0_mitosis_gate_passed": true,
+      "m0b_artifact_size_mib": 28.0,
+      "m0b_nvfp4_weights_touched": 0,
+      "m0b_self_repair_dpo_win_rate_before_pct": 41.67,
+      "m0b_self_repair_dpo_win_rate_after_pct": 70.83,
+      "m0b_win_rate_delta_pp": 29.16,
+      "m0b_anchor_nll_delta": -0.0099,
+      "m0b_gate_probe_kl": 0.00038
+    },
+    "spike2_aldg_lyapunov_critic": {
+      "params": 2766857,
+      "val_spin_loop_recall_pct": 99.61,
+      "val_solved_fp_halt_pct": 2.2,
+      "gate_passed": true
     }
   }
 }
