@@ -514,7 +514,45 @@
       "clean_power_trio_energy_advantage_x": 17.3,
       "ptbr_enem_errors": 0,
       "ptbr_bluex_200_pct": 94.0,
-      "ptbr_bluex_errors": 0
+      "ptbr_bluex_errors": 0,
+      "status": "complete_7of7_zero_errors",
+      "open_aa_mirror_3suite_mean_pct": 69.22,
+      "ifbench_300_strict_prompt_pct": 49.67,
+      "ifbench_300_strict_inst_pct": 50.58,
+      "ifbench_300_loose_prompt_pct": 58.0,
+      "ifbench_300_loose_inst_pct": 58.14,
+      "ifbench_300_truncated": 75,
+      "ifbench_300_errors": 0,
+      "ifbench_300_slop_v2": 30.55,
+      "ifbench_300_clarity_v2": 69.45,
+      "ifbench_300_em_dash_per_1k": 13.97,
+      "clean_power_trio_1gpu_lead_ifbench_v1_pp": 19.66,
+      "clean_power_trio_1gpu_lead_3suite_mean_pp": 14.9,
+      "clean_power_trio_1gpu_sweep": "4-0 (AIME +20.0pp, GPQA-D +5.05pp, IFBench +19.66pp, Clarity +25.12pts @ 17.3x less Wh/1M)",
+      "ptbr_4exam_mean_pct": 87.75,
+      "ptbr_oab_200_pct": 64.5,
+      "ptbr_oab_truncated": 52,
+      "ptbr_oab_errors": 0,
+      "ptbr_assin2_200_pct": 96.5,
+      "ptbr_assin2_macro_f1_pct": 96.75,
+      "ptbr_assin2_errors": 0
+    },
+    "inkling_2_small_iq3xxs": {
+      "weights_repo": "unsloth/Inkling-2-Small-GGUF (UD-IQ3_XXS, 211 GB)",
+      "license": "apache-2.0",
+      "official_aa_v5_0_2": 30.68,
+      "hardware": "4x RTX PRO 6000 Max-Q 382GB",
+      "kv_config": "12x 32,768 = 393,216 Pure F16 KV tokens (235.9 / 391.5 GiB VRAM)",
+      "c1_tok_s": 74.69,
+      "c4_per_user_tok_s": 40.01,
+      "c4_agg_tok_s": 159.91,
+      "c12_per_user_tok_s": 13.75,
+      "c12_agg_tok_s": 164.8,
+      "active_4gpu_watts": 523.7,
+      "wh_per_1m_out": 882.7,
+      "usd_per_1m_out": 10.73,
+      "clean_power_trio_energy_advantage_x": 25.8,
+      "benchmarks_status": "running_all_4_suites_update_5"
     }
   },
   "aa_v502_self_eval": {
@@ -732,19 +770,48 @@
       "ptbr_enem_pct": 94.5,
       "ptbr_bluex_pct": 91.0,
       "realism_mark_v2_4of5_mean": 42.93
+    },
+    {
+      "update_id": "update-4-full-ptbr-800-realism-5of5-and-320b-sweep",
+      "date_utc": "2026-12-08T01:18:00Z",
+      "label": "v4 · Full 4/4 PT-BR 800 (85.1% mean, 0/800 misroutes) + Realism 5/5 (100% PASS) + 4-0 Sweep vs 320.8B GLM-5.3",
+      "stack_summary": "1-GPU Clean Power-Trio v2 locked all 800/800 PT-BR exams with 0/800 Flint misroutes (ENEM 94.5%, BLUEX 91.0%, OAB 58.5% APPROVED, ASSIN 2 96.5% tying 320.8B GLM-5.3), 5/5 Realism Mark v2.0 (100% gate pass, 40.84 mean @ 117.1 fps), and completed 4-0 Open AA-Mirror + Unslop sweep over 4-GPU 320.8B GLM-5.3-Flash (+14.9 pp mean, +25.1 clarity @ 17.3x less Wh/1M)",
+      "open_aa_mirror": {
+        "composite_3suite_mean_pct": 84.12,
+        "aime_2025_pct": 96.67,
+        "gpqa_diamond_pct": 86.36,
+        "ifbench_300_strict_pct": 69.33,
+        "ifbench_300_v2_unlimited_status": "230/300_running_update_5"
+      },
+      "aa_v5_0_2_self_evaluated_unverified": 24.75,
+      "aa_v5_0_2_measured_public_weight_pct": 15.0,
+      "aa_v5_0_2_weighted_delta_vs_base_pts": 0.04,
+      "unfold_voice_score": 90.3,
+      "final_answer_slop_v2_ifbench": 5.43,
+      "final_answer_slop_v2_voice_isolated": 11.29,
+      "ptbr_4exam_mean_pct": 85.12,
+      "ptbr_enem_pct": 94.5,
+      "ptbr_bluex_pct": 91.0,
+      "ptbr_oab_pct": 58.5,
+      "ptbr_assin2_pct": 96.5,
+      "realism_mark_v2_5of5_mean": 40.84,
+      "realism_mark_v2_5of5_fps": 117.1
     }
   ],
   "clean_power_trio_v2_update_3_official_receipts": {
-    "updated_at_utc": "2026-12-08T00:15:00Z",
+    "updated_at_utc": "2026-12-08T01:18:00Z",
     "stack": "Clean Power-Trio v2 (Pristine Base Qwen4-35B-A3B-NVFP4 + Flint-v1.1-NVFP4 4x16K unlimited + adjudex-4b-v7 5-class router, 1x RTX PRO 6000 96GB)",
     "router_v2_engineering_upgrade": {
       "change": "Added 5th class 'knowledge_exams_qa' to adjudex-4b-v7 and lifted Pool B Flint thinking budget 2560 -> -1 (4x16K KV, +280 MiB VRAM, 0 extra $/1M, 0 extra Wh/1M)",
       "exam_qa_flint_misroutes_before": "ENEM 140/200 (70.0%), BLUEX 131/200 (65.5%), OAB 128/128 (100.0%)",
-      "exam_qa_flint_misroutes_after": "0/400 (0.00% across ENEM 200 + BLUEX 200; 0/118 across ENEM/BLUEX/OAB/ASSIN2/AA-Omniscience calibration)",
+      "exam_qa_flint_misroutes_after": "0/800 (0.00% across ALL 4 PT-BR exams: ENEM 200 + BLUEX 200 + OAB 200 + ASSIN 2 200; 0/1,028 combined with AIME+GPQA!)",
       "ifbench_flint_recall_pct": 93.3
     },
     "alex_bench_ptbr_v2": {
       "global_composite_ptbr_weight": 0.0,
+      "status": "4_of_4_complete_800_questions_zero_errors",
+      "mean_4exam_acc_pct": 85.12,
+      "total_flint_misroutes": "0/800 (0.00%)",
       "enem_200": {
         "n": 200,
         "correct": 189,
@@ -763,7 +830,26 @@
         "truncated": 6,
         "errors": 0
       },
-      "oab_assin2_status": "in_progress_update_4"
+      "oab_200": {
+        "n": 200,
+        "correct": 117,
+        "acc_pct": 58.5,
+        "passing_cutoff_pct": 50.0,
+        "approved_oab": true,
+        "flint_misroutes": 0,
+        "truncated": 44,
+        "errors": 0
+      },
+      "assin2_200": {
+        "n": 200,
+        "correct": 193,
+        "acc_pct": 96.5,
+        "macro_f1_pct": 96.5,
+        "delta_vs_flint_pp": 10.5,
+        "flint_misroutes": 0,
+        "truncated": 0,
+        "errors": 0
+      }
     },
     "aa_omniscience_v1_1_public_300": {
       "dataset": "ArtificialAnalysis/AA-Omniscience-Public-v1.1 (300 Qs, r=0.994 acc / r=0.993 halluc vs private 3,000-Q set)",
@@ -825,6 +911,46 @@
         }
       ]
     },
-    "ifbench_300_v2_unlimited_status": "in_progress_update_4"
+    "ifbench_300_v2_unlimited_status": "in_progress_update_4",
+    "realism_mark_v2_alex_v050_base_nvfp4_5of5_complete": {
+      "harness": "alex 0.5.0",
+      "backend": "Pristine Base Qwen4-35B-A3B-NVFP4 (Pure BF16 KV + SGLang #52703 MM prefix cache)",
+      "judge": "gemini-4-neon-medium",
+      "gate_pass_rate": "5/5 (100.0%)",
+      "mean_5scene_score": 40.84,
+      "mean_5scene_fps": 117.1,
+      "scenes": [
+        {
+          "scene": "r-glass-counter",
+          "passed": true,
+          "score": 46.0,
+          "fps": 154.3
+        },
+        {
+          "scene": "r-wet-lot",
+          "passed": true,
+          "score": 45.0,
+          "fps": 53.4
+        },
+        {
+          "scene": "r-rain-window",
+          "passed": true,
+          "score": 44.0,
+          "fps": 132.8
+        },
+        {
+          "scene": "dusk-regatta",
+          "passed": true,
+          "score": 36.7,
+          "fps": 131.8
+        },
+        {
+          "scene": "last-call",
+          "passed": true,
+          "score": 32.5,
+          "fps": 113.1
+        }
+      ]
+    }
   }
 }
