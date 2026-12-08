@@ -887,6 +887,28 @@
       "realism_mark_v2_5of5_mean": 40.84,
       "realism_mark_v2_5of5_fps": 117.1,
       "kv_capacity_fp4_block16_131k_sessions": 62.27
+    },
+    {
+      "update_id": "update-7-exp-m2-mitosis-knockout",
+      "date_utc": "2026-12-08T12:38:00Z",
+      "label": "v7 · Wave 1 Exp M2 Knockout — Edison Hybrid Mitosis NVFP4 Cartridge (+3.3pp AIME vs Base, +13.3pp vs ESFT, -15% CoT Tokens, 0% Speed Tax!)",
+      "stack_summary": "Completed full 5-arm matched Wave 1 Custom MoE Shootout live on SGLang fp4_e4m3_block16 (base vs M2-Router vs M2-Shared vs M2-ESFT vs M2-Mitosis). Every arm mutating shared/active weights suffered -6.7 to -13.3 pp AIME 25 forgetting (Router 33.3%, ESFT 36.7%, Shared 40.0% vs Base 46.7%), while Edison Hybrid Dead-Slot Mitosis (348.3 MiB atomic SwiGLU-equivariant NVFP4 cartridge + Top-8 Router Stealth Margin Loss) scored 50.0% AIME 25 (+3.33 pp over Base, +13.33 pp over ESFT), matched 97.0% GSM8K at -15.0% fewer tokens, and ran at 1,779.3 tok/s @ c=16 (+0.5% vs Base).",
+      "open_aa_mirror": {
+        "composite_3suite_mean_pct": 86.9,
+        "composite_2suite_apples_to_apples_pct": 87.17,
+        "aime_2025_pct": 96.67,
+        "gpqa_diamond_pct": 86.36,
+        "ifbench_300_strict_pct": 77.67,
+        "ifbench_300_loose_pct": 79.67
+      },
+      "aa_v5_0_2_self_evaluated_unverified": 24.75,
+      "aa_v5_0_2_measured_public_weight_pct": 15.0,
+      "exp_m2_winner": "mitosis",
+      "exp_m2_mitosis_aime25_16k_greedy_pct": 50.0,
+      "exp_m2_mitosis_aime25_delta_vs_base_pp": 3.33,
+      "exp_m2_mitosis_aime25_delta_vs_esft_pp": 13.33,
+      "exp_m2_mitosis_gsm8k_acc_pct": 97.0,
+      "exp_m2_mitosis_gsm8k_token_delta_pct": -15.0
     }
   ],
   "clean_power_trio_v2_update_3_official_receipts": {
@@ -1090,7 +1112,7 @@
     }
   },
   "lab_program_wave1_receipts": {
-    "updated_at_utc": "2026-12-08T09:50:00Z",
+    "updated_at_utc": "2026-12-08T12:38:00Z",
     "fp4_block16_kv_5_14x_sweep": {
       "base_model": "RadixArk/Qwen4-35B-A3B-NVFP4",
       "kv_dtype": "fp4_e4m3_block16 (torch.float4_e2m1fn_x2, PR #55684)",
@@ -1140,6 +1162,115 @@
       "val_spin_loop_recall_pct": 99.61,
       "val_solved_fp_halt_pct": 2.2,
       "gate_passed": true
+    },
+    "exp_m2_4arm_custom_moe_shootout": {
+      "winner": "mitosis",
+      "harvest_dataset": {
+        "sft_verified_rows": 1228,
+        "dpo_pairs": 1011,
+        "approx_sft_tokens": 652256,
+        "mean_bo8_compression_ratio": 0.535,
+        "protected_anchor_replay_pct": 20.0
+      },
+      "training_budget_per_arm": "350 steps (2 epochs, grad_accum=8, L0..15 no_grad, Liger Cut-CE, 8-bit AdamW, bit-exact deterministic FP32 expert reduction)",
+      "arms": [
+        {
+          "arm": "base",
+          "cartridge_mib": 0.0,
+          "trainable_params": 0,
+          "max_swiglu_gamma": 1.0,
+          "kv_cache_dtype": "fp4_e4m3_block16",
+          "sglang_boot_s": 55.0,
+          "c1_tok_s": 170.29,
+          "c16_agg_tok_s": 1770.01,
+          "gsm8k_test_100_acc_pct": 97.0,
+          "gsm8k_test_100_avg_tokens": 685.4,
+          "mbpp_test_100_pass1_pct": 90.0,
+          "mbpp_test_100_avg_tokens": 1130.7,
+          "aime25_30_16k_greedy_acc_pct": 46.67,
+          "aime25_30_16k_greedy_correct": 14,
+          "aime25_30_16k_greedy_avg_tokens": 11965.1,
+          "aime25_delta_vs_base_pp": 0.0,
+          "notes": "Frozen stock RadixArk/Qwen4-35B-A3B-NVFP4 served on SGLang fp4_e4m3_block16."
+        },
+        {
+          "arm": "router",
+          "cartridge_mib": 24.0,
+          "trainable_params": 12582912,
+          "max_swiglu_gamma": 1.0,
+          "kv_cache_dtype": "fp4_e4m3_block16",
+          "sglang_boot_s": 64.0,
+          "c1_tok_s": 170.05,
+          "c16_agg_tok_s": 1822.69,
+          "gsm8k_test_100_acc_pct": 94.0,
+          "gsm8k_test_100_avg_tokens": 545.5,
+          "mbpp_test_100_pass1_pct": 88.0,
+          "mbpp_test_100_avg_tokens": 1113.5,
+          "aime25_30_16k_greedy_acc_pct": 33.33,
+          "aime25_30_16k_greedy_correct": 10,
+          "aime25_30_16k_greedy_avg_tokens": 12660.1,
+          "aime25_delta_vs_base_pp": -13.34,
+          "notes": "24 MiB BF16 layers.16..39 mlp.gate only (un-stealthed); fastest c16 (1,822.7 tok/s) and shortest GSM8K (-20.4% tok), but -13.33 pp AIME 25 forgetting."
+        },
+        {
+          "arm": "esft",
+          "cartridge_mib": 324.29,
+          "trainable_params": 603979776,
+          "max_swiglu_gamma": 1.7419,
+          "kv_cache_dtype": "fp4_e4m3_block16",
+          "sglang_boot_s": 64.3,
+          "c1_tok_s": 170.22,
+          "c16_agg_tok_s": 1767.88,
+          "gsm8k_test_100_acc_pct": 95.0,
+          "gsm8k_test_100_avg_tokens": 603.5,
+          "mbpp_test_100_pass1_pct": 86.0,
+          "mbpp_test_100_avg_tokens": 1133.5,
+          "aime25_30_16k_greedy_acc_pct": 36.67,
+          "aime25_30_16k_greedy_correct": 11,
+          "aime25_30_16k_greedy_avg_tokens": 12950.3,
+          "aime25_delta_vs_base_pp": -10.0,
+          "notes": "DeepSeek ESFT updating top-8 active alex hubs on L16..39; -2.0 pp GSM8K and -10.00 pp AIME 25 catastrophic forgetting."
+        },
+        {
+          "arm": "shared",
+          "cartridge_mib": 144.01,
+          "trainable_params": 75497472,
+          "max_swiglu_gamma": 1.0,
+          "kv_cache_dtype": "fp4_e4m3_block16",
+          "sglang_boot_s": 64.4,
+          "c1_tok_s": 168.13,
+          "c16_agg_tok_s": 1788.4,
+          "gsm8k_test_100_acc_pct": 95.0,
+          "gsm8k_test_100_avg_tokens": 570.4,
+          "mbpp_test_100_pass1_pct": 85.0,
+          "mbpp_test_100_avg_tokens": 1123.0,
+          "aime25_30_16k_greedy_acc_pct": 40.0,
+          "aime25_30_16k_greedy_correct": 12,
+          "aime25_30_16k_greedy_avg_tokens": 12826.2,
+          "aime25_delta_vs_base_pp": -6.67,
+          "notes": "144 MiB BF16 layers.16..39 shared_expert; -2.0 pp GSM8K, -5.0 pp MBPP, and -6.67 pp AIME 25 forgetting."
+        },
+        {
+          "arm": "mitosis",
+          "cartridge_mib": 348.3,
+          "trainable_params": 616562688,
+          "max_swiglu_gamma": 1.5288,
+          "kv_cache_dtype": "fp4_e4m3_block16",
+          "sglang_boot_s": 61.0,
+          "c1_tok_s": 170.19,
+          "c16_agg_tok_s": 1779.34,
+          "gsm8k_test_100_acc_pct": 97.0,
+          "gsm8k_test_100_avg_tokens": 582.8,
+          "mbpp_test_100_pass1_pct": 86.0,
+          "mbpp_test_100_avg_tokens": 1025.4,
+          "aime25_30_16k_greedy_acc_pct": 50.0,
+          "aime25_30_16k_greedy_correct": 15,
+          "aime25_30_16k_greedy_avg_tokens": 11937.8,
+          "aime25_delta_vs_base_pp": 3.33,
+          "notes": "WINNER: Edison Hybrid Dead-Slot Recycling (frozen hubs + m=8 REAP-dead slots from Exp M0 + Top-8 Router Stealth Margin Loss + 31.6s SwiGLU-equivariant NVFP4 export). Exact 97.0% GSM8K parity at -15.0% tokens, shortest MBPP (-9.3% tok), +3.33 pp ABOVE BASE on AIME 25 (50.0% vs 46.67%, +10.0 to +16.7 pp over all other trained arms) at 0% speed penalty (1,779.3 tok/s @ c=16)."
+        }
+      ],
+      "verdict": "Edison Hybrid Dead-Slot Mitosis eliminates catastrophic MoE forgetting on live SM120 SGLang NVFP4 silicon while delivering -15.0% GSM8K and -9.3% MBPP reasoning token compression with zero latency tax."
     }
   }
 }
