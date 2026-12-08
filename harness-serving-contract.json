@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "contract_id": "alex-harness-serving-contract-v1",
-  "updated_at_utc": "2026-12-07T17:08:00Z",
+  "updated_at_utc": "2026-12-07T23:50:00Z",
   "status": "locked_co_design",
   "owners": {
     "recipes_and_serving": "namastex888/inference-recipes",
     "catalog_and_router_spec": "automagik-si/alexandria",
-    "harness_runtime": "automagik-si/alex-harness"
+    "harness_runtime": "automagik-si/alex"
   },
   "user_facing_tiers": [
     {
@@ -104,7 +104,19 @@
     "zero_token5_effort_wipeout": "Never toggle reasoning_effort inside chat_template_kwargs mid-session (causes 99.7% -> 0.0% token-5 Radix invalidation); send effort/task directives strictly in the user-message tail.",
     "task_worker_h0_sharing": "Keep H_0 byte-identical across parent and spawned 'task' workers (zero per-worker UUIDs or timestamps in H_0) so workers 2..X achieve 95-99% Turn-1 Radix prefix cache hit.",
     "speed_mode_header_only": "Never embed '--fast' or speed mode text inside H_0; transmit exclusively via HTTP header X-Alex-Speed so token prefixes stay 100% portable between standard and fast pools.",
-    "multimodal_prefix_cache": "Requires SGLang #52703 namespace preservation (248-bit SHA-256 pad_values per image span); verified 91.3-99.84% KV hit across 14 inline PNGs with 0% cross-image leak."
+    "multimodal_prefix_cache": "Requires SGLang #52703 namespace preservation (248-bit SHA-256 pad_values per image span); verified 91.3-99.84% KV hit across 14 inline PNGs with 0% cross-image leak.",
+    "read_kv_tax_hygiene": "Local 'read' tool defaults to DEFAULT_READ_LIMIT=200 lines capped at MAX_READ_OUTPUT_BYTES=24 KiB on a clean line boundary (tools.rs), paired with idempotent superseded-read deduplication strictly during compaction events (preserving disjoint slices, native path distinctions, failed edits, and mid-run RadixAttention prefix; automagik-si/alex@e6fc141)."
+  },
+  "capabilities_routing_policy": {
+    "header": "X-Alex-Capabilities",
+    "canonical_values": ["text", "text,vision", "text,audio", "text,vision,audio"],
+    "default": "text",
+    "implemented_in": "automagik-si/alex@e6fc141 (crates/alex-agentd/src/alex_llm.rs::detect_required_capabilities)",
+    "vision_triggers": ["ContentPart::ImagePng", "ContentPart::ImageUrl", "ContentPart::MediaFile (images, video frames, PDFs, non-audio binary media)"],
+    "audio_triggers": ["ContentPart::InputAudio", "ContentPart::MediaFile (audio/* MIME types)"],
+    "reverts_to_text_when_no_live_media_remains": true,
+    "media_retention_note": "Stage-1 compaction retains up to the 2 most recent PNG user turns intact (compaction.rs), so X-Alex-Capabilities returns to 'text' only once no live capability-bearing media remains in outgoing messages (e.g. after full stubbing or once compaction folds all remaining media out of the active tail).",
+    "router_behavior": "Emitted on every /v1/chat/completions turn so multi-expert gateways (e.g. llm.automagik.si adjudex 5-class v2) route pure-text turns to fast text-only experts while guaranteeing multimodal turns always reach vision/audio-capable experts."
   },
   "speed_mode_policy": {
     "header": "X-Alex-Speed",
@@ -144,6 +156,7 @@
       "X-Alex-Parent-Session-ID": "Set on 'task' subagents: lets router co-locate worker onto parent replica for Turn-1 H_0 Radix hit when KV pressure < 0.75, or spill cleanly to a sibling replica in the tier-configured subagent pool (alex-swarm for alex, alex-eco for alex-eco, alex-eco-spare for alex-free) when KV pressure >= 0.75.",
       "X-Alex-Role": "orchestrator | subagent (maps subagents transparently to the tier-configured subagent pool — alex-swarm for alex, alex-eco for alex-eco, alex-eco-spare for alex-free — without exposing a 4th user-facing model).",
       "X-Alex-Speed": "standard | fast (from CLI '--fast' or interactive '/fast' mode flag).",
+      "X-Alex-Capabilities": "text | text,vision | text,audio | text,vision,audio (emitted on every /v1/chat/completions turn by detect_required_capabilities; images/video/PDFs add vision, InputAudio/audio/* add audio, and reverts to text once no live capability-bearing media remains in outgoing messages after stubbing or compaction folds all media out of the active tail).",
       "X-Alex-Context-Budget": "Advisory hard single-window token ceiling (65536 for 'task' subagent — keeping 49152 strictly as the harness soft wrap-up threshold so final handoff output is never starved — and 131072 for parent) so edge router enforces max_tokens <= min(tier_hard_max_output_tokens, context_budget - est_input_tokens)."
     },
     "response_headers_router_to_harness": {
