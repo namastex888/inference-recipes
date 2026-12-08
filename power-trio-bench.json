@@ -796,10 +796,37 @@
       "ptbr_assin2_pct": 96.5,
       "realism_mark_v2_5of5_mean": 40.84,
       "realism_mark_v2_5of5_fps": 117.1
+    },
+    {
+      "update_id": "update-5-ifbench-v2-77.7-and-86.9-open-mirror",
+      "date_utc": "2026-12-08T02:13:00Z",
+      "label": "v5 · Power-Trio v2 IFBench 77.7% (+34.4pp vs solo NVFP4) -> 86.9% 3-Suite Open AA-Mirror Mean!",
+      "stack_summary": "1-GPU Clean Power-Trio v2 (5-class adjudex + Flint unlimited 4x16K, $0 extra / 0 extra Wh/1M) jumped IFBench 300 strict 69.33% -> 77.67% (+8.34 pp vs v1, +34.37 pp vs NVFP4 solo, +28.0 pp vs 4-GPU 320.8B GLM-5.3, Clarity 93.38), lifting 3-Suite Open AA-Mirror Mean to 86.90% (+17.68 pp vs 320.8B GLM-5.3) and 2-Suite apples-to-apples climb to 87.17% (+18.0 pp vs U0)",
+      "open_aa_mirror": {
+        "composite_3suite_mean_pct": 86.9,
+        "composite_2suite_apples_to_apples_pct": 87.17,
+        "aime_2025_pct": 96.67,
+        "gpqa_diamond_pct": 86.36,
+        "ifbench_300_strict_pct": 77.67,
+        "ifbench_300_loose_pct": 79.67
+      },
+      "aa_v5_0_2_self_evaluated_unverified": 24.75,
+      "aa_v5_0_2_measured_public_weight_pct": 15.0,
+      "aa_v5_0_2_weighted_delta_vs_base_pts": 0.04,
+      "unfold_voice_score": 90.3,
+      "final_answer_slop_v2_ifbench": 6.62,
+      "final_answer_slop_v2_voice_isolated": 11.29,
+      "ptbr_4exam_mean_pct": 85.12,
+      "ptbr_enem_pct": 94.5,
+      "ptbr_bluex_pct": 91.0,
+      "ptbr_oab_pct": 58.5,
+      "ptbr_assin2_pct": 96.5,
+      "realism_mark_v2_5of5_mean": 40.84,
+      "realism_mark_v2_5of5_fps": 117.1
     }
   ],
   "clean_power_trio_v2_update_3_official_receipts": {
-    "updated_at_utc": "2026-12-08T01:18:00Z",
+    "updated_at_utc": "2026-12-08T02:13:00Z",
     "stack": "Clean Power-Trio v2 (Pristine Base Qwen4-35B-A3B-NVFP4 + Flint-v1.1-NVFP4 4x16K unlimited + adjudex-4b-v7 5-class router, 1x RTX PRO 6000 96GB)",
     "router_v2_engineering_upgrade": {
       "change": "Added 5th class 'knowledge_exams_qa' to adjudex-4b-v7 and lifted Pool B Flint thinking budget 2560 -> -1 (4x16K KV, +280 MiB VRAM, 0 extra $/1M, 0 extra Wh/1M)",
@@ -911,7 +938,7 @@
         }
       ]
     },
-    "ifbench_300_v2_unlimited_status": "in_progress_update_4",
+    "ifbench_300_v2_unlimited_status": "locked_77.67_strict_79.67_loose_zero_errors",
     "realism_mark_v2_alex_v050_base_nvfp4_5of5_complete": {
       "harness": "alex 0.5.0",
       "backend": "Pristine Base Qwen4-35B-A3B-NVFP4 (Pure BF16 KV + SGLang #52703 MM prefix cache)",
@@ -951,6 +978,33 @@
           "fps": 113.1
         }
       ]
+    },
+    "open_aa_mirror_v2": {
+      "composite_3suite_mean_pct": 86.9,
+      "composite_2suite_apples_to_apples_pct": 87.17,
+      "delta_3suite_vs_v1_pp": 2.78,
+      "delta_2suite_vs_solo_u0_pp": 18.0,
+      "delta_3suite_vs_320b_glm53_pp": 17.68,
+      "aime_2025_pct": 96.67,
+      "gpqa_diamond_pct": 86.36,
+      "ifbench_300_v2_unlimited": {
+        "n": 300,
+        "strict_prompt_pct": 77.67,
+        "strict_inst_pct": 79.07,
+        "loose_prompt_pct": 79.67,
+        "loose_inst_pct": 80.81,
+        "empty_responses": 19,
+        "truncated": 19,
+        "errors": 0,
+        "delta_vs_v1_strict_pp": 8.34,
+        "delta_vs_best_solo_fp8_strict_pp": 32.67,
+        "delta_vs_same_quant_nvfp4_strict_pp": 34.37,
+        "delta_vs_320b_glm53_strict_pp": 28.0,
+        "slop_v2": 6.62,
+        "clarity_v2": 93.38,
+        "em_dash_per_1k": 4.51,
+        "zero_em_dash_responses_pct": 86.79
+      }
     }
   }
 }
